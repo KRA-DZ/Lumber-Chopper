@@ -55,8 +55,8 @@ test("sawmill reuses the field square, reserves the whole footprint and routes t
   const region = g.regions.all.find((r) => r.id === "1:1");
   assert.equal(g.regions.all.length, 25);
   assert.equal(region.biome, "field");
-  assert.equal(region.cost, 192);
-  assert.equal(region.stoneCost, 20);
+  assert.equal(region.cost, 112);
+  assert.equal(region.stoneCost, 14);
   assert.equal(region.name, SAWMILL.name);
   assert.deepEqual(g.exploration.regionDestination(region), SAWMILL.entrance);
   assert.match(g.exploration.regionSummary(region.id), /0\/2/);

@@ -80,3 +80,17 @@ test('draining or flooding water never regenerates a different forest after resu
     const r=roundTrip(c);assert.equal(r.state.worldWorks.level,after);assert.deepEqual(r.trees.map(t=>[t.id,t.x,t.y,t.type,t.hp]),original);
   }
 });
+test('legacy border contributions open a fully paid region once and preserve partial payments',()=>{
+  const c=create();
+  c.state.campLevel=1;
+  c.state.campBuildings={house:true};
+  c.state.regionWood={'0:1':40,'-1:0':31};
+  const resumed=roundTrip(c);
+  resumed.update(.01);
+  assert.ok(resumed.regions.unlocked.has('0:1'));
+  assert.equal(resumed.regions.unlocked.has('-1:0'),false);
+  assert.equal(resumed.state.regionWood['-1:0'],31);
+  const again=roundTrip(resumed);
+  again.update(.01);
+  assert.equal(again.state.unlockedRegions.filter(id=>id==='0:1').length,1);
+});

@@ -39,11 +39,14 @@ const activities = {
   "1:2": ["Тропа каравана", "wagon"],
   "2:2": ["Последний дозор", "arch"],
 };
+const woodPrices = [0, 32, 112, 256, 448];
+const stonePrices = [0, 0, 14, 30, 46];
 export const REGIONS = Object.freeze(
   Array.from({ length: 25 }, (_, i) => {
     const gx = (i % 5) - 2,
       gy = Math.floor(i / 5) - 2,
       id = `${gx}:${gy}`;
+    const distance = Math.abs(gx) + Math.abs(gy);
     const [name, activity] = activities[id] || [
       `Дальний лес ${i + 1}`,
       i % 3 === 0 ? "ruins" : "forest",
@@ -61,9 +64,9 @@ export const REGIONS = Object.freeze(
       height: REGION_SIZE,
       cx: CENTER.x + gx * REGION_SIZE,
       cy: CENTER.y + gy * REGION_SIZE,
-      cost: id==='1:0'?0:48 * Math.max(1, Math.abs(gx) + Math.abs(gy)) ** 2,
+      cost: id==='1:0'?0:woodPrices[distance],
       unlockMode:id==='1:0'?'camp':'resources',
-      stoneCost: Math.max(0, Math.abs(gx) + Math.abs(gy) - 1) * 20,
+      stoneCost: stonePrices[distance],
       campRequired: Math.min(3, Math.max(1, Math.abs(gx) + Math.abs(gy))),
     });
   }),
@@ -139,6 +142,14 @@ export function createRegions(state) {
     }
     return frontierCache;
   }
+  // Older saves can already cover the reduced price. Report these openings
+  // through the normal update so terrain and activities are created as usual.
+  state.regionStone ??= {};
+  const paidBorders = REGIONS.filter(region =>
+    region.unlockMode === "resources" && !unlocked.has(region.id) &&
+    (state.regionWood[region.id] || 0) >= region.cost &&
+    (state.regionStone[region.id] || 0) >= region.stoneCost
+  );
   function deposit(id, material = "wood") {
     const region = byId.get(id);
     if (
@@ -162,9 +173,22 @@ export function createRegions(state) {
   }
   return {
     unlockEligible(){
-      if(unlocked.has('1:0')||!hasCampBuilding(state,'fire')||!hasCampBuilding(state,'fence'))return [];
-      unlocked.add('1:0');state.unlockedRegions.push('1:0');revision++;frontierCache=null;
-      return [byId.get('1:0')];
+      const opened = [];
+      for (const region of paidBorders.splice(0)) {
+        unlocked.add(region.id);
+        state.unlockedRegions.push(region.id);
+        opened.push(region);
+      }
+      if (!unlocked.has('1:0') && hasCampBuilding(state,'fire') && hasCampBuilding(state,'fence')) {
+        unlocked.add('1:0');
+        state.unlockedRegions.push('1:0');
+        opened.push(byId.get('1:0'));
+      }
+      if (opened.length) {
+        revision++;
+        frontierCache = null;
+      }
+      return opened;
     },
     all: REGIONS,
     bounds: REGION_BOUNDS,
