@@ -73,10 +73,7 @@ try:
                 assert q.locator("#heroDialog").is_visible()
                 q.keyboard.press("w")
                 assert q.evaluate("!window.lumberPhaser")
-                if mobile:
-                    q.locator(f'#heroDialog input[value="{appearance}"]').tap()
-                else:
-                    q.locator(f'#heroDialog input[value="{appearance}"]').check()
+                q.locator('#heroDialog [name=appearance]').select_option(appearance)
                 if mode == "desktop" and index == 0:
                     q.locator("#heroDialog").screenshot(
                         path=str(ROOT / "docs/people-selection.png")

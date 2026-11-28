@@ -4,34 +4,52 @@ import {heroPreviewFrame} from './hero-color-art.js';
 
 export function createHeroCustomizer(scene,form){
   const root=form.querySelector('[data-hero-customizer]'),pack=scene.registry.get('peoplePack');
-  const heroLegend=form.querySelector("[data-hero-legend]");
   root.replaceChildren();let secondTouched=false,request=0,last=-Infinity;
   const panels=[0,1].map(i=>{
     const field=document.createElement('fieldset');field.dataset.heroPlayer=String(i);
     field.setAttribute("aria-label", `Цвета игрока ${i+1}`);
     const legend=document.createElement('legend');legend.textContent='Игрок '+(i+1);field.append(legend);
     const settings=document.createElement("div");settings.className="hero-color-settings";
-    let appearance=null;
-    if(i){const label=document.createElement('label');label.textContent='Персонаж ';
-      appearance=document.createElement('select');appearance.name='appearance2';
-      for(const [id,data] of Object.entries(HERO_APPEARANCES))appearance.add(new Option(data.name,id));
-      appearance.value='woodcutter';label.append(appearance);settings.append(label);
+    const appearance=document.createElement('select');
+    appearance.name=i?'appearance2':'appearance';
+    appearance.setAttribute('aria-label','Персонаж игрока '+(i+1));
+    for(const [id,data] of Object.entries(HERO_APPEARANCES))appearance.add(new Option(data.name,id));
+    appearance.value=i?'woodcutter':'traveler';
+    const portrait=document.createElement('div');portrait.className='portrait-picker';
+    function arrow(step,title){
+      const button=document.createElement('button');button.type='button';
+      button.textContent=step<0?'◀':'▶';button.setAttribute('aria-label',title);
+      button.onclick=()=>{
+        appearance.selectedIndex=(appearance.selectedIndex+step+appearance.length)%appearance.length;
+        appearance.dispatchEvent(new Event('change',{bubbles:true}));
+      };
+      return button;
     }
-    const canvas=document.createElement('canvas');canvas.width=192;canvas.height=208;canvas.className='hero-live-preview';canvas.dataset.heroPreview=String(i);canvas.setAttribute('role','img');canvas.setAttribute('aria-label',`Предпросмотр героя игрока ${i+1}`);field.append(canvas);
+    const canvas=document.createElement('canvas');canvas.width=192;canvas.height=208;canvas.className='hero-live-preview';canvas.dataset.heroPreview=String(i);canvas.setAttribute('role','img');canvas.setAttribute('aria-label',`Предпросмотр героя игрока ${i+1}`);portrait.append(arrow(-1,'Предыдущий герой'),canvas,arrow(1,'Следующий герой'),appearance);field.append(portrait);
     const controls=document.createElement('div');controls.className='hero-preview-controls';
     const turn=document.createElement('button');turn.type='button';turn.dataset.heroTurn=String(i);turn.textContent='Повернуть';
     const motion=document.createElement('select');motion.dataset.heroMotion=String(i);motion.setAttribute('aria-label','Действие в предпросмотре');
     for(const [id,name] of [['idle','Покой'],['walk','Ходьба'],['carry','Переноска'],['strike','Рубка']])motion.add(new Option(name,id));
-    motion.value=matchMedia('(prefers-reduced-motion: reduce)').matches?'idle':'walk';controls.append(turn,motion);settings.append(controls);
+    motion.value=matchMedia('(prefers-reduced-motion: reduce)').matches?'idle':'walk';controls.append(turn,motion);
     const presets=document.createElement('div');presets.className='hero-presets';
-    for(const [id,palette] of Object.entries(HERO_PALETTES)){const b=document.createElement('button');b.type='button';b.dataset.heroPreset=id;b.dataset.heroOwner=String(i);b.textContent=palette.name;presets.append(b);}settings.append(presets);
+    for(const [id,palette] of Object.entries(HERO_PALETTES)){const b=document.createElement('button');b.type='button';b.dataset.heroPreset=id;b.dataset.heroOwner=String(i);b.textContent=palette.name;presets.append(b);}
     const selects={};
     for(const [k,name] of [['hair','Волосы'],['jacket','Куртка'],['pants','Брюки']]){
       const label=document.createElement('label');label.textContent=name+' ';const select=document.createElement('select');select.name=`${k}${i}`;select.dataset.heroMaterial=k;
       for(const [id,p] of Object.entries(HERO_PALETTES))select.add(new Option(p.name,id));
-      label.append(select);settings.append(label);selects[k]=select;
+      const row=document.createElement('div');row.className='swatch-row';
+      label.append(select);select.hidden=true;
+      for(const [id,palette] of Object.entries(HERO_PALETTES)){
+        const button=document.createElement('button');button.type='button';
+        button.title=name+' · '+palette.name;button.setAttribute('aria-label',button.title);
+        button.style.setProperty('--dye',palette[k]||({hair:'#75452b',jacket:'#387487',pants:'#735942'})[k]);
+        button.dataset.dye=id;button.onclick=()=>{select.value=id;update();};row.append(button);
+      }
+      settings.append(label,row);selects[k]=select;
     }
-    field.append(settings);
+    const more=document.createElement('details'),summary=document.createElement('summary');
+    summary.textContent='Предпросмотр и наборы';more.append(summary,controls,presets);
+    field.append(settings,more);
     root.append(field);return {field,appearance,canvas,motion,selects,direction:0,cache:new Map(),signature:''};
   });
   function choices(){return panels.map((p,i)=>({appearance:normalizeAppearance(i?p.appearance.value:new FormData(form).get('appearance')),colors:normalizeHeroColors(Object.fromEntries(HERO_MATERIALS.map(k=>[k,p.selects[k].value])))}));}
@@ -39,13 +57,16 @@ export function createHeroCustomizer(scene,form){
     if(event?.target.name==='appearance2')secondTouched=true;
     if(event?.target.name==='appearance'&&!secondTouched)panels[1].appearance.value=new FormData(form).get('appearance')==='woodcutter'?'traveler':'woodcutter';
     const coop=new FormData(form).get("players")==="2";
-    heroLegend.textContent=coop?"Персонаж игрока 1":"Персонаж";
+    for(const panel of panels)for(const select of Object.values(panel.selects)){
+      const row=select.parentElement.nextElementSibling;
+      for(const button of row.children)button.setAttribute('aria-pressed',String(button.dataset.dye===select.value));
+    }
     panels[1].field.hidden=!coop;
     last=-Infinity;
   };
   const click=event=>{
     const preset=event.target.closest('[data-hero-preset]'),turn=event.target.closest('[data-hero-turn]');
-    if(preset){for(const select of Object.values(panels[+preset.dataset.heroOwner].selects))select.value=preset.dataset.heroPreset;last=-Infinity;}
+    if(preset){for(const select of Object.values(panels[+preset.dataset.heroOwner].selects))select.value=preset.dataset.heroPreset;update();}
     if(turn){panels[+turn.dataset.heroTurn].direction=(panels[+turn.dataset.heroTurn].direction+1)%4;last=-Infinity;}
   };
   function draw(time){

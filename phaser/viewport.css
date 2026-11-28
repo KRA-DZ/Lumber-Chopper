@@ -385,3 +385,42 @@ dialog :is(.build-option,.activity-card,.camp-card,.worker-cell,.inventory-slot)
   .hero-color-settings {gap:2px;}
   #heroDialog .hero-live-preview {max-height:90px;}
 }
+
+#heroDialog {
+  --paper:url("../src/assets/menu/paper.webp");
+  --beam:url("../src/assets/menu/beam.webp");
+  color:#422716; font-family:Georgia,serif; border:0; border-radius:4px;
+  width:min(1030px,94vw); box-sizing:border-box;
+  padding:0 clamp(16px,2.7vw,42px) 12px;
+  background:var(--beam) left top/2.8% auto repeat-y,var(--beam) right top/2.8% auto repeat-y,var(--paper) repeat;
+}
+#heroDialog .hero-menu {gap:clamp(3px,1dvh,10px);}
+#heroTitle {width:100%;height:clamp(48px,12dvh,112px);overflow:hidden;
+  background:url("../src/assets/menu/crown.webp") center/100% 100% no-repeat;
+  border:0;padding:0;color:transparent;text-shadow:none;}
+.new-run-title {margin:0;text-align:center;font:bold clamp(18px,4dvh,36px)/1 Georgia,serif;}
+.hero-settings {grid-template-columns:1fr 1fr;padding:3px 1.5%;gap:5px;background:none;border:0;}
+.hero-settings>label {display:flex;align-items:center;font-weight:bold;}
+.hero-settings fieldset {grid-column:1/-1;justify-content:center;}
+.hero-settings fieldset legend {position:absolute;clip-path:inset(50%);}
+.hero-settings fieldset label {padding:3px 14px;border:1px solid #80552e;border-radius:15px;background:#f9e8c7;}
+.hero-settings fieldset label:has(:checked) {color:#ffecb2;background:#694121;}
+.hero-save {background:var(--paper);border:3px double #966c3c;}
+#heroDialog .hero-save p {color:#432715;font:bold 14px Georgia,serif;}
+.hero-customizer fieldset {background:var(--paper);border:4px double #ab7b43;
+ grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);padding:6px 3%;gap:4px;}
+.hero-customizer legend {text-align:center;padding:2px 18px;color:#fff0c9;background:#714723;border:3px double #c29b63;border-radius:15px;}
+.portrait-picker {display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;}
+.portrait-picker select {grid-column:1/-1;}
+#heroDialog .portrait-picker button {background:#efd6a9;color:#4a321f;border:2px ridge #aa865a;}
+#heroDialog .hero-live-preview {max-width:180px;max-height:23dvh;}
+.hero-color-settings {align-content:center;gap:2px;font:bold clamp(12px,1.7dvh,16px) Georgia,serif;}
+.swatch-row {display:flex;gap:5px;margin-bottom:3px;}
+#heroDialog .swatch-row button {background:var(--dye);width:clamp(20px,3dvh,32px);aspect-ratio:1;min-height:0;padding:0;border:2px ridge #e3c595;border-radius:4px;}
+#heroDialog .swatch-row button[aria-pressed=true] {outline:2px solid #9a6517;outline-offset:1px;}
+.hero-customizer details {grid-column:1/-1;font-size:11px;}
+.hero-customizer summary {cursor:pointer;}
+#heroDialog :is([data-session-continue],[data-hero-start]) {background:#eeb847 url("../src/assets/menu/gold.webp") center/100% 100%;color:#372313;border:0;border-radius:8px;font:bold clamp(15px,3dvh,27px) Georgia,serif;padding:8px 24px;}
+.hero-actions {justify-content:center;}
+.hero-actions button {flex:0 1 55%;}
+@media(max-width:600px){.hero-settings>label {display:grid;}.hero-actions button{flex:1;}.hero-customizer {grid-template-columns:1fr;}}
