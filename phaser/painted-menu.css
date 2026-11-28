@@ -1,6 +1,6 @@
 /* All positions on the wide board are relative to the 1557 × 880 painting. */
-#heroDialog {container-type:inline-size;border:0;padding:0;margin:auto;width:min(100vw,176.93dvh);height:auto;aspect-ratio:1557/880;max-width:none;max-height:none;overflow:visible;box-shadow:none;background:url("../src/assets/menu/scene-desktop.webp") center/100% 100%;}
-#heroDialog::backdrop {background:#211f27 url("../src/assets/menu/scene-desktop.webp") center/cover;}
+#heroDialog {container-type:inline-size;border:0;padding:0;margin:auto;width:min(84vw,148.61dvh);height:auto;aspect-ratio:1557/880;max-width:none;max-height:none;overflow:visible;box-shadow:none;background:url("../src/assets/menu/shift-board.webp") center/100% 100%;}
+#heroDialog::backdrop {background:#211f27 url("../src/assets/menu/camp-landscape.webp") center/cover;}
 #heroDialog .hero-menu {position:absolute;inset:0;display:block;color:#392113;font:700 1.52cqw/1.06 Georgia,serif;}
 #heroDialog :is(.hero-heading,.new-run-title,.hero-settings legend,.hero-settings>label,.hero-customizer legend,.portrait-picker>select) {font-size:0;}
 #heroDialog #heroTitle {background:none;height:0;overflow:hidden;}
@@ -50,7 +50,7 @@
 #heroDialog:has(.hero-save[hidden]) .hero-menu::before {content:"Первая смена";position:absolute;top:20.1%;left:24%;color:#49311d;}
 #heroDialog:has([data-session-continue][hidden]) .hero-menu::after {content:"";position:absolute;top:17.61%;left:56.71%;width:25%;height:8.41%;background:url("../src/assets/menu/continue.png") center/100% 100%;filter:grayscale(.88);opacity:.62;pointer-events:none;}
 @media (orientation:portrait) {
-  #heroDialog {width:100vw;aspect-ratio:auto;height:min(95dvh,166vw);background:var(--paper);border:5px ridge #966539;}
+  #heroDialog {width:94vw;aspect-ratio:auto;height:min(86dvh,158vw);background:var(--paper);border:5px ridge #966539;}
   #heroDialog #heroTitle {height:16cqw;background:url("../src/assets/menu/crown.webp") center/100% 100%;}
   #heroDialog .hero-menu {font-size:4cqw;}
   #heroDialog .hero-save p {left:4%;top:14%;width:51%;font-size:3cqw;}
