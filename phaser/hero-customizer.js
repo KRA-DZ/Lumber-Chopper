@@ -56,6 +56,17 @@ export function createHeroCustomizer(scene,form){
   });
   function choices(){return panels.map((p,i)=>({appearance:normalizeAppearance(i?p.appearance.value:new FormData(form).get('appearance')),colors:normalizeHeroColors(Object.fromEntries(HERO_MATERIALS.map(k=>[k,p.selects[k].value])))}));}
   const paintings=new Map();
+  let braidMask;
+  const stencil=new Image();
+  stencil.onload=()=>{
+    const layer=document.createElement('canvas');
+    layer.width=stencil.width;layer.height=stencil.height;
+    const ctx=layer.getContext('2d');
+    ctx.drawImage(stencil,0,0);
+    braidMask=ctx.getImageData(0,0,layer.width,layer.height).data;
+    panels.filter(p=>p.appearance.value==='woodcutter').forEach(paint);
+  };
+  stencil.src='./src/assets/menu/woodcutter-hair.png';
   function paint(panel){
     const id=panel.appearance.value;
     if(!paintings.has(id)){
@@ -66,7 +77,7 @@ export function createHeroCustomizer(scene,form){
     const image=paintings.get(id);
     if(!image.naturalWidth)return;
     const canvas=panel.painting,ctx=canvas.getContext('2d',{willReadFrequently:true});
-    ctx.clearRect(0,0,canvas.width,canvas.height);
+    canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;
     ctx.drawImage(image,0,0,canvas.width,canvas.height);
     canvas.setAttribute('role','img');canvas.setAttribute('aria-label',HERO_APPEARANCES[id].name);
     const frame=ctx.getImageData(0,0,canvas.width,canvas.height),pixels=frame.data;
@@ -75,7 +86,7 @@ export function createHeroCustomizer(scene,form){
       const y=Math.floor(i/4/canvas.width),x=(i/4)%canvas.width;
       const r=pixels[i],g=pixels[i+1],b=pixels[i+2];
       let part;
-      if(y<45 && x>39 && x<111 && r>g*1.12 && g>b*1.12 && r<172)part='hair';
+      if(id==='woodcutter' ? braidMask?.[i]>0 : y<45 && x>39 && x<111 && r>g*1.12 && g>b*1.12 && r<172)part='hair';
       else if(y>62 && y<151 && (id==='traveler'?g>=r*.86 && g>b*1.12:b>g*1.12))part='jacket';
       else if(y>156 && y<248 && x>23 && x<119)part='pants';
       if(!part)continue;
