@@ -29,7 +29,7 @@ try:
             if mobile:q.locator('[name=appearance][value=woodcutter]').check()
             else:
                 q.locator('[name=players][value="2"]').check()
-                q.locator('[data-customize-player="1"]').click()
+                assert q.locator('[data-hero-player="0"]').is_visible()
                 q.wait_for_selector('[data-hero-player="1"]')
                 q.select_option('[name=appearance2]','traveler')
                 q.locator('[data-hero-player="1"] [data-hero-preset=mist]').click()

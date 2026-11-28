@@ -599,6 +599,20 @@
         <h2 id="heroTitle">Лесная смена</h2>
         <p data-hero-error role="alert"></p>
       </header>
+      <section class="hero-save" data-hero-save aria-label="Сохранённая игра" hidden>
+        <p data-session-info role="status"></p>
+        <p data-session-goal></p>
+        <button type="button" data-session-continue hidden>Продолжить смену</button>
+      </section>
+      <section class="hero-settings" aria-label="Параметры новой смены">
+        <label>Имя для рекордов <input name="runName" maxlength="32" placeholder="Лесоруб" /></label>
+        <label>Темп смены <select name="tempo"><option value="normal">Обычный · 10 мин</option><option value="quick">Быстрый · 4 мин</option></select></label>
+        <fieldset>
+          <legend>Режим игры</legend>
+          <label><input type="radio" name="players" value="1" checked /> Соло</label>
+          <label title="На одном компьютере: WASD и E / стрелки и Enter"><input type="radio" name="players" value="2" /> Вдвоём</label>
+        </fieldset>
+      </section>
       <div class="hero-stage">
         <fieldset class="hero-choices">
           <legend data-hero-legend>Персонаж</legend>
@@ -626,29 +640,12 @@
         <section class="hero-look" aria-label="Внешность">
           <div class="hero-look-heading">
             <h3>Внешность</h3>
-            <div class="hero-player-nav" data-hero-player-nav hidden>
-              <button type="button" data-customize-player="0">Игрок 1</button>
-              <button type="button" data-customize-player="1">Игрок 2</button>
-            </div>
+
           </div>
           <div data-hero-customizer class="hero-customizer"></div>
         </section>
       </div>
-      <section class="hero-settings" aria-label="Параметры новой смены">
-        <label>Имя для рекордов <input name="runName" maxlength="32" placeholder="Лесоруб" /></label>
-        <label>Темп смены <select name="tempo"><option value="normal">Обычный · 10 мин</option><option value="quick">Быстрый · 4 мин</option></select></label>
-        <fieldset>
-          <legend>Режим игры</legend>
-          <label><input type="radio" name="players" value="1" checked /> Соло</label>
-          <label title="На одном компьютере: WASD и E / стрелки и Enter"><input type="radio" name="players" value="2" /> Вдвоём</label>
-        </fieldset>
-      </section>
-      <section class="hero-save" data-hero-save aria-label="Сохранённая игра" hidden>
-        <p data-session-info role="status"></p>
-        <p data-session-goal></p>
-      </section>
       <div class="hero-actions">
-        <button type="button" data-session-continue hidden>Продолжить смену</button>
         <button type="submit" data-hero-start>Начать смену</button>
       </div>
     </form>

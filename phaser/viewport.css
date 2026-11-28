@@ -351,3 +351,37 @@ dialog :is(.build-option,.activity-card,.camp-card,.worker-cell,.inventory-slot)
   #heroTitle { font-size:24px; }
   #heroDialog .hero-actions button { min-height:34px; }
 }
+
+/* Camp menu: painted scenery sits outside the readable parchment surface. */
+#heroDialog::backdrop {
+  background: url("../src/assets/menu/forest.webp") left center / max(18vw,150px) 100% no-repeat,
+    url("../src/assets/menu/camp.webp") right center / max(18vw,150px) 100% no-repeat, #302c31;
+}
+#heroDialog {
+  color:#3d2518; width:min(920px,calc(100vw - 16px)); border:5px ridge #966032;
+  background:radial-gradient(ellipse at top,#fff1ce,#e9c998 80%,#d5ab76);
+  box-shadow:inset 0 0 0 2px #b28753,0 8px 28px #221810bb;
+}
+#heroTitle {background:linear-gradient(#825133,#4b3022);color:#ffedc3;padding:5px;border:2px ridge #a57d50;}
+.hero-settings,.hero-save,.hero-customizer fieldset,.hero-card {
+  color:#3d2518;background:#f5dfb7;border:1px solid #ae8352;
+}
+.hero-stage {grid-template-columns:1fr;}
+.hero-choices {display:flex;}
+.hero-card {flex-direction:row;padding:3px 8px 3px 24px;}
+.hero-card img {height:34px;}
+.hero-card:has(input:checked) {background:#f7d489;border-color:#835124;}
+.hero-customizer {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:8px;}
+.hero-choices legend,.hero-look h3,#heroDialog .hero-save p,#heroDialog [data-session-goal] {color:#53351f;}
+.hero-customizer legend {font:bold 15px Georgia,serif;color:#53351f;}
+.hero-menu select,.hero-menu input:not([type=radio]) {background:#fff1d4;color:#372416;border-color:#9d7951;}
+.hero-save {align-items:center;}
+.hero-save button {margin-left:auto!important;}
+#heroDialog .hero-actions button {background:linear-gradient(#e4be7a,#be8e50);color:#352218;}
+#heroDialog [data-session-continue] {background:linear-gradient(#ffda74,#e4a239);color:#37220c;}
+@media(max-height:500px) {
+  #heroDialog {--hero-gap:3px;padding:5px;}
+  .hero-card img {height:20px;}
+  .hero-color-settings {gap:2px;}
+  #heroDialog .hero-live-preview {max-height:90px;}
+}

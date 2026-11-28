@@ -4,13 +4,12 @@ import {heroPreviewFrame} from './hero-color-art.js';
 
 export function createHeroCustomizer(scene,form){
   const root=form.querySelector('[data-hero-customizer]'),pack=scene.registry.get('peoplePack');
-  const playerNav=form.querySelector("[data-hero-player-nav]");
   const heroLegend=form.querySelector("[data-hero-legend]");
-  let activePlayer=0;
   root.replaceChildren();let secondTouched=false,request=0,last=-Infinity;
   const panels=[0,1].map(i=>{
     const field=document.createElement('fieldset');field.dataset.heroPlayer=String(i);
     field.setAttribute("aria-label", `Цвета игрока ${i+1}`);
+    const legend=document.createElement('legend');legend.textContent='Игрок '+(i+1);field.append(legend);
     const settings=document.createElement("div");settings.className="hero-color-settings";
     let appearance=null;
     if(i){const label=document.createElement('label');label.textContent='Персонаж ';
@@ -40,12 +39,8 @@ export function createHeroCustomizer(scene,form){
     if(event?.target.name==='appearance2')secondTouched=true;
     if(event?.target.name==='appearance'&&!secondTouched)panels[1].appearance.value=new FormData(form).get('appearance')==='woodcutter'?'traveler':'woodcutter';
     const coop=new FormData(form).get("players")==="2";
-    if(!coop)activePlayer=0;
-    playerNav.hidden=!coop;
     heroLegend.textContent=coop?"Персонаж игрока 1":"Персонаж";
-    for(const button of playerNav.querySelectorAll("button"))
-      button.setAttribute("aria-pressed",String(+button.dataset.customizePlayer===activePlayer));
-    for(const [i,panel] of panels.entries())panel.field.hidden=i!==activePlayer;
+    panels[1].field.hidden=!coop;
     last=-Infinity;
   };
   const click=event=>{
@@ -53,13 +48,6 @@ export function createHeroCustomizer(scene,form){
     if(preset){for(const select of Object.values(panels[+preset.dataset.heroOwner].selects))select.value=preset.dataset.heroPreset;last=-Infinity;}
     if(turn){panels[+turn.dataset.heroTurn].direction=(panels[+turn.dataset.heroTurn].direction+1)%4;last=-Infinity;}
   };
-  const switchPlayer=event=>{
-    const button=event.target.closest("[data-customize-player]");
-    if(!button)return;
-    activePlayer=Number(button.dataset.customizePlayer);
-    update();
-  };
-  playerNav.addEventListener("click",switchPlayer);
   function draw(time){
     if(time-last>=125&&!document.hidden){last=time;const profiles=choices();
       panels.forEach((p,i)=>{
@@ -77,5 +65,5 @@ export function createHeroCustomizer(scene,form){
     request=requestAnimationFrame(draw);
   }
   form.addEventListener('change',update);root.addEventListener('click',click);update();request=requestAnimationFrame(draw);
-  return {choices,dispose(){cancelAnimationFrame(request);form.removeEventListener('change',update);root.removeEventListener('click',click);playerNav.removeEventListener('click',switchPlayer);for(const p of panels)p.cache.clear();}};
+  return {choices,dispose(){cancelAnimationFrame(request);form.removeEventListener('change',update);root.removeEventListener('click',click);for(const p of panels)p.cache.clear();}};
 }
