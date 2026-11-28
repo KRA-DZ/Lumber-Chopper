@@ -22,6 +22,7 @@ export function selectHero(scene, start) {
   resume.hidden=!saved.data;
   if(saved.data){
     const s=saved.data.actors[0].state,count=saved.data.actors.length;
+    if(count===2&&!touchOnly){mode.checked=true;mode.dispatchEvent(new Event("change",{bubbles:true}));}
     info.textContent+=(info.textContent?' ':'')+`${saved.data.name} · день ${s.calendarDay+1} · ${count===2?'вдвоём':'один игрок'}`;
     const project=CAMP_PROJECTS.find(p=>p.id===s.buildProject);
     const order=BUYER_ORDERS.find(o=>o.id===s.buyerOrders?.active?.id);

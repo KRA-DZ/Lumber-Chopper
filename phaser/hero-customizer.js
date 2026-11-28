@@ -26,6 +26,8 @@ export function createHeroCustomizer(scene,form){
       return button;
     }
     const canvas=document.createElement('canvas');canvas.width=192;canvas.height=208;canvas.className='hero-live-preview';canvas.dataset.heroPreview=String(i);canvas.setAttribute('role','img');canvas.setAttribute('aria-label',`Предпросмотр героя игрока ${i+1}`);portrait.append(arrow(-1,'Предыдущий герой'),canvas,arrow(1,'Следующий герой'),appearance);field.append(portrait);
+    const painting=document.createElement('canvas');painting.className='painted-hero';
+    painting.width=146;painting.height=294;portrait.append(painting);
     const controls=document.createElement('div');controls.className='hero-preview-controls';
     const turn=document.createElement('button');turn.type='button';turn.dataset.heroTurn=String(i);turn.textContent='Повернуть';
     const motion=document.createElement('select');motion.dataset.heroMotion=String(i);motion.setAttribute('aria-label','Действие в предпросмотре');
@@ -50,9 +52,40 @@ export function createHeroCustomizer(scene,form){
     const more=document.createElement('details'),summary=document.createElement('summary');
     summary.textContent='Предпросмотр и наборы';more.append(summary,controls,presets);
     field.append(settings,more);
-    root.append(field);return {field,appearance,canvas,motion,selects,direction:0,cache:new Map(),signature:''};
+    root.append(field);return {field,appearance,painting,canvas,motion,selects,direction:0,cache:new Map(),signature:''};
   });
   function choices(){return panels.map((p,i)=>({appearance:normalizeAppearance(i?p.appearance.value:new FormData(form).get('appearance')),colors:normalizeHeroColors(Object.fromEntries(HERO_MATERIALS.map(k=>[k,p.selects[k].value])))}));}
+  const paintings=new Map();
+  function paint(panel){
+    const id=panel.appearance.value;
+    if(!paintings.has(id)){
+      const image=new Image();paintings.set(id,image);
+      image.onload=()=>panels.filter(p=>p.appearance.value===id).forEach(paint);
+      image.src='./src/assets/menu/'+id+'.png';
+    }
+    const image=paintings.get(id);
+    if(!image.naturalWidth)return;
+    const canvas=panel.painting,ctx=canvas.getContext('2d',{willReadFrequently:true});
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.drawImage(image,0,0,canvas.width,canvas.height);
+    canvas.setAttribute('role','img');canvas.setAttribute('aria-label',HERO_APPEARANCES[id].name);
+    const frame=ctx.getImageData(0,0,canvas.width,canvas.height),pixels=frame.data;
+    for(let i=0;i<pixels.length;i+=4){
+      if(!pixels[i+3])continue;
+      const y=Math.floor(i/4/canvas.width),x=(i/4)%canvas.width;
+      const r=pixels[i],g=pixels[i+1],b=pixels[i+2];
+      let part;
+      if(y<45 && x>39 && x<111 && r>g*1.12 && g>b*1.12 && r<172)part='hair';
+      else if(y>62 && y<151 && (id==='traveler'?g>=r*.86 && g>b*1.12:b>g*1.12))part='jacket';
+      else if(y>156 && y<248 && x>23 && x<119)part='pants';
+      if(!part)continue;
+      const dye=HERO_PALETTES[panel.selects[part].value][part];
+      if(!dye)continue;
+      const shade=(r*.21+g*.72+b*.07)/75;
+      for(let c=0;c<3;c++)pixels[i+c]=parseInt(dye.slice(1+c*2,3+c*2),16)*shade;
+    }
+    ctx.putImageData(frame,0,0);
+  }
   const update=event=>{
     if(event?.target.name==='appearance2')secondTouched=true;
     if(event?.target.name==='appearance'&&!secondTouched)panels[1].appearance.value=new FormData(form).get('appearance')==='woodcutter'?'traveler':'woodcutter';
@@ -62,6 +95,7 @@ export function createHeroCustomizer(scene,form){
       for(const button of row.children)button.setAttribute('aria-pressed',String(button.dataset.dye===select.value));
     }
     panels[1].field.hidden=!coop;
+    panels.forEach(paint);
     last=-Infinity;
   };
   const click=event=>{
