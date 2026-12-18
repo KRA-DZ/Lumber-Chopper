@@ -388,5 +388,95 @@
       10,
       41
     ]
+  },
+  "side.0.ready": {
+    "x": 441,
+    "y": 393,
+    "width": 14,
+    "height": 44,
+    "anchor": [
+      7,
+      44
+    ]
+  },
+  "side.0.damaged": {
+    "x": 457,
+    "y": 393,
+    "width": 14,
+    "height": 44,
+    "anchor": [
+      7,
+      44
+    ]
+  },
+  "side.0.broken": {
+    "x": 473,
+    "y": 393,
+    "width": 14,
+    "height": 44,
+    "anchor": [
+      7,
+      44
+    ]
+  },
+  "side.1.ready": {
+    "x": 489,
+    "y": 393,
+    "width": 14,
+    "height": 44,
+    "anchor": [
+      7,
+      44
+    ]
+  },
+  "side.1.damaged": {
+    "x": 1,
+    "y": 475,
+    "width": 14,
+    "height": 44,
+    "anchor": [
+      7,
+      44
+    ]
+  },
+  "side.1.broken": {
+    "x": 17,
+    "y": 475,
+    "width": 14,
+    "height": 44,
+    "anchor": [
+      7,
+      44
+    ]
+  },
+  "side.2.ready": {
+    "x": 33,
+    "y": 475,
+    "width": 14,
+    "height": 44,
+    "anchor": [
+      7,
+      44
+    ]
+  },
+  "side.2.damaged": {
+    "x": 49,
+    "y": 475,
+    "width": 14,
+    "height": 44,
+    "anchor": [
+      7,
+      44
+    ]
+  },
+  "side.2.broken": {
+    "x": 65,
+    "y": 475,
+    "width": 14,
+    "height": 44,
+    "anchor": [
+      7,
+      44
+    ]
   }
 }

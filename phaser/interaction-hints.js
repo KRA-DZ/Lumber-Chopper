@@ -45,7 +45,13 @@ export class InteractionHints{
           .lineStyle(1,HINT_STYLE.border,HINT_STYLE.borderAlpha).strokeRoundedRect(0,0,bw,bh,HINT_STYLE.radius);
       }
       const anchor={x:view.x+(player.x-camera.worldView.x)*(camera.zoom||1),y:view.y+(player.y-camera.worldView.y)*(camera.zoom||1)};
-      const bounds=placeHintBox(anchor,panel.text.width+20,panel.text.height+18,view,blocked);
+      const obstacles=blocked.slice();
+      if(w.fire?.visible){
+        const zoom=camera.zoom||1;
+        obstacles.push({x:view.x+(w.fire.x-camera.worldView.x-64)*zoom,
+          y:view.y+(w.fire.y-camera.worldView.y-148)*zoom,width:128*zoom,height:160*zoom});
+      }
+      const bounds=placeHintBox(anchor,panel.text.width+20,panel.text.height+18,view,obstacles);
       panel.bounds=bounds;panel.root.setPosition(Math.round(bounds.x),Math.round(bounds.y)).setVisible(true);blocked.push(bounds);
     }
   }

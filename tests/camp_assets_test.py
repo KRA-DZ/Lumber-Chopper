@@ -46,6 +46,29 @@ class CampAssets(unittest.TestCase):
             self.assertEqual(len(sizes), 1)
             self.assertEqual(len(hashes), 4)
 
+    def test_cold_hearth_and_side_rails_remain_visible(self):
+        frames = json.loads((self.folder / "defenses.json").read_text())
+        atlas = Image.open(self.folder / "defenses.png").getchannel("A")
+
+        def alpha(key):
+            frame = frames[key]
+            x, y = frame["x"], frame["y"]
+            return atlas.crop((x, y, x + frame["width"], y + frame["height"]))
+
+        for level in range(3):
+            cold = alpha(f"hearth.{level}.cold")
+            # A few scattered embers cannot stand in for the whole unlit hearth.
+            self.assertGreater(cold.histogram()[255], 800)
+            for phase in range(4):
+                lit = alpha(f"hearth.{level}.{phase}")
+                self.assertLess(lit.getbbox()[1], cold.getbbox()[1])
+                self.assertEqual(lit.getbbox()[3], cold.getbbox()[3])
+            side = alpha(f"side.{level}.ready")
+            for y in range(side.height):
+                self.assertGreaterEqual(side.crop((0, y, side.width, y + 1)).histogram()[255], 8)
+            broken = alpha(f"side.{level}.broken")
+            self.assertIsNone(broken.crop((0, 15, broken.width, 29)).getbbox())
+
     def test_no_overlap_or_hidden_matte(self):
         boxes = []
         for key, f in self.meta["frames"].items():

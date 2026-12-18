@@ -8,7 +8,7 @@ import {campRoomLevel} from './camp-assets.js';
 export class CampServicesView {
   constructor(scene) {
     this.scene = scene; this.rocks = new Map();
-    this.store = scene.addImage("interior.warehouse", CAMP_SERVICE.store.x, CAMP_SERVICE.store.y).setScale(1.4).setInteractive().setData("campStore", true);
+    this.store = scene.addImage("interior.warehouse", CAMP_SERVICE.store.x, CAMP_SERVICE.store.y).setScale(1.12).setInteractive().setData("campStore", true);
     this.storeProps=[];
     this.label = scene.text("", CAMP_SERVICE.store.x, CAMP_SERVICE.store.y + 38, 11, "#edddb2", LAYERS.hints);
     scene.hut.setInteractive({ pixelPerfect: true }).setData("campHouse", true);

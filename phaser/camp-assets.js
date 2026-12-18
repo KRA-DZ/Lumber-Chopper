@@ -114,18 +114,14 @@ export function applyCampArt(scene, art) {
   return art;
 }
 
-// Each side has straight spans. Keep side pickets upright and stagger their
-// feet along the Y axis instead of compressing the entire rail to one pixel.
-function railImage(rail, dx, dy) {
+function railImage(rail, dx, dy, level) {
   const length = Math.round(Math.abs(dx || dy) / 2);
   if (dx) return sprite(length, rail.height, dx < 0 ? length : 0, rail.ay,
     p => p.g.drawImage(rail.bitmap, 0, 0, length, rail.height));
-  return sprite(14, length + rail.height, 7, rail.ay + (dy < 0 ? length : 0), p => {
-    for (let y = 0; y < length; y += 6) {
-      const column = Math.floor(y / length * (rail.width - 6));
-      p.g.drawImage(rail.bitmap, column, 0, 6, rail.height, 0, y, 14, rail.height);
-    }
-  });
+  // The side rail connects the tops of the posts, above their ground anchors.
+  const elevation = 20 + level * 7;
+  return sprite(14, length + elevation, 7, elevation + (dy < 0 ? length : 0),
+    p => p.g.drawImage(rail.bitmap, 0, 0, 14, length));
 }
 
 export function railKey(id, state, level) {
@@ -155,9 +151,9 @@ export function applyCampFrames(art, sources) {
     const dx = b.x-a.x, dy = b.y-a.y;
     for (let level=0; level<=2; level++) {
       for (const state of ["ready", "damaged", "broken"]) {
-        const key = "rail."+level+"."+state;
+        const key = (dx ? "rail." : "side.")+level+"."+state;
         const span = key+":"+dx+":"+dy;
-        if (!spans.has(span)) spans.set(span, railImage(pack.get(key), dx, dy));
+        if (!spans.has(span)) spans.set(span, railImage(pack.get(key), dx, dy, level));
         sources.set(railKey(a.id,state,level), spans.get(span));
       }
     }

@@ -5,7 +5,7 @@ import {CAMP_PROJECTS,hasCampBuilding} from '../game/camp-projects.js';
 export class CampHubView{
   constructor(scene){
     this.scene=scene;
-    this.workshop=scene.addImage('interior.workshop',CAMP_HUB.workshop.x,CAMP_HUB.workshop.y);
+    this.workshop=scene.addImage('interior.workshop',CAMP_HUB.workshop.x,CAMP_HUB.workshop.y).setScale(1.65);
     this.parts=[this.workshop,
       scene.addImage('interior.bench',CAMP_HUB.counter.x,CAMP_HUB.counter.y-12),
       scene.addImage('world.tools',CAMP_HUB.workshop.x+45,CAMP_HUB.workshop.y+15).setScale(1.5)];

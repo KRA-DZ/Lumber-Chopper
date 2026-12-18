@@ -293,7 +293,7 @@ function upgradedFacade(kind,level,damaged=false) {
     paste(out,final?blade:saw,78,79,30,30);
   }
   paste(out,roof,0,final?0:9,128,final?75:65);
-  if(house || kind==='warehouse' || (shop&&level>=2)) {
+  if(house || kind==='warehouse') {
     // Central dormer, with a boarded window when the house is damaged.
     paste(out,crop(walls,192,185,32,54),47,34,34,31);
     const gable=crop(roofs,32,80,80,94);
@@ -331,7 +331,7 @@ for(const [kind,w,h,foot] of [
 }
 
 // Camp defenses. Fixed anchors keep the ground contact identical at every tier.
-const defenses=blank(512,512);
+const defenses=blank(512,576);
 const defenseFrames={};
 let nextX=1,nextY=1,rowHeight=0;
 function registerDefense(key,image,foot) {
@@ -355,30 +355,47 @@ const beam=crop(props,83,160,58,32);
 const iron=crop(bench,0,314,32,26);
 function fireFrame(level,frame) {
   const out=blank(64,80);
-  const size=40+level*10;
   if(level===2) {
     paste(out,masonry,2,47,60,27);
     paste(out,iron,9,55,46,16);
+    paste(out,crop(cold,4,24,24,19),2,29,60,32);
+  } else {
+    if(level===1) paste(out,masonry,3,44,58,30);
+    const size=52+level*8;
+    paste(out,crop(cold,2,72,28,21),32-size/2,36-level*12,size,38);
   }
-  const base=level===0 ? crop(cold,0,206,32,30) : level===1 ? crop(cold,2,70,28,23) : crop(cold,4,24,24,19);
-  const baseHeight=[40,34,32][level];
-  paste(out,base,32-size/2,74-baseHeight-(level===2?13:0),size,baseHeight);
   if(frame>=0) {
-    const flame=crop(flames,frame*32,level===2?9:5,32,level===2?26:30);
-    paste(out,flame,32-size/2,26-level*13,size,39+level*5);
+    const flame=crop(flames,frame*32,8,32,26);
+    paste(out,flame,2,12-level*6,60,50);
+  }
+  return out;
+}
+// Use one shaded log from the cabin wall for both axes of the fence.
+const logRail=crop(walls,2,191,27,9);
+const logEnd=crop(walls,1,185,30,6);
+const upright=blank(logRail.h,logRail.w);
+for(let y=0;y<logRail.h;y++) for(let x=0;x<logRail.w;x++)
+  upright.data.writeUInt32LE(logRail.data.readUInt32LE(4*(y*logRail.w+x)),4*(x*upright.w+y));
+function fenceSide(level,state) {
+  const out=blank(14,44);
+  paste(out,upright,2,0,10,44);
+  if(level>0) for(const y of [9,31]) paste(out,level===1?logEnd:iron,0,y,14,5);
+  if(state!=='ready') {
+    const gap=state==='broken'?16:3;
+    out.data.fill(0,4*14*(22-gap),4*14*(22+gap));
   }
   return out;
 }
 function fenceFrame(level,state) {
   const out=blank(64,40);
-  if(level===0) paste(out,pickets,0,16,64,20);
-  if(level===1) {
-    paste(out,pickets,0,6,64,30);
-    paste(out,beam,0,21,64,9);
+  if(level>0) for(let x=0;x<64;x+=11) {
+    paste(out,upright,x,8,9,28);
+    paste(out,logEnd,x,6,9,4);
   }
+  paste(out,logRail,0,16-level*3,64,7);
+  paste(out,logRail,0,28-level*2,64,7);
   if(level===2) {
-    paste(out,pickets,0,2,64,28);
-    paste(out,iron,0,18,64,13);
+    paste(out,iron,0,17,64,6);
     for(const x of [0,32]) paste(out,masonry,x,27,32,11);
   }
   if(state!=='ready') {
@@ -393,7 +410,8 @@ function fenceFrame(level,state) {
 function fencePost(level,broken) {
   const out=blank(20,44);
   const h=broken?11:27+7*level;
-  paste(out,timber,4,42-h,12,h);
+  paste(out,upright,4,42-h,12,h);
+  paste(out,logEnd,4,41-h,12,5);
   if(level>0) paste(out,level===1?beam:iron,2,42-h,16,9);
   if(level===2) paste(out,masonry,1,32,18,11);
   return out;
@@ -449,6 +467,9 @@ for(let level=0;level<3;level++) {
   for(const state of ['ready','broken'])
     registerDefense('post.'+level+'.'+state,fencePost(level,state==='broken'),41);
 }
+for(let level=0;level<3;level++)
+  for(const state of ['ready','damaged','broken'])
+    registerDefense('side.'+level+'.'+state,fenceSide(level,state),44);
 save(root+'/camp/defenses.png',defenses);
 writeFileSync(root+'/camp/defenses.json',JSON.stringify(defenseFrames,null,2)+'\n');
 

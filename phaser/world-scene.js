@@ -314,7 +314,7 @@ export class WorldScene extends Phaser.Scene {
       g.fillStyle(0x785330).fillRect(b.x - 90, b.y + sy * 31, 180, 4);
   }
   createCamp() {
-    this.stall = this.addImage("stall", CAMP.stall.x, CAMP.stall.y)
+    this.stall = this.addImage("stall", CAMP.stall.x, CAMP.stall.y).setScale(1.25)
       .setInteractive({ pixelPerfect: true })
       .setData("shop", true);
     this.merchantTent = this.addImage(
