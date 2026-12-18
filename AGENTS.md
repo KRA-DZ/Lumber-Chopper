@@ -1,3 +1,18 @@
+# Project Guidelines
+
+## Tech & Architecture
+- Genre & Stack: [укажите жанр и движок, например: 2D Platformer, TypeScript + Phaser 3 + Vite]
+- Key Directories: [укажите папки, например: `src/scenes/`, `src/entities/`, `public/assets/`]
+
+## Image Generation & Assets Rules
+- NEVER generate new PNG images via `$imagegen` unless explicitly requested in the prompt (to save subscription limits).
+- Never draw primitive geometric placeholders if a sprite already exists in `public/`.
+
+## Communication & Token Efficiency (STRICT)
+- Keep code changes modular; read only the specific files mentioned in the prompt.
+- Do NOT paste full code blocks or write long explanations in chat.
+- Always reply in Russian with a concise bulleted list (max 5–6 short lines) summarizing modified files and implemented changes.
+
 # Работа с Lumber-Chopper
 
 Цель: минимально достаточные чтение, изменения и проверки с сохранением корректности. Общение с пользователем — по-русски, кратко: что изменено, что проверено, что мешает завершению.
