@@ -21,6 +21,26 @@ class SawmillAssets(unittest.TestCase):
             (f["x"], f["y"], f["x"] + f["width"], f["y"] + f["height"])
         )
 
+    def test_restoration_silhouettes_and_moving_parts(self):
+        with Image.open(FOLDER / "stages.png") as sheet:
+            self.assertEqual(sheet.size, (640, 144))
+            heights = []
+            for x in range(0, 640, 160):
+                alpha = sheet.crop((x, 0, x + 160, 144)).getchannel("A")
+                self.assertEqual(set(alpha.getdata()), {0, 255})
+                _, top, _, bottom = alpha.getbbox()
+                self.assertGreaterEqual(bottom, 136)
+                heights.append(bottom - top)
+            self.assertEqual(heights, sorted(set(heights)))
+        with Image.open(FOLDER / "smoke.png") as smoke:
+            self.assertEqual(smoke.size, (128, 48))
+            frames = [smoke.crop((x, 0, x + 32, 48)) for x in range(0, 128, 32)]
+            self.assertTrue(all(f.getbbox() for f in frames))
+            self.assertEqual(len({f.tobytes() for f in frames}), 4)
+        with Image.open(FOLDER / "blade.png") as blade:
+            self.assertEqual(blade.size, (20, 20))
+            self.assertIsNotNone(blade.getbbox())
+
     def test_source_and_frame_integrity(self):
         self.assertEqual(self.meta["approvedVariant"], 1)
         self.assertEqual(len(self.meta["frames"]), 36)

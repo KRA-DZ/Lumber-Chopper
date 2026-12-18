@@ -6,6 +6,21 @@ import unittest
 from PIL import Image
 ROOT=Path(__file__).resolve().parents[1]
 class InteriorAssets(unittest.TestCase):
+    def test_upgraded_rooms_and_counters(self):
+        folder = ROOT / 'src/assets/interiors'
+        for name, count in [('house', 3), ('shop', 6), ('counter', 6)]:
+            with Image.open(folder / f'{name}.png') as base:
+                w, h = base.size
+                frames = {base.tobytes()}
+            with Image.open(folder / f'{name}-levels.png') as sheet:
+                self.assertEqual(sheet.size, (w * (count - 1), h))
+                self.assertEqual(set(sheet.getchannel('A').getdata()), {0, 255})
+                for x in range(0, sheet.width, w):
+                    frame = sheet.crop((x, 0, x + w, h))
+                    self.assertIsNotNone(frame.getbbox())
+                    frames.add(frame.tobytes())
+            self.assertEqual(len(frames), count, name)
+
     def test_complete_clean_native_alpha_pack(self):
         folder=ROOT/'src/assets/interiors'
         meta=json.loads((folder/'manifest.json').read_text())

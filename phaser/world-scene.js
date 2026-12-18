@@ -32,7 +32,7 @@ import { CENTER, WORLD, DAY_SECONDS } from "../game/config.js";
 import { CAMP } from "../pixel-art.js";
 import { createWorldDressing } from "../world.js";
 import { bakeConstruction } from "./construction-view.js";
-import { campDamageState } from "./camp-assets.js";
+import { campDamageState, railKey, syncCampFacades } from "./camp-assets.js";
 import { itemShopIcon } from "./item-assets.js";
 import { lootItemIcon } from "./loot-item-assets.js";
 import { Atmosphere } from "./atmosphere.js";
@@ -55,7 +55,7 @@ import { CAMP_PROJECTS, hasCampBuilding, constructionStage } from "../game/camp-
 import { createBuildUi } from "./build-ui.js";
 import { createCampDesk } from "./camp-desk.js";
 import { CampIndustryView } from "./camp-industry-view.js";
-import { materialCostText } from "../game/camp-industry-config.js";
+import { industryLevel, materialCostText } from "../game/camp-industry-config.js";
 import { WorldWorksView } from "./world-works-view.js";
 import { SawmillProductionView } from "./sawmill-production-view.js";
 import {restoreSession} from '../game/session-save.js';
@@ -347,9 +347,9 @@ export class WorldScene extends Phaser.Scene {
       )
       .setScale(2)
       .setDepth(CENTER.y + 8).setVisible(false);
-    this.anims.create({
-      key: "fire.loop",
-      frames: [0, 1, 2].map((i) => ({ key: "forest", frame: `fire.${i}` })),
+    for (let level=0; level<=2; level++) this.anims.create({
+      key: `fire.loop.${level}`,
+      frames: [0, 1, 2, 3].map(i => ({ key:"forest", frame:`camp.hearth.${level}.${i}` })),
       frameRate: 7,
       repeat: -1,
     });
@@ -1051,6 +1051,7 @@ export class WorldScene extends Phaser.Scene {
   }
   syncCamp() {
     const s = this.core.state;
+    syncCampFacades(this);
     if (this.assets.camp && this.lastHousingHealth !== s.campHealth) {
       this.lastHousingHealth = s.campHealth;
       const damaged = s.campHealth < s.maxCampHealth;
@@ -1058,17 +1059,17 @@ export class WorldScene extends Phaser.Scene {
         this.tent,
         damaged ? "campStates.tent.damaged" : "tent",
       );
-      this.assets.setFrame(
-        this.hut,
-        damaged ? "campStates.hut.damaged" : "house",
-      );
     }
-    const key = `${s.campLevel}:${s.buildProject}:${JSON.stringify(s.campBuildings)}:${s.buildWood}:${this.core.defenses?.revision}:${Number(this.core.camp.lit())}`;
+    const hearth=industryLevel(s,"fire"), fence=industryLevel(s,"fence");
+    const key = `${s.campLevel}:${s.buildProject}:${JSON.stringify(s.campBuildings)}:${s.buildWood}:${this.core.defenses?.revision}:${Number(this.core.camp.lit())}:${hearth}:${fence}`;
     if (key === this.lastCampKey) return;
     this.lastCampKey = key;
     this.fire.setVisible(hasCampBuilding(s,"fire"));
-    if (this.core.camp.lit()) this.fire.play("fire.loop", true);
-    else { this.fire.stop(); this.assets.setFrame(this.fire,"unlitFire"); }
+    if (this.core.camp.lit()) this.fire.play(`fire.loop.${hearth}`, true);
+    else {
+      this.fire.stop();
+      this.assets.setFrame(this.fire,hearth ? `camp.hearth.${hearth}.cold` : "unlitFire");
+    }
     this.tent.setVisible(hasCampBuilding(s,"tent"));
     this.hut.setVisible(hasCampBuilding(s,"house"));
     this.partial.setVisible(s.buildWood > 0 && constructionStage(s) < 4 && constructionStage(s) !== 2);
@@ -1090,7 +1091,7 @@ export class WorldScene extends Phaser.Scene {
       for (const d of sections)
         this.fences.push(
           this.addImage(
-            `camp.rail.${d.a.id}.${campDamageState(d.hp, d.maxHP)}`,
+            railKey(d.a.id,campDamageState(d.hp,d.maxHP),fence),
             d.a.x,
             d.a.y,
             d.y,
@@ -1103,7 +1104,7 @@ export class WorldScene extends Phaser.Scene {
         const broken = adjacent.length > 0 && adjacent.every((d) => d.hp <= 0);
         this.fences.push(
           this.addImage(
-            broken ? "camp.post.broken" : "fence",
+            `camp.post.${fence}.${broken ? "broken" : "ready"}`,
             p.x,
             p.y,
             p.y + 1,
@@ -1613,7 +1614,7 @@ export class WorldScene extends Phaser.Scene {
       if (
         key.startsWith("walk.") ||
         key.startsWith("chop.") ||
-        key === "fire.loop"
+        key.startsWith("fire.loop.")
       )
         this.anims.remove(key);
     delete window.lumberPhaser;

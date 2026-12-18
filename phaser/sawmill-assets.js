@@ -3,6 +3,9 @@ import { fortressParts } from "./fortress-assets.js";
 
 const ROOT = "./src/assets/sawmill/";
 export function preloadSawmill(scene) {
+  scene.load.spritesheet("mill.stages", ROOT + "stages.png", {frameWidth:160, frameHeight:144});
+  scene.load.spritesheet("mill.smoke", ROOT + "smoke.png", {frameWidth:32, frameHeight:48});
+  scene.load.image("mill.blade", ROOT + "blade.png");
   scene.load.json("sawmill.manifest", ROOT + "manifest.json");
   scene.load.image("sawmill.source", ROOT + "sawmill.png");
   scene.load.image("sawmill.floors", ROOT + "floors.png");
@@ -115,7 +118,7 @@ export function sawmillParts(location) {
     y = location.entrance.y - 608;
   for (const [id, key, dx, dy] of [
     ["wheel-tracks", "tracks", -32, 96],
-    ["tool-board", "tools", 528, 128],
+    ["tool-board", "tools", 340, -122],
     ["old-cloth", "cloth", 96, -448],
   ])
     parts.push({

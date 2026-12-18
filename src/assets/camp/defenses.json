@@ -1,0 +1,392 @@
+{
+  "tower.0.ready": {
+    "x": 1,
+    "y": 1,
+    "width": 76,
+    "height": 112,
+    "anchor": [
+      38,
+      108
+    ]
+  },
+  "tower.0.damaged": {
+    "x": 79,
+    "y": 1,
+    "width": 76,
+    "height": 112,
+    "anchor": [
+      38,
+      108
+    ]
+  },
+  "tower.0.broken": {
+    "x": 157,
+    "y": 1,
+    "width": 76,
+    "height": 112,
+    "anchor": [
+      38,
+      108
+    ]
+  },
+  "tower.1.ready": {
+    "x": 235,
+    "y": 1,
+    "width": 76,
+    "height": 112,
+    "anchor": [
+      38,
+      108
+    ]
+  },
+  "tower.1.damaged": {
+    "x": 313,
+    "y": 1,
+    "width": 76,
+    "height": 112,
+    "anchor": [
+      38,
+      108
+    ]
+  },
+  "tower.1.broken": {
+    "x": 391,
+    "y": 1,
+    "width": 76,
+    "height": 112,
+    "anchor": [
+      38,
+      108
+    ]
+  },
+  "tower.2.ready": {
+    "x": 1,
+    "y": 115,
+    "width": 76,
+    "height": 112,
+    "anchor": [
+      38,
+      108
+    ]
+  },
+  "tower.2.damaged": {
+    "x": 79,
+    "y": 115,
+    "width": 76,
+    "height": 112,
+    "anchor": [
+      38,
+      108
+    ]
+  },
+  "tower.2.broken": {
+    "x": 157,
+    "y": 115,
+    "width": 76,
+    "height": 112,
+    "anchor": [
+      38,
+      108
+    ]
+  },
+  "hearth.0.cold": {
+    "x": 235,
+    "y": 115,
+    "width": 64,
+    "height": 80,
+    "anchor": [
+      32,
+      74
+    ]
+  },
+  "hearth.0.0": {
+    "x": 301,
+    "y": 115,
+    "width": 64,
+    "height": 80,
+    "anchor": [
+      32,
+      74
+    ]
+  },
+  "hearth.0.1": {
+    "x": 367,
+    "y": 115,
+    "width": 64,
+    "height": 80,
+    "anchor": [
+      32,
+      74
+    ]
+  },
+  "hearth.0.2": {
+    "x": 433,
+    "y": 115,
+    "width": 64,
+    "height": 80,
+    "anchor": [
+      32,
+      74
+    ]
+  },
+  "hearth.0.3": {
+    "x": 1,
+    "y": 229,
+    "width": 64,
+    "height": 80,
+    "anchor": [
+      32,
+      74
+    ]
+  },
+  "rail.0.ready": {
+    "x": 67,
+    "y": 229,
+    "width": 64,
+    "height": 40,
+    "anchor": [
+      32,
+      36
+    ]
+  },
+  "rail.0.damaged": {
+    "x": 133,
+    "y": 229,
+    "width": 64,
+    "height": 40,
+    "anchor": [
+      32,
+      36
+    ]
+  },
+  "rail.0.broken": {
+    "x": 199,
+    "y": 229,
+    "width": 64,
+    "height": 40,
+    "anchor": [
+      32,
+      36
+    ]
+  },
+  "post.0.ready": {
+    "x": 265,
+    "y": 229,
+    "width": 20,
+    "height": 44,
+    "anchor": [
+      10,
+      41
+    ]
+  },
+  "post.0.broken": {
+    "x": 287,
+    "y": 229,
+    "width": 20,
+    "height": 44,
+    "anchor": [
+      10,
+      41
+    ]
+  },
+  "hearth.1.cold": {
+    "x": 309,
+    "y": 229,
+    "width": 64,
+    "height": 80,
+    "anchor": [
+      32,
+      74
+    ]
+  },
+  "hearth.1.0": {
+    "x": 375,
+    "y": 229,
+    "width": 64,
+    "height": 80,
+    "anchor": [
+      32,
+      74
+    ]
+  },
+  "hearth.1.1": {
+    "x": 441,
+    "y": 229,
+    "width": 64,
+    "height": 80,
+    "anchor": [
+      32,
+      74
+    ]
+  },
+  "hearth.1.2": {
+    "x": 1,
+    "y": 311,
+    "width": 64,
+    "height": 80,
+    "anchor": [
+      32,
+      74
+    ]
+  },
+  "hearth.1.3": {
+    "x": 67,
+    "y": 311,
+    "width": 64,
+    "height": 80,
+    "anchor": [
+      32,
+      74
+    ]
+  },
+  "rail.1.ready": {
+    "x": 133,
+    "y": 311,
+    "width": 64,
+    "height": 40,
+    "anchor": [
+      32,
+      36
+    ]
+  },
+  "rail.1.damaged": {
+    "x": 199,
+    "y": 311,
+    "width": 64,
+    "height": 40,
+    "anchor": [
+      32,
+      36
+    ]
+  },
+  "rail.1.broken": {
+    "x": 265,
+    "y": 311,
+    "width": 64,
+    "height": 40,
+    "anchor": [
+      32,
+      36
+    ]
+  },
+  "post.1.ready": {
+    "x": 331,
+    "y": 311,
+    "width": 20,
+    "height": 44,
+    "anchor": [
+      10,
+      41
+    ]
+  },
+  "post.1.broken": {
+    "x": 353,
+    "y": 311,
+    "width": 20,
+    "height": 44,
+    "anchor": [
+      10,
+      41
+    ]
+  },
+  "hearth.2.cold": {
+    "x": 375,
+    "y": 311,
+    "width": 64,
+    "height": 80,
+    "anchor": [
+      32,
+      74
+    ]
+  },
+  "hearth.2.0": {
+    "x": 441,
+    "y": 311,
+    "width": 64,
+    "height": 80,
+    "anchor": [
+      32,
+      74
+    ]
+  },
+  "hearth.2.1": {
+    "x": 1,
+    "y": 393,
+    "width": 64,
+    "height": 80,
+    "anchor": [
+      32,
+      74
+    ]
+  },
+  "hearth.2.2": {
+    "x": 67,
+    "y": 393,
+    "width": 64,
+    "height": 80,
+    "anchor": [
+      32,
+      74
+    ]
+  },
+  "hearth.2.3": {
+    "x": 133,
+    "y": 393,
+    "width": 64,
+    "height": 80,
+    "anchor": [
+      32,
+      74
+    ]
+  },
+  "rail.2.ready": {
+    "x": 199,
+    "y": 393,
+    "width": 64,
+    "height": 40,
+    "anchor": [
+      32,
+      36
+    ]
+  },
+  "rail.2.damaged": {
+    "x": 265,
+    "y": 393,
+    "width": 64,
+    "height": 40,
+    "anchor": [
+      32,
+      36
+    ]
+  },
+  "rail.2.broken": {
+    "x": 331,
+    "y": 393,
+    "width": 64,
+    "height": 40,
+    "anchor": [
+      32,
+      36
+    ]
+  },
+  "post.2.ready": {
+    "x": 397,
+    "y": 393,
+    "width": 20,
+    "height": 44,
+    "anchor": [
+      10,
+      41
+    ]
+  },
+  "post.2.broken": {
+    "x": 419,
+    "y": 393,
+    "width": 20,
+    "height": 44,
+    "anchor": [
+      10,
+      41
+    ]
+  }
+}

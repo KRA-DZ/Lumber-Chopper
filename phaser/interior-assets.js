@@ -2,6 +2,10 @@ import {sprite} from '../pixel-art.js';
 const ROOT='./src/assets/interiors/';
 const NAMES=['house','shop','bed','counter','chest','bench','workshop','warehouse','cupboard'];
 export function preloadInteriors(scene){
+  for(const kind of ['house','shop'])
+    scene.load.spritesheet(`room.${kind}`,ROOT+kind+'-levels.png',{frameWidth:320,frameHeight:224});
+  scene.load.image('room.manager',ROOT+'manager.png');
+  scene.load.spritesheet('room.counters',ROOT+'counter-levels.png',{frameWidth:100,frameHeight:50});
   scene.load.json('interior.manifest',ROOT+'manifest.json');
   for(const name of NAMES)scene.load.image(`interior.${name}`,ROOT+name+'.png');
 }

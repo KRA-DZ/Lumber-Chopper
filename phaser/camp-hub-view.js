@@ -4,7 +4,9 @@ import {CAMP_PROJECTS,hasCampBuilding} from '../game/camp-projects.js';
 // Generated open canopy and workbench share the existing sprite atlas.
 export class CampHubView{
   constructor(scene){
-    this.scene=scene;this.parts=[scene.addImage('interior.workshop',CAMP_HUB.workshop.x,CAMP_HUB.workshop.y),
+    this.scene=scene;
+    this.workshop=scene.addImage('interior.workshop',CAMP_HUB.workshop.x,CAMP_HUB.workshop.y);
+    this.parts=[this.workshop,
       scene.addImage('interior.bench',CAMP_HUB.counter.x,CAMP_HUB.counter.y-12),
       scene.addImage('world.tools',CAMP_HUB.workshop.x+45,CAMP_HUB.workshop.y+15).setScale(1.5)];
     this.master=scene.addImage('person.worker4-walk-down-0',CAMP_HUB.master.x,CAMP_HUB.master.y).setInteractive().setData('campService','workshop');

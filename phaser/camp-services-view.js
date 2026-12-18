@@ -3,6 +3,7 @@ import { CAMP_SERVICE, ROOM } from "../game/camp-services.js";
 import { LAYERS } from "./layers.js";
 import { hasCampBuilding } from "../game/camp-projects.js";
 import {drawInteractionPad} from './interaction-pad.js';
+import {campRoomLevel} from './camp-assets.js';
 
 export class CampServicesView {
   constructor(scene) {
@@ -57,7 +58,7 @@ export class CampServicesView {
   destroy() { for(const image of this.storeProps)image.destroy();this.storagePad.destroy();this.storageZone.destroy();this.storageLabel.destroy();this.fuelPad.destroy();this.fuelZone.destroy();this.fuelLabel.destroy();for(const e of this.rocks.values()){e.image.destroy();e.label.destroy();} this.rocks.clear(); }
 }
 
-// Generated room shells and furniture use the shared pixel atlas.
+// The floor and fixed furniture are baked together. NPCs stand behind their desks.
 export class HouseView {
   constructor(scene){
     this.scene=scene;this.entries=[];
@@ -66,22 +67,17 @@ export class HouseView {
       const bg=scene.add.graphics(),room=scene.add.container(0,0),root=scene.add.container(0,0,[bg,room]).setScrollFactor(0).setDepth(LAYERS.eyes+1).setVisible(false);
       const shell=scene.addImage('interior.house',0,0).setOrigin(0);room.add(shell);
       const house=[],shop=[],add=(frame,x,y,group,scale=2)=>{const image=scene.addImage(frame,x,y).setScale(scale);room.add(image);group?.push(image);return image;};
-      add('camp.mat',ROOM.exit.x,ROOM.exit.y,null,2);
-      add('interior.chest',ROOM.chest.x,ROOM.chest.y,house);
-      add('interior.bed',ROOM.bed.x,ROOM.bed.y+36,house);
       add('person.worker3-walk-down-0',ROOM.manager.x,ROOM.manager.y,house);
-      add('interior.bench',ROOM.manager.x,ROOM.manager.y+42,house);
-      add('interior.cupboard',95,330,house);
+      const desk=scene.add.image(ROOM.manager.x,ROOM.manager.y+42,'room.manager').setScale(2).setOrigin(.5,46/50);
+      room.add(desk);house.push(desk);
       add('person.buyer1-walk-down-0',ROOM.seller.x,ROOM.seller.y,shop);
-      add('interior.counter',ROOM.seller.x,ROOM.seller.y+45,shop);
-      add('interior.cupboard',105,170,shop);add('world.supplies',525,180,shop,2.4);
-      add('camp.crate',515,300,shop,1.8);add('world.tools',105,300,shop,2);
+      const counter=add('interior.counter',ROOM.seller.x,ROOM.seller.y+45,shop);
       const avatars=actors.map((_,j)=>add(`${j?'coop2.':''}characters.player.down.0`,320,320));
       const healthBars=scene.add.graphics(),health=actors.map(()=>scene.add.text(0,0,'',{fontFamily:'Arial',fontSize:'12px',color:'#f5e5bb'}).setOrigin(.5,1));room.add([healthBars,...health]);
-      const title=scene.add.text(ROOM.width/2,20,'',{fontFamily:'Arial',fontSize:'20px',color:'#f0d39c'}).setOrigin(.5,0),
+      const title=scene.add.text(ROOM.width/2,20,'',{fontFamily:'Arial',fontSize:'20px',color:'#f0d39c',backgroundColor:'#241b16',padding:{x:10,y:4}}).setOrigin(.5,0),
         hint=scene.add.text(ROOM.width/2,ROOM.height-17,'',{fontFamily:'Arial',fontSize:'13px',color:'#f0d39c',backgroundColor:'#162b23',padding:{x:8,y:4}}).setOrigin(.5,1);room.add([title,hint]);
       if(scene.coopCamera)(i?scene.camera:scene.coopCamera.second).ignore(root);
-      this.entries.push({root,bg,room,shell,house,shop,avatars,healthBars,health,title,hint});
+      this.entries.push({root,bg,room,shell,counter,house,shop,avatars,healthBars,health,title,hint});
     });
   }
   layout(camera){
@@ -96,7 +92,18 @@ export class HouseView {
       e.root.setVisible(inside);if(!inside)return;
       const kind=a.player.room.id||'house',layout=this.layout(camera);e.bg.clear().fillStyle(0x101c18).fillRect(0,0,camera.width,camera.height);
       e.room.setScale(layout.scale).setPosition(layout.x,layout.y);e.house.forEach(o=>o.setVisible(kind==='house'));e.shop.forEach(o=>o.setVisible(kind==='shop'));
-      s.assets.setFrame(e.shell,`interior.${kind}`).setOrigin(0);
+      const level=campRoomLevel(s.core,kind);
+      if(e.kind!==kind || e.level!==level){
+        e.kind=kind;e.level=level;
+        if(level) e.shell.setTexture('room.'+kind,level-1);
+        else e.shell.setTexture('forest','interior.'+kind);
+        e.shell.setOrigin(0);
+        if(kind==='shop'){
+          if(level) e.counter.setTexture('room.counters',level-1);
+          else e.counter.setTexture('forest','interior.counter');
+          e.counter.setOrigin(.5,46/50);
+        }
+      }
       e.title.setText(kind==='shop'?'Лавка лагеря':'Дом лагеря');e.healthBars.clear();
       actors.forEach((actor,j)=>{
         const p=actor.player,r=p.room,visible=!!r&&(r.id||'house')===kind;e.avatars[j].setVisible(visible);e.health[j].setVisible(visible);if(!visible)return;

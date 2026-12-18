@@ -42,7 +42,7 @@ export function createCampDesk(scene){
       }content.append(tabs);
     }
     if(section==='workshop'){
-      const busy=c.workshop.busy(),icons={fire:'unlitFire',tent:'tent',fence:'fence',house:'house',workbench:'sawmill.bench',kiln:'unlitFire',tower:'house',lamp:'survival.startLantern'};
+      const busy=c.workshop.busy(),icons={fire:'unlitFire',tent:'tent',fence:'camp.preview.rail.0.ready',house:'house',workbench:'sawmill.bench',kiln:'camp.kiln',tower:'camp.tower.0.ready',lamp:'survival.startLantern'};
       for(const p of CAMP_PROJECTS.filter(p=>!hasCampBuilding(s,p.id))){
         const selected=s.buildProject===p.id,reason=projectLockReason(s,p)||(busy&&!selected?'Сначала завершите текущий заказ':'');
         const cost={logs:p.cost,...p.materials},paid=selected?{logs:s.buildWood,...s.buildMaterials}:undefined;
@@ -76,8 +76,9 @@ export function createCampDesk(scene){
         const level=s.campIndustry.upgrades[id],cost=o.costs[level];
         const paid=s.campIndustry.upgradePaid[id]||{},selected=s.campIndustry.upgradeSelected[id];
         const effects={fire:`Запас огня +300 с. Защитный свет шире.`,fence:`Прочность ограды: ${level===0?'60 → 100':'100 → 160'} HP.`,house:`Склад +200 мест. Помощники: ${2+level} → ${3+level}. Отдых лечит.`,towers:`Башни стреляют быстрее и наносят больше урона.`};
+        const preview=Math.min(level+1,o.costs.length);
         row(`upgrade:${id}`,`${o.name} · ${level}/2`,level>=2?'Все улучшения этой постройки выполнены.':effects[id],()=>c.workshop.chooseUpgrade(id),industry.upgradeReason(id,true),
-          {icon:({fire:'unlitFire',fence:'fence',house:'house',towers:'house'})[id],cost,paid: selected?Object.fromEntries(Object.keys(cost||{}).map(k=>[k,paid[k]||0])):undefined,cta:level>=2?'Максимум':selected?'Ожидает материалы':'Начать улучшение',message:'Принесите материалы к столу мастера.'});
+          {icon:({fire:'camp.hearth.'+preview+'.0',fence:'camp.preview.rail.'+preview+'.ready',house:'house',towers:'camp.tower.'+preview+'.ready'})[id],cost,paid: selected?Object.fromEntries(Object.keys(cost||{}).map(k=>[k,paid[k]||0])):undefined,cta:level>=2?'Максимум':selected?'Ожидает материалы':'Начать улучшение',message:'Принесите материалы к столу мастера.'});
         const hint=document.createElement('p');hint.className='camp-muted';hint.textContent='Материалы принимаются из рук у мастера.';content.append(hint);
       }
     }else if(section==="orders"){

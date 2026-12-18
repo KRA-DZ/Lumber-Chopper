@@ -272,14 +272,15 @@ export class HudScene extends Phaser.Scene {
     }
     const guideBottom=this.scale.height-dockInset(this)-10;
     const showGuide=!c.state.gameOver&&!c.paused&&!(c.actors||[c]).some(a=>a.player.menuOpen);
+    const outdoorGuide=showGuide && !c.player.room;
     this.guideButton
       .setText(guide.button || "К цели")
       .setPosition(this.scale.width/2,guideBottom)
-      .setVisible(showGuide&&!!guide.action);
+      .setVisible(outdoorGuide&&!!guide.action);
     this.tutorial
       .setPosition(this.scale.width/2,guideBottom-(this.guideButton.visible?this.guideButton.height+5:0))
       .setText(guide.text?`${guide.title}\n${guide.text}`:"")
-      .setVisible(showGuide&&!!guide.text);
+      .setVisible(outdoorGuide&&!!guide.text);
     this.watcherHud.refresh();
     this.repairControl.refresh();
     const messageY = this.dayHud.warning.visible

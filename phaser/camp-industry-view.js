@@ -1,4 +1,5 @@
-import { INDUSTRY_PROJECTS, RECIPES, materialCostText } from "../game/camp-industry-config.js";
+import { INDUSTRY_PROJECTS, RECIPES, industryLevel, materialCostText } from "../game/camp-industry-config.js";
+import { campDamageState } from "./camp-assets.js";
 import { hasCampBuilding } from "../game/camp-projects.js";
 import { LAYERS } from "./layers.js";
 import { ORDER_ITEM_NAMES } from "../game/buyer-orders.js";
@@ -14,8 +15,8 @@ export class CampIndustryView {
       const {x,y}=project.site,images=[];
       const add=(frame,dx=0,dy=0,scale=2)=>{const image=scene.addImage(frame,x+dx,y+dy,y+dy).setScale(scale).setInteractive({pixelPerfect:true}).setData("industrySite",project.id);images.push(image);return image;};
       if(project.kind==="workbench"){add("camp.crate",-18);add("world.supplies",20,-10,1.5);}
-      else if(project.kind==="kiln"){add("unlitFire",0,0,2.3);add("world.log",35,8,1.5);}
-      else if(project.kind==="tower"){add("fence",-22,0,3);add("fence",22,0,3);add("camp.crate",0,-47,1.6);add("house",0,-60,.75);}
+      else if(project.kind==="kiln"){add("camp.kiln",0,0,2.3);add("world.log",35,8,1.5);}
+      else if(project.kind==="tower") add("camp.tower.0.ready",0,0,1.5);
       else add("survival.startLantern",0,0,2);
       this.objects.set(project.id,{project,images});
     }
@@ -25,8 +26,13 @@ export class CampIndustryView {
     for(const e of this.objects.values()){
       const p=e.project,built=hasCampBuilding(c.state,p.id),preview=c.state.buildProject===p.id,
         visible=(built||preview)&&s.nearView(p.site,s.camera.worldView,250);
-      const hp=p.kind==="tower"?c.defenses?.get(p.id)?.hp:1;
-      for(const image of e.images)image.setVisible(visible).setAlpha(!built ? .35 : hp===0 ? .4 : 1);
+      if (visible && p.kind==="tower") {
+        const tower=c.defenses?.get(p.id);
+        const state=tower ? campDamageState(tower.hp,tower.maxHP) : "ready";
+        const key=`camp.tower.${industryLevel(c.state,"towers")}.${state}`;
+        if(e.images[0].frame.name!==key) s.assets.setFrame(e.images[0],key);
+      }
+      for(const image of e.images)image.setVisible(visible).setAlpha(built ? 1 : .35);
       if(job&&RECIPES.find(r=>r.id===job.recipe).station===p.id){
         bars.fillStyle(0x263c30,.9).fillRect(p.site.x-40,p.site.y+22,80,6).fillStyle(0xe0c07d).fillRect(p.site.x-39,p.site.y+23,78*(1-job.remaining/job.total),4);
       }
