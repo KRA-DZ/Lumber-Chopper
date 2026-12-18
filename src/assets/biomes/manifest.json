@@ -1,8 +1,6 @@
 {
-  "version": 2,
-  "style": 4,
-  "source": "terrain-style4-sheet.png",
-  "sha256": "5f7f0d3f712439112a6a7452a7eaf6cae0599c7b667beda92b6f90a86ccb42eb",
+  "version": 3,
+  "source": "Pixel Crawler - Free Pack (Exterior 0.1)/Environment/Tilesets",
   "size": 64,
   "materials": [
     "forest",
@@ -14,12 +12,72 @@
     "dirt",
     "water"
   ],
-  "edgeBlend": 8,
-  "sourceGrid": [
-    3,
-    3
-  ],
-  "unusedCells": [
-    8
-  ]
+  "surfaces": {
+    "forest": [
+      "Floors_Tiles",
+      16,
+      176,
+      32,
+      16
+    ],
+    "field": [
+      "Floors_Tiles",
+      16,
+      160,
+      32,
+      16
+    ],
+    "swamp": [
+      "Dungeon_Tiles",
+      176,
+      16,
+      32,
+      32
+    ],
+    "shore": [
+      "Floors_Tiles",
+      96,
+      352,
+      32,
+      32
+    ],
+    "web": [
+      "Dungeon_Tiles",
+      73,
+      9,
+      16,
+      16
+    ],
+    "ruins": [
+      "Floors_Tiles",
+      256,
+      16,
+      32,
+      32
+    ],
+    "dirt": [
+      "Floors_Tiles",
+      176,
+      160,
+      32,
+      16
+    ],
+    "water": [
+      "Water_tiles",
+      16,
+      176,
+      32,
+      32
+    ]
+  },
+  "rgbaSha256": {
+    "forest": "4d1d62cfb1ff49bbb9c6c07c3dc814883e60260dcceee621ad87cbf285af95e2",
+    "field": "af47be1100f3c7eebf8822d307e590164a591398b92b9a515b7b572caa906b95",
+    "swamp": "fd3bd291b4d2d2360569bc448532aa0be6a5d64eb0abee7410e04ad2e907245b",
+    "shore": "6ea488f980b6a2509aef283bcbaa69123fb5990f3e5dc0e555961124e3f61ec8",
+    "web": "dc4cd041fd2d64642ccfb294fbb6bc16a664a8cf73d24bd623f56e9302960b8e",
+    "ruins": "8e04c06484f752e28c2c2b627883d9d5dbb17deac165e93471fa779a6a88082b",
+    "dirt": "d711e989cf0c82aaff3fe26300fcb461d30449caa3b9f245f010a4d9df650dae",
+    "water": "7124c0f3d92a9423e97c9b24e8f7660a186f8d3dd2bda1f7d8386a60be07cd58"
+  }
 }

@@ -20,36 +20,18 @@ export function surfaceWeights(x,y){
 }
 export function prepareGroundMaterials(materials){
   if(cache.has(materials))return cache.get(materials);
-  const out={};
-  for(const [name,source] of Object.entries(materials)){
-    if(name==='water'){out[name]=source;continue;}
-    const target=new Uint8ClampedArray(source.length),mean=[0,0,0];
-    for(let i=0;i<source.length;i+=4)for(let c=0;c<3;c++)mean[c]+=source[i+c]/4096;
-    const detail=['forest','field','swamp'].includes(name)?.5:name==='web'?.7:.5;
-    for(let y=0;y<64;y++)for(let x=0;x<64;x++){
-      const i=(y*64+x)*4,bx=x&~1,by=y&~1;
-      for(let c=0;c<3;c++){
-        const block=(source[(by*64+bx)*4+c]+source[(by*64+bx+1)*4+c]+source[((by+1)*64+bx)*4+c]+source[((by+1)*64+bx+1)*4+c])/4;
-        target[i+c]=mean[c]*(1-detail)+block*detail*.65+source[i+c]*detail*.35;
-      }target[i+3]=255;
-    }out[name]=target;
-  }
-  function derive(name,a,b,weight,tint){
-    const target=new Uint8ClampedArray(64*64*4),first=out[a]||out.forest,second=out[b]||out.forest;
-    for(let i=0;i<target.length;i+=4){for(let c=0;c<3;c++)target[i+c]=first[i+c]*(1-weight)+second[i+c]*weight+tint[c];target[i+3]=255;}out[name]=target;
-  }
-  derive('moss','forest','swamp',.65,[-3,1,-4]);
-  derive('sand','shore','dirt',.2,[12,8,1]);
-  derive('soil','dirt','swamp',.2,[-4,-2,-3]);
-  derive('stone','ruins','shore',.15,[-2,0,1]);
+  // Keep the pack's pixel detail and use its tiles for local patches too.
+  const out={...materials,moss:materials.swamp,sand:materials.shore,
+    soil:materials.dirt,stone:materials.ruins};
   cache.set(materials,out);return out;
 }
 // Existing PNG palettes remain the source; only contrast and patch composition change.
 export function sampleNaturalGround(prepared,x,y){
   const rgb=sampleBiomeGround(prepared,x,y),weights=surfaceWeights(x*2,y*2);
-  const result=rgb.map(c=>c*weights.grass);
+  const patchStrength=.22;
+  const result=rgb.map(c=>c*(1-patchStrength*(1-weights.grass)));
   for(const id of ['moss','sand','soil','stone'])if(weights[id]>.001){
-    const sample=sampleMaterial(prepared,id,x,y);for(let c=0;c<3;c++)result[c]+=sample[c]*weights[id];
+    const sample=sampleMaterial(prepared,id,x,y);for(let c=0;c<3;c++)result[c]+=sample[c]*weights[id]*patchStrength;
   }
   return result;
 }

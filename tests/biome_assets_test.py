@@ -13,16 +13,17 @@ class Assets(unittest.TestCase):
     def test_approved_terrain_provenance_and_palette(self):
         directory = ROOT / "src/assets/biomes"
         manifest = json.loads((directory / "manifest.json").read_text())
-        self.assertEqual(manifest["style"], 4)
-        source = ROOT / "art/source" / manifest["source"]
-        self.assertEqual(hashlib.sha256(source.read_bytes()).hexdigest(), manifest["sha256"])
+        self.assertIn("Pixel Crawler", manifest["source"])
+        self.assertEqual(set(manifest["materials"]), set(manifest["surfaces"]))
         means=[]
         for name in manifest["materials"]:
             with Image.open(directory / f"{name}.png") as im:
                 self.assertEqual(im.convert("RGBA").getchannel("A").getextrema(), (255,255))
+                self.assertEqual(hashlib.sha256(im.convert("RGBA").tobytes()).hexdigest(),
+                                 manifest["rgbaSha256"][name])
                 means.append(im.convert("RGB").resize((1,1)).getpixel((0,0)))
         self.assertEqual(len(set(means)), 8)
-        self.assertGreater(means[0][2], means[0][0])  # Cool forest instead of yellow turf.
+        self.assertGreater(means[1][1], means[0][1])  # Field grass is brighter than forest grass.
 
     def test_tiles_match_opposite_edges(self):
         for file in (ROOT / "src/assets/biomes").glob("*.png"):

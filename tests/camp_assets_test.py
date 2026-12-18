@@ -65,7 +65,8 @@ class CampAssets(unittest.TestCase):
                 self.assertEqual(lit.getbbox()[3], cold.getbbox()[3])
             side = alpha(f"side.{level}.ready")
             for y in range(side.height):
-                self.assertGreaterEqual(side.crop((0, y, side.width, y + 1)).histogram()[255], 8)
+                self.assertEqual(side.crop((2, y, 6, y + 1)).histogram()[255], 4)
+            self.assertEqual(alpha(f"rail.{level}.ready").size, (44, 20))
             broken = alpha(f"side.{level}.broken")
             self.assertIsNone(broken.crop((0, 15, broken.width, 29)).getbbox())
 

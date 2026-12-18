@@ -1,4 +1,5 @@
 // Run from repo root with the original Exterior 0.1 zip, unzip and ImageMagick 6.
+import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 
@@ -52,19 +53,34 @@ function atlas(name) {
   };
 }
 
-const floors=pack('Tilesets/Floors_Tiles');
-// Mirror each 32px patch so adjacent edges match in the biome sampler.
-for(const [id,x,r,g,b] of [
-  ['forest',16,.78,.85,55],['field',32,1.35,1.08,24],['dirt',176,.92,.99,13]
-]) {
+// Reflect the source pixels at the sampler boundary without tinting or stretching.
+const surfaces={
+  forest:['Floors_Tiles',16,176,32,16],
+  field:['Floors_Tiles',16,160,32,16],
+  swamp:['Dungeon_Tiles',176,16,32,32],
+  shore:['Floors_Tiles',96,352,32,32],
+  web:['Dungeon_Tiles',73,9,16,16],
+  ruins:['Floors_Tiles',256,16,32,32],
+  dirt:['Floors_Tiles',176,160,32,16],
+  water:['Water_tiles',16,176,32,32]
+};
+const sheets={}, hashes={};
+const reflect=(i,n)=>Math.min(i%(2*n),2*n-1-i%(2*n));
+for(const [id,[name,x,y,w,h]] of Object.entries(surfaces)) {
+  const sheet=sheets[name]??=pack('Tilesets/'+name);
   const tile=blank(64,64);
-  for(let y=0;y<64;y++) for(let i=0;i<64;i++) {
-    const p=4*((160+Math.min(y,63-y))*floors.w+x+Math.min(i,63-i));
-    if(floors.data[p+3]!==255) throw Error('Missing ground');
-    tile.data.set([floors.data[p]*r,floors.data[p+1]*g,floors.data[p+2]+b,255],4*(y*64+i));
+  for(let j=0;j<64;j++) for(let i=0;i<64;i++) {
+    const p=4*((y+reflect(j,h))*sheet.w+x+reflect(i,w));
+    if(sheet.data[p+3]!==255) throw Error('Transparent ground: '+id);
+    sheet.data.copy(tile.data,4*(j*64+i),p,p+4);
   }
+  hashes[id]=createHash('sha256').update(tile.data).digest('hex');
   save(root+'/biomes/'+id+'.png',tile);
 }
+writeFileSync(root+'/biomes/manifest.json',JSON.stringify({
+  version:3,source:'Pixel Crawler - Free Pack (Exterior 0.1)/Environment/Tilesets',
+  size:64,materials:Object.keys(surfaces),surfaces,rgbaSha256:hashes
+},null,2)+'\n');
 
 const tree = n=>pack('Props/Static/Trees/Model_0'+n+'/Size_05');
 const broad=tree(1), pine=tree(2), trees=atlas('trees');
@@ -370,50 +386,41 @@ function fireFrame(level,frame) {
   }
   return out;
 }
-// Use one shaded log from the cabin wall for both axes of the fence.
-const logRail=crop(walls,2,191,27,9);
-const logEnd=crop(walls,1,185,30,6);
-const upright=blank(logRail.h,logRail.w);
-for(let y=0;y<logRail.h;y++) for(let x=0;x<logRail.w;x++)
-  upright.data.writeUInt32LE(logRail.data.readUInt32LE(4*(y*logRail.w+x)),4*(x*upright.w+y));
+// Props.png contains a complete fence. Its end posts overlap the next span.
+const sideRail=crop(props,6,208,4,16);
+const fenceCap=crop(props,5,250,6,6);
 function fenceSide(level,state) {
-  const out=blank(14,44);
-  paste(out,upright,2,0,10,44);
-  if(level>0) for(const y of [9,31]) paste(out,level===1?logEnd:iron,0,y,14,5);
+  const out=blank(8,44);
+  for(let y=0;y<44;y+=16)
+    paste(out,crop(sideRail,0,0,4,Math.min(16,44-y)),2,y);
+  if(level>0) paste(out,fenceCap,1,19);
+  if(level===2) paste(out,fenceCap,1,7);
   if(state!=='ready') {
     const gap=state==='broken'?16:3;
-    out.data.fill(0,4*14*(22-gap),4*14*(22+gap));
+    out.data.fill(0,4*out.w*(22-gap),4*out.w*(22+gap));
   }
   return out;
 }
 function fenceFrame(level,state) {
-  const out=blank(64,40);
-  if(level>0) for(let x=0;x<64;x+=11) {
-    paste(out,upright,x,8,9,28);
-    paste(out,logEnd,x,6,9,4);
-  }
-  paste(out,logRail,0,16-level*3,64,7);
-  paste(out,logRail,0,28-level*2,64,7);
-  if(level===2) {
-    paste(out,iron,0,17,64,6);
-    for(const x of [0,32]) paste(out,masonry,x,27,32,11);
-  }
+  const out=blank(44,20);
+  // A shared post covers two pixels at either end of each 44px span.
+  for(const x of [2,18]) paste(out,crop(pickets,4,0,16,16),x,2);
+  paste(out,crop(pickets,9,0,8,16),34,2);
+  if(level>0) paste(out,fenceCap,19,0);
+  if(level===2) for(const x of [3,35]) paste(out,fenceCap,x,0);
   if(state!=='ready') {
-    // Split planks from above, leaving a clear gap when the section is passable.
-    for(let y=0;y<38;y++) {
-      const gap=state==='broken'?23:Math.max(0,14-Math.floor(y/5)*3);
-      out.data.fill(0,4*(64*y+32-gap),4*(64*y+32+gap));
+    for(let y=0;y<20;y++) {
+      const gap=state==='broken'?16:Math.max(0,9-y);
+      out.data.fill(0,4*(44*y+22-gap),4*(44*y+22+gap));
     }
   }
   return out;
 }
 function fencePost(level,broken) {
-  const out=blank(20,44);
-  const h=broken?11:27+7*level;
-  paste(out,upright,4,42-h,12,h);
-  paste(out,logEnd,4,41-h,12,5);
-  if(level>0) paste(out,level===1?beam:iron,2,42-h,16,9);
-  if(level===2) paste(out,masonry,1,32,18,11);
+  const out=blank(12,22);
+  if(!broken) paste(out,crop(props,6,192,4,16),4,3);
+  if(level>0 || broken) paste(out,fenceCap,3,broken?13:1);
+  if(level===2) paste(out,crop(masonry,10,14,12,8),0,13);
   return out;
 }
 function watchtower(level,state) {
@@ -463,9 +470,9 @@ for(let level=0;level<3;level++) {
 for(let level=0;level<3;level++) {
   for(let i=-1;i<4;i++) registerDefense('hearth.'+level+'.'+(i<0?'cold':i),fireFrame(level,i),74);
   for(const state of ['ready','damaged','broken'])
-    registerDefense('rail.'+level+'.'+state,fenceFrame(level,state),36);
+    registerDefense('rail.'+level+'.'+state,fenceFrame(level,state),18);
   for(const state of ['ready','broken'])
-    registerDefense('post.'+level+'.'+state,fencePost(level,state==='broken'),41);
+    registerDefense('post.'+level+'.'+state,fencePost(level,state==='broken'),19);
 }
 for(let level=0;level<3;level++)
   for(const state of ['ready','damaged','broken'])

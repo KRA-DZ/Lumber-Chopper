@@ -7,10 +7,9 @@ import {captureSession} from '../game/session-save.js';
 const fixture=()=>{
   const materials={};for(const name of ['forest','field','swamp','shore','web','ruins','dirt','water']){const d=new Uint8ClampedArray(64*64*4);for(let y=0;y<64;y++)for(let x=0;x<64;x++){const i=(y*64+x)*4,v=(x+y)%2?60:150;d.set([v,v+20,v-10,255],i);}materials[name]=d;}return materials;
 };
-const energy=d=>{let sum=0;for(let y=0;y<64;y++)for(let x=1;x<64;x++)sum+=Math.abs(d[(y*64+x)*4]-d[(y*64+x-1)*4]);return sum;};
-test('PNG preparation reduces fine contrast, preserves source data and caches once per source pack',()=>{
+test('PNG preparation retains original tile pixels, preserves source data and caches once per source pack',()=>{
   const m=fixture(),original=m.forest.slice(),prepared=prepareGroundMaterials(m);
-  assert.ok(energy(prepared.forest)<energy(m.forest)*.25);assert.deepEqual(m.forest,original);assert.equal(prepareGroundMaterials(m),prepared);assert.equal(prepared.water,m.water);
+  assert.deepEqual(prepared.forest,original);assert.deepEqual(m.forest,original);assert.equal(prepareGroundMaterials(m),prepared);assert.equal(prepared.water,m.water);
   assert.ok(['sand','moss','stone','soil'].every(k=>prepared[k].length===64*64*4));
 });
 test('a single region contains broad grass, moss, soil, sand and stony patches with continuous weights',()=>{

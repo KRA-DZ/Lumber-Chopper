@@ -134,7 +134,7 @@ def check(page, coop):
             }
             return w.fire.anims.isPlaying;
         }""",level)
-    assert page.evaluate("""[0,1,2].every(i=>w.textures.get("forest").get("camp.preview.rail."+i+".ready").cutWidth===64)""")
+    assert page.evaluate("""[0,1,2].every(i=>w.textures.get("forest").get("camp.preview.rail."+i+".ready").cutWidth===44)""")
     assert not errors, errors
 
 

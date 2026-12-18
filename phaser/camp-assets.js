@@ -114,14 +114,16 @@ export function applyCampArt(scene, art) {
   return art;
 }
 
-function railImage(rail, dx, dy, level) {
+function railImage(rail, dx, dy) {
   const length = Math.round(Math.abs(dx || dy) / 2);
-  if (dx) return sprite(length, rail.height, dx < 0 ? length : 0, rail.ay,
-    p => p.g.drawImage(rail.bitmap, 0, 0, length, rail.height));
-  // The side rail connects the tops of the posts, above their ground anchors.
-  const elevation = 20 + level * 7;
-  return sprite(14, length + elevation, 7, elevation + (dy < 0 ? length : 0),
-    p => p.g.drawImage(rail.bitmap, 0, 0, 14, length));
+  // Gates span two sections. Tile both at native scale and clip the last pixel if needed.
+  if (dx) return sprite(length, rail.height, dx < 0 ? length : 0, rail.ay, p => {
+    for(let x=0;x<length;x+=rail.width) p.g.drawImage(rail.bitmap,x,0);
+  });
+  const elevation=8;
+  return sprite(rail.width,length+elevation,rail.width/2,elevation+(dy<0?length:0),p=>{
+    for(let y=0;y<length;y+=rail.height) p.g.drawImage(rail.bitmap,0,y);
+  });
 }
 
 export function railKey(id, state, level) {
@@ -153,7 +155,7 @@ export function applyCampFrames(art, sources) {
       for (const state of ["ready", "damaged", "broken"]) {
         const key = (dx ? "rail." : "side.")+level+"."+state;
         const span = key+":"+dx+":"+dy;
-        if (!spans.has(span)) spans.set(span, railImage(pack.get(key), dx, dy, level));
+        if (!spans.has(span)) spans.set(span, railImage(pack.get(key), dx, dy));
         sources.set(railKey(a.id,state,level), spans.get(span));
       }
     }
