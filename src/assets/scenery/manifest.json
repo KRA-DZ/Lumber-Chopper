@@ -1,0 +1,370 @@
+{
+  "source": "Pixel Crawler Exterior 0.1",
+  "size": [
+    512,
+    331
+  ],
+  "sha256": "bca26d792afa1e65814a932b89395fd7ffbca9f88023fae5c9eed46b58480425",
+  "frames": {
+    "pier": {
+      "x": 1,
+      "y": 1,
+      "width": 64,
+      "height": 78,
+      "anchor": [
+        32,
+        76
+      ]
+    },
+    "hearth.0.cold": {
+      "x": 67,
+      "y": 1,
+      "width": 64,
+      "height": 78,
+      "anchor": [
+        32,
+        76
+      ]
+    },
+    "hearth.0.0": {
+      "x": 133,
+      "y": 1,
+      "width": 64,
+      "height": 78,
+      "anchor": [
+        32,
+        76
+      ]
+    },
+    "hearth.0.1": {
+      "x": 199,
+      "y": 1,
+      "width": 64,
+      "height": 78,
+      "anchor": [
+        32,
+        76
+      ]
+    },
+    "hearth.0.2": {
+      "x": 265,
+      "y": 1,
+      "width": 64,
+      "height": 78,
+      "anchor": [
+        32,
+        76
+      ]
+    },
+    "hearth.0.3": {
+      "x": 331,
+      "y": 1,
+      "width": 64,
+      "height": 78,
+      "anchor": [
+        32,
+        76
+      ]
+    },
+    "hearth.1.cold": {
+      "x": 397,
+      "y": 1,
+      "width": 64,
+      "height": 78,
+      "anchor": [
+        32,
+        76
+      ]
+    },
+    "hearth.1.0": {
+      "x": 1,
+      "y": 81,
+      "width": 64,
+      "height": 78,
+      "anchor": [
+        32,
+        76
+      ]
+    },
+    "hearth.1.1": {
+      "x": 67,
+      "y": 81,
+      "width": 64,
+      "height": 78,
+      "anchor": [
+        32,
+        76
+      ]
+    },
+    "hearth.1.2": {
+      "x": 133,
+      "y": 81,
+      "width": 64,
+      "height": 78,
+      "anchor": [
+        32,
+        76
+      ]
+    },
+    "hearth.1.3": {
+      "x": 199,
+      "y": 81,
+      "width": 64,
+      "height": 78,
+      "anchor": [
+        32,
+        76
+      ]
+    },
+    "hearth.2.cold": {
+      "x": 265,
+      "y": 81,
+      "width": 64,
+      "height": 78,
+      "anchor": [
+        32,
+        76
+      ]
+    },
+    "hearth.2.0": {
+      "x": 331,
+      "y": 81,
+      "width": 64,
+      "height": 78,
+      "anchor": [
+        32,
+        76
+      ]
+    },
+    "hearth.2.1": {
+      "x": 397,
+      "y": 81,
+      "width": 64,
+      "height": 78,
+      "anchor": [
+        32,
+        76
+      ]
+    },
+    "hearth.2.2": {
+      "x": 1,
+      "y": 161,
+      "width": 64,
+      "height": 78,
+      "anchor": [
+        32,
+        76
+      ]
+    },
+    "hearth.2.3": {
+      "x": 67,
+      "y": 161,
+      "width": 64,
+      "height": 78,
+      "anchor": [
+        32,
+        76
+      ]
+    },
+    "ledge0": {
+      "x": 133,
+      "y": 161,
+      "width": 192,
+      "height": 74,
+      "anchor": [
+        96,
+        72
+      ]
+    },
+    "ledge1": {
+      "x": 1,
+      "y": 241,
+      "width": 192,
+      "height": 74,
+      "anchor": [
+        96,
+        72
+      ]
+    },
+    "lantern": {
+      "x": 195,
+      "y": 241,
+      "width": 41,
+      "height": 48,
+      "anchor": [
+        21,
+        46
+      ]
+    },
+    "garden": {
+      "x": 238,
+      "y": 241,
+      "width": 48,
+      "height": 48,
+      "anchor": [
+        24,
+        46
+      ]
+    },
+    "fallen": {
+      "x": 288,
+      "y": 241,
+      "width": 39,
+      "height": 42,
+      "anchor": [
+        20,
+        40
+      ]
+    },
+    "violet": {
+      "x": 329,
+      "y": 241,
+      "width": 11,
+      "height": 33,
+      "anchor": [
+        6,
+        31
+      ]
+    },
+    "steps": {
+      "x": 342,
+      "y": 241,
+      "width": 31,
+      "height": 32,
+      "anchor": [
+        16,
+        30
+      ]
+    },
+    "shrub": {
+      "x": 375,
+      "y": 241,
+      "width": 29,
+      "height": 29,
+      "anchor": [
+        15,
+        27
+      ]
+    },
+    "crate": {
+      "x": 406,
+      "y": 241,
+      "width": 16,
+      "height": 25,
+      "anchor": [
+        8,
+        23
+      ]
+    },
+    "barrel": {
+      "x": 424,
+      "y": 241,
+      "width": 16,
+      "height": 24,
+      "anchor": [
+        8,
+        22
+      ]
+    },
+    "wood": {
+      "x": 442,
+      "y": 241,
+      "width": 38,
+      "height": 21,
+      "anchor": [
+        19,
+        19
+      ]
+    },
+    "caps": {
+      "x": 482,
+      "y": 241,
+      "width": 14,
+      "height": 16,
+      "anchor": [
+        7,
+        14
+      ]
+    },
+    "seat": {
+      "x": 1,
+      "y": 317,
+      "width": 28,
+      "height": 13,
+      "anchor": [
+        14,
+        11
+      ]
+    },
+    "gravel": {
+      "x": 31,
+      "y": 317,
+      "width": 15,
+      "height": 12,
+      "anchor": [
+        8,
+        10
+      ]
+    },
+    "ford": {
+      "x": 48,
+      "y": 317,
+      "width": 28,
+      "height": 12,
+      "anchor": [
+        14,
+        10
+      ]
+    },
+    "tuft": {
+      "x": 78,
+      "y": 317,
+      "width": 10,
+      "height": 11,
+      "anchor": [
+        5,
+        9
+      ]
+    },
+    "sprig": {
+      "x": 90,
+      "y": 317,
+      "width": 8,
+      "height": 8,
+      "anchor": [
+        4,
+        6
+      ]
+    },
+    "gold": {
+      "x": 100,
+      "y": 317,
+      "width": 7,
+      "height": 8,
+      "anchor": [
+        4,
+        6
+      ]
+    },
+    "daisy": {
+      "x": 109,
+      "y": 317,
+      "width": 7,
+      "height": 8,
+      "anchor": [
+        4,
+        6
+      ]
+    },
+    "pebbles": {
+      "x": 118,
+      "y": 317,
+      "width": 6,
+      "height": 6,
+      "anchor": [
+        3,
+        4
+      ]
+    }
+  }
+}

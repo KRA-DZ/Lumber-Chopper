@@ -1,3 +1,4 @@
+import {campScenery,scenery} from './art/woodland.js';
 import {CampServiceView} from './camp-service-view.js';
 import {ResourceReceipts} from './resource-receipts.js';
 import {ForestTasksView} from "./forest-tasks-view.js";
@@ -366,13 +367,15 @@ export class WorldScene extends Phaser.Scene {
       .setOrigin(0.5, 176 / 192)
       .setScale(2)
       .setVisible(false);
+    campScenery(this);
     this.campDecor = [];
     this.fences = [];
-    for (const p of this.dressing.campItems)
-      this.campDecor.push({
-        image: this.addImage(this.sceneryKey(p), p.x, p.y).setVisible(false),
-        p,
-      });
+    const positions={firewood:[1840,1390],bench:[1484,1636],tools:[1650,1668],
+      clothes:[1450,1350],supplies:[1286,1544]};
+    for (const p of this.dressing.campItems){
+      const [x,y]=positions[p.type]||[p.x,p.y];
+      this.campDecor.push({image:this.addImage(this.sceneryKey(p),x,y).setVisible(false),p});
+    }
     for (const [pad, label, color] of [
       [this.core.sale, "ПРОДАТЬ", 0xcbaa58],
     ]) {
@@ -1093,6 +1096,10 @@ export class WorldScene extends Phaser.Scene {
             d.y,
           ),
         );
+      for(const gate of this.core.defenses.all().filter(d=>d.kind==='gate'&&d.hp>0)){
+        const start=gate.a.x<gate.b.x||gate.a.y<gate.b.y?gate.a:gate.b;
+        this.fences.push(scenery(this,'lantern',start.x+30,start.y));
+      }
       for (const p of this.core.nav.campFencePosts()) {
         const adjacent = sections.filter(
           (d) => d.a.id === p.id || d.b.id === p.id,

@@ -1,48 +1,48 @@
 import {pixelHash} from '../../pixel-art.js';
 import {biomeWeights,sampleMaterial} from '../../game/biome-terrain.js';
 
-// Sample the padded world mask on a fixed grid, including neighbours in the next chunk.
+// Follow the padded path and water masks at native resolution. Rotating the
+// transition strip along the nearest bank keeps curves continuous across chunks.
 export function tileLayer(mask,stride,pad,size,ox,oy,edges,materials){
-  function cell(x,y){
-    const i=4*((pad+y+8)*stride+pad+x+8);
-    if(mask[i+3]<128){
-      // A narrow footpath may pass between two tile centres.
-      for(const delta of [-5,5,-5*stride,5*stride]){
-        const j=i+4*delta;
-        if(mask[j+3]>=128 && mask[j]>mask[j+1] && mask[j]>mask[j+2])return 'dirt';
-      }
-      return 'land';
-    }
-    if(mask[i+2]>mask[i+1])return mask[i+1]>80?'ford':'water';
-    return mask[i+1]>mask[i]?'shore':'dirt';
+  const LAND=0,DIRT=1,SHORE=2,WATER=3,FORD=4;
+  const cells=new Uint8Array(stride*stride);
+  for(let i=0;i<cells.length;i++){
+    const j=i*4;
+    if(mask[j+3]<128)continue;
+    cells[i]=mask[j+2]>mask[j+1]?(mask[j+1]>80?FORD:WATER):
+      mask[j+1]>mask[j]?SHORE:DIRT;
   }
   const tiles=[];
   for(let y=0;y<size;y+=16)for(let x=0;x<size;x+=16){
-    const kind=cell(x,y),weights=biomeWeights((ox+x+8)*2,(oy+y+8)*2);
+    const weights=biomeWeights((ox+x+8)*2,(oy+y+8)*2);
     const land=Object.keys(weights).reduce((a,b)=>weights[a]>=weights[b]?a:b);
-    const neighbors=[cell(x,y-16),cell(x+16,y),cell(x,y+16),cell(x-16,y)];
-    const coast=kind!=='water'&&kind!=='ford'&&neighbors.includes('water');
-    const sides=neighbors.map(v=>coast?v==='water':kind==='dirt'&&v==='land');
-    const seed=pixelHash((ox+x)>>4,(oy+y)>>4);
-    tiles.push({land,kind,coast,sides,seed});
+    tiles.push({land,seed:pixelHash((ox+x)>>4,(oy+y)>>4)});
   }
   return (x,y)=>{
-    const {land,kind,coast,sides,seed}=tiles[(y>>4)*(size>>4)+(x>>4)];
-    const u=x&15,v=y&15;
+    const {land,seed}=tiles[(y>>4)*(size>>4)+(x>>4)];
+    const u=x&15,v=y&15,i=(y+pad)*stride+x+pad,kind=cells[i];
+    if(kind===WATER||kind===FORD)return sampleMaterial(materials,kind===WATER?'water':'shore',x+ox,y+oy);
+    const coast=kind!==DIRT,target=coast?WATER:LAND;
     let depth=16,along=0;
-    if(sides[0]){depth=v;along=u;}
-    if(sides[1]&&15-u<depth){depth=15-u;along=v;}
-    if(sides[2]&&15-v<depth){depth=15-v;along=15-u;}
-    if(sides[3]&&u<depth){depth=u;along=15-v;}
+    const reach=kind===LAND?1:kind===DIRT?7:12;
+    for(let d=1;d<=reach;d++){
+      if(cells[i-stride*d]===target)along=u;
+      else if(cells[i+d]===target)along=v;
+      else if(cells[i+stride*d]===target)along=15-u;
+      else if(cells[i-d]===target)along=15-v;
+      else continue;
+      depth=d-1;
+      break;
+    }
     if(depth<16){
       const offset=4*((depth+(coast?16:0))*16+along);
       if(edges[offset+3]<128)return sampleMaterial(materials,land,x+ox,y+oy);
       if(coast&&edges[offset+1]>edges[offset]&&edges[offset+2]<20)
-        return sampleMaterial(materials,kind==='shore'?'shore':land,x+ox,y+oy);
+        return sampleMaterial(materials,kind===SHORE?'shore':land,x+ox,y+oy);
       if(!coast||depth<12)return [edges[offset],edges[offset+1],edges[offset+2]];
     }
     // Choose whole tiles in world space so the pattern survives chunk eviction.
-    if(kind==='dirt' && edges.length>=8*16*16*4){
+    if(kind===DIRT && edges.length>=8*16*16*4){
       const tx=seed&1?15-u:u,ty=seed&2?15-v:v;
       const pixel=4*(ty*16+tx), row=16*16*4;
       const detail=(seed>>>8)%24;
@@ -53,7 +53,7 @@ export function tileLayer(mask,stride,pad,size,ox,oy,edges,materials){
       const i=pixel+row*(2+(seed>>>2)%3);
       if(edges[i+3]===255)return [edges[i],edges[i+1],edges[i+2]];
     }
-    const surface=kind==='land'?land:kind==='ford'?'shore':kind;
+    const surface=kind===LAND?land:kind===SHORE?'shore':'dirt';
     return sampleMaterial(materials,surface,x+ox,y+oy);
   };
 }

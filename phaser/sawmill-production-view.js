@@ -34,7 +34,7 @@ export class SawmillProductionView{
       this.machine.setFrame(frame);
       this.machine.setOrigin(.5,1-2/this.machine.height);
     }
-    const covered=[c.player,c.actors?.[1]?.player].some(p=>p&&Math.abs(p.x-this.machine.x)<145&&p.y<this.machine.y&&p.y>this.machine.y-250);
+    const covered=[c.player,c.actors?.[1]?.player].some(p=>p&&Math.abs(p.x-this.machine.x)<this.machine.displayWidth/2+12&&p.y<this.machine.y&&p.y>this.machine.y-this.machine.displayHeight);
     this.machine.setAlpha(covered ? .3 : 1);
 
     this.bar.clear();if(atMachine&&d.job)this.bar.fillStyle(0x293d31).fillRect(MILL.operator.x-40,MILL.operator.y+34,80,7).fillStyle(d.nightWork?0xd0a069:0xb8cf8d).fillRect(MILL.operator.x-39,MILL.operator.y+35,78*(1-d.job.remaining/MILL.seconds),5);

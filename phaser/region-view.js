@@ -1,3 +1,4 @@
+import {scenery,woodlandEdges} from './art/woodland.js';
 import { LAYERS } from "./layers.js";
 import { REGION_SIZE } from "../game/regions.js";
 import { LocationView } from "./location-view.js";
@@ -23,19 +24,19 @@ export class RegionView {
       result.push(a);
       return a;
     };
+    woodlandEdges(this.scene,region,result);
     const nearBush=p=>w.berryBushes.some(b=>Math.hypot(p.x-b.x,p.y-b.y)<60);
     for (const prop of (w.biomeDetails.get(region.id) || []).filter(p=>!nearBush(p)))
       image(prop.natural?(prop.kind==="fern"?"plants.fern":prop.kind==="mushroom"?`plants.mushroom.${Math.abs(Math.round(prop.x+prop.y))%3}`:`details.${prop.kind}.${prop.variant}`):`habitat.${prop.kind}`, prop.x, prop.y, prop.ground ? LAYERS.ground + 12 : prop.y)
         .setScale(2).setData("biomeDetail", prop.kind);
     for(const p of (w.riverPlants||[]).filter(p=>p.regionId===region.id))image("plants.reeds",p.x,p.y).setScale(2);
     for(const ford of (w.streamCrossings||[]).filter(f=>f.regionId===region.id)){
-      for(const dy of [-22,0,22])image("details.rock.0",ford.x,ford.y+dy,ford.y+dy).setScale(1).setData("streamFord",ford.id);
+      for(const dy of [-22,0,22])
+        result.push(scenery(this.scene,'ford',ford.x,ford.y+dy,-3900).setData("streamFord",ford.id));
     }
     for (const [index, p] of (w.decorBins.get(region.id) || []).filter(p=>!nearBush(p)).entries())
       if (index % 3 === 0)
-        image(`biomeprop.${region.biome}`, p.x, p.y).setScale(
-          region.biome === "web" ? 2 : 1,
-        );
+        result.push(scenery(this.scene,index%2?'shrub':'violet',Math.round(p.x/2)*2,Math.round(p.y/2)*2));
       else
         image(p.type==="fern"?"plants.fern":p.type==="mushroom"?`plants.mushroom.${index%3}`:`details.${p.type}.${p.variant}`, p.x, p.y).setScale(2).setData("plant", p);
     if (region.biome === "web")
@@ -109,16 +110,10 @@ export class RegionView {
         );
     }
     if (region.activity === "pond") {
-      const p = w.pond,
-        g = this.scene.add.graphics().setDepth(-3900);
-      result.push(g);
-      for (let i = 0; i < 8; i++)
-        g.fillStyle(i % 2 ? 0x997447 : 0xb18b55).fillRect(
-          p.x + 120 + i * 14,
-          p.y + 110,
-          12,
-          80,
-        );
+      const p=w.pond;
+      result.push(scenery(this.scene,'pier',p.x+188,p.y+188,-3900),
+        scenery(this.scene,'barrel',p.x+144,p.y+178),
+        scenery(this.scene,'lantern',p.x+250,p.y+180));
       image("camp.gateSign", p.x + 265, p.y + 175)
         .setInteractive({ pixelPerfect: true })
         .setData("site", "fishing");

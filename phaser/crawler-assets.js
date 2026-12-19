@@ -1,6 +1,6 @@
 import {sprite} from '../pixel-art.js';
 
-const packs=['stations','crawler','ambient'];
+const packs=['stations','crawler','ambient','scenery'];
 export function preloadCrawler(scene){
   scene.load.json('crawler.heads','./src/assets/crawler/heads.json');
   for(const name of packs){
@@ -35,12 +35,18 @@ export function applyStationFrames(scene,sources){
     'world.saplings.0':'growth.oak.sprout','world.saplings.1':'growth.spruce.sprout',
     'stump':'growth.oak.stump',
   }))sources.set(key,sources.get(id));
-  const texture=scene.textures.get('stations');
-  for(const [key,id] of Object.entries({'camp.kiln':'kiln','interior.bench':'bench',
-    'world.bench':'bench','camp.workbench':'bench','details.rock.0':'stone','log':'log','world.log':'log'})){
-    const f=texture.get(id);
-    sources.set(key,sprite(f.width,f.height,Math.round(f.width/2),f.height-2,p=>
-      p.g.drawImage(texture.getSourceImage(),f.cutX,f.cutY,f.width,f.height,0,0,f.width,f.height)));
+  const stations={'camp.kiln':'kiln','interior.bench':'bench','camp.workbench':'bench',
+    'details.rock.0':'stone','log':'log','world.log':'log'};
+  const props={'world.bench':'seat','world.firewood':'wood','unlitFire':'hearth.0.cold'};
+  for(const key of scene.textures.get('scenery').getFrameNames())
+    if(key.startsWith('hearth.'))props['camp.'+key]=key;
+  for(const [name,frames] of [['scenery',props],['stations',stations]]){
+    const texture=scene.textures.get(name);
+    for(const [key,id] of Object.entries(frames)){
+      const f=texture.get(id);
+      sources.set(key,sprite(f.width,f.height,Math.round(f.width/2),f.height-2,p=>
+        p.g.drawImage(texture.getSourceImage(),f.cutX,f.cutY,f.width,f.height,0,0,f.width,f.height)));
+    }
   }
 }
 

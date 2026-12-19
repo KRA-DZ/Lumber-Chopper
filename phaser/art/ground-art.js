@@ -1,3 +1,4 @@
+import {campPaths,dressGround} from './woodland.js';
 import {tileLayer} from './terrain-tiles.js';
 import {prepareGroundMaterials,sampleNaturalGround} from '../../game/ground-surfaces.js';
 import { sampleMaterial } from "../../game/biome-terrain.js";
@@ -20,6 +21,7 @@ export function createForestGround({
   biomeAt = () => "forest",
   materials = null,
   edges = null,
+  scenery = null,
   fortressFloor = null,
   worksSurfaces = () => [],
   streamCrossings = [],
@@ -40,7 +42,6 @@ export function createForestGround({
       g.fill();
     };
     g.fillStyle = "#ff0000";
-    g.beginPath();g.roundRect(center.x-CAMP.fenceRX-18,center.y-CAMP.fenceRY-18,CAMP.fenceRX*2+36,CAMP.fenceRY*2+36,16);g.fill();
     oval(merchant.x, merchant.y + 12, 116, 92);
     oval(ancientTree.x, ancientTree.y, 190, 150);
     for (const site of clearings)
@@ -65,6 +66,7 @@ export function createForestGround({
       }
       g.stroke();
     }
+    if(Math.abs(cx*WORLD_CHUNK-center.x)<700 && Math.abs(cy*WORLD_CHUNK-center.y)<700)campPaths(g,center);
     for(const area of worksSurfaces()){
       if(area.kind==="water"){g.strokeStyle="#00ff00";g.lineWidth=16;g.strokeRect(area.x,area.y,area.width,area.height);}
       g.fillStyle=area.kind==="water"?"#0000ff":area.kind==="shore"?"#00ff00":"#ff0000";
@@ -218,6 +220,7 @@ export function createForestGround({
         data[i + 3] = 255;
       }
     out.putImageData(image, 0, 0);
+    if(scenery) dressGround(out,scenery,ox,oy,data,SIZE);
     return bitmap;
   }
   function getChunk(x, y) {
