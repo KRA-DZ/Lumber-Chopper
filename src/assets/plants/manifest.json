@@ -1,180 +1,169 @@
 {
-  "version": 2,
-  "approvedRow": 2,
-  "bushVariant": 4,
-  "bushSource": {
-    "file": "bushes-style4-sheet.png",
-    "sha256": "c479bd3378ffdbf6e09007feb9b33a2e0cdf957af021d42b2548e9e45b1ca0b6",
-    "nativeAlpha": true,
-    "grid": [
-      3,
-      3
-    ],
-    "alphaThreshold": 176
-  },
+  "source": "Pixel Crawler Exterior 0.1",
   "size": [
-    256,
-    256
+    458,
+    49
   ],
+  "sha256": "a89fb9dae0c33a71cf501941ba77fe438159109c20b652bf396ab9d55b1d3621",
   "frames": {
     "empty.0": {
-      "x": 0,
-      "y": 0,
-      "width": 64,
-      "height": 64,
+      "x": 1,
+      "y": 1,
+      "width": 43,
+      "height": 47,
       "anchor": [
-        32,
-        60
-      ]
-    },
-    "empty.1": {
-      "x": 64,
-      "y": 0,
-      "width": 64,
-      "height": 64,
-      "anchor": [
-        32,
-        60
-      ]
-    },
-    "empty.2": {
-      "x": 128,
-      "y": 0,
-      "width": 64,
-      "height": 64,
-      "anchor": [
-        32,
-        60
-      ]
-    },
-    "berry": {
-      "x": 192,
-      "y": 0,
-      "width": 64,
-      "height": 64,
-      "anchor": [
-        32,
-        60
+        22,
+        45
       ]
     },
     "ripe.0": {
-      "x": 0,
-      "y": 64,
-      "width": 64,
-      "height": 64,
+      "x": 46,
+      "y": 1,
+      "width": 43,
+      "height": 47,
       "anchor": [
-        32,
-        60
+        22,
+        45
+      ]
+    },
+    "empty.1": {
+      "x": 91,
+      "y": 1,
+      "width": 43,
+      "height": 47,
+      "anchor": [
+        22,
+        45
       ]
     },
     "ripe.1": {
-      "x": 64,
-      "y": 64,
-      "width": 64,
-      "height": 64,
+      "x": 136,
+      "y": 1,
+      "width": 43,
+      "height": 47,
       "anchor": [
-        32,
-        60
+        22,
+        45
+      ]
+    },
+    "empty.2": {
+      "x": 181,
+      "y": 1,
+      "width": 43,
+      "height": 47,
+      "anchor": [
+        22,
+        45
       ]
     },
     "ripe.2": {
-      "x": 128,
-      "y": 64,
-      "width": 64,
-      "height": 64,
+      "x": 226,
+      "y": 1,
+      "width": 43,
+      "height": 47,
       "anchor": [
-        32,
-        60
-      ]
-    },
-    "reeds": {
-      "x": 192,
-      "y": 64,
-      "width": 64,
-      "height": 64,
-      "anchor": [
-        32,
-        60
-      ]
-    },
-    "flower.0": {
-      "x": 0,
-      "y": 128,
-      "width": 64,
-      "height": 64,
-      "anchor": [
-        32,
-        60
-      ]
-    },
-    "flower.1": {
-      "x": 64,
-      "y": 128,
-      "width": 64,
-      "height": 64,
-      "anchor": [
-        32,
-        60
-      ]
-    },
-    "flower.2": {
-      "x": 128,
-      "y": 128,
-      "width": 64,
-      "height": 64,
-      "anchor": [
-        32,
-        60
-      ]
-    },
-    "fern": {
-      "x": 192,
-      "y": 128,
-      "width": 64,
-      "height": 64,
-      "anchor": [
-        32,
-        60
-      ]
-    },
-    "mushroom.0": {
-      "x": 0,
-      "y": 192,
-      "width": 64,
-      "height": 64,
-      "anchor": [
-        32,
-        60
-      ]
-    },
-    "mushroom.1": {
-      "x": 64,
-      "y": 192,
-      "width": 64,
-      "height": 64,
-      "anchor": [
-        32,
-        60
-      ]
-    },
-    "mushroom.2": {
-      "x": 128,
-      "y": 192,
-      "width": 64,
-      "height": 64,
-      "anchor": [
-        32,
-        60
+        22,
+        45
       ]
     },
     "shrub": {
-      "x": 192,
-      "y": 192,
-      "width": 64,
-      "height": 64,
+      "x": 271,
+      "y": 1,
+      "width": 39,
+      "height": 37,
       "anchor": [
-        32,
-        60
+        20,
+        35
+      ]
+    },
+    "flower.0": {
+      "x": 312,
+      "y": 1,
+      "width": 11,
+      "height": 35,
+      "anchor": [
+        6,
+        33
+      ]
+    },
+    "flower.1": {
+      "x": 325,
+      "y": 1,
+      "width": 9,
+      "height": 31,
+      "anchor": [
+        5,
+        29
+      ]
+    },
+    "reeds": {
+      "x": 336,
+      "y": 1,
+      "width": 32,
+      "height": 30,
+      "anchor": [
+        16,
+        28
+      ]
+    },
+    "fern": {
+      "x": 370,
+      "y": 1,
+      "width": 31,
+      "height": 29,
+      "anchor": [
+        16,
+        27
+      ]
+    },
+    "flower.2": {
+      "x": 403,
+      "y": 1,
+      "width": 8,
+      "height": 20,
+      "anchor": [
+        4,
+        18
+      ]
+    },
+    "mushroom.2": {
+      "x": 413,
+      "y": 1,
+      "width": 14,
+      "height": 18,
+      "anchor": [
+        7,
+        16
+      ]
+    },
+    "berry": {
+      "x": 429,
+      "y": 1,
+      "width": 11,
+      "height": 18,
+      "anchor": [
+        6,
+        16
+      ]
+    },
+    "mushroom.1": {
+      "x": 442,
+      "y": 1,
+      "width": 8,
+      "height": 13,
+      "anchor": [
+        4,
+        11
+      ]
+    },
+    "mushroom.0": {
+      "x": 452,
+      "y": 1,
+      "width": 5,
+      "height": 11,
+      "anchor": [
+        3,
+        9
       ]
     }
   }

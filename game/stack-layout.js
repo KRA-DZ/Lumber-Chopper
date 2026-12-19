@@ -5,6 +5,6 @@ export function stackOffset(index, count) {
     columns = Math.ceil(Math.max(1, count) / rows);
   return {
     x: (Math.floor(index / rows) - (columns - 1) / 2) * 44,
-    y: -4 - (index % rows) * 9,
+    y: -56 - (index % rows) * 7,
   };
 }

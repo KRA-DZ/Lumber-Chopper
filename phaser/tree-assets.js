@@ -47,7 +47,7 @@ export function applyTreeArt(scene, art) {
   s.growth = {};
   for (const type of ["oak", "spruce", "birch", "dead"]) {
     const mature = get(`${type}.mature`);
-    s.trees[type] = [mature, mature, get(`${type}.mature`, 1.14)];
+    s.trees[type] = [mature, mature, get(`${type}.large`)];
     s.growth[type] = Object.fromEntries(
       ["stump", "sprout", "young"].map((stage) => [
         stage,

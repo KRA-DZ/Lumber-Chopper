@@ -18,6 +18,8 @@ class Quiet(SimpleHTTPRequestHandler):
 def check(page, coop):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
+    page.on("console", lambda msg: errors.append(msg.text) if "missing frame" in msg.text.lower()
+            or "texture key not found" in msg.text.lower() or "has no frame" in msg.text.lower() else None)
     if coop:
         page.locator('input[name=players][value="2"]').check()
     choose_hero(page)
@@ -38,6 +40,21 @@ def check(page, coop):
         g.step(0);
         window.buildings=[w.hut,w.campServicesView.store,w.campHubView.workshop,w.stall];
         window.geometry=()=>buildings.map(o=>[o.x,o.y,o.displayWidth,o.displayHeight,o.originX,o.originY]);
+    }""")
+    assert page.evaluate("""()=>{
+        for(const name of ["stations","crawler","ambient"]){
+            const texture=w.textures.get(name);
+            const spec=w.cache.json.get(name+".manifest");
+            if(!Object.keys(spec.frames).every(key=>texture.has(key)))return false;
+        }
+        const heads=Object.keys(w.cache.json.get("crawler.heads"));
+        for(const name of ["forest","crawler","stations","crawler.hero",...(g.core.coop?["coop2.crawler.hero"]:[])]){
+            const atlas=w.textures.get(name),image=atlas.getSourceImage();
+            if(Math.max(image.width,image.height)>2048)return false;
+            if(name.endsWith(".hero")&&!heads.every(key=>atlas.has(key)))return false;
+        }
+        return w.camera.zoom*2===3 && w.camera.roundPixels &&
+            [...w.assets.meta.keys()].every(key=>w.textures.get("forest").has(key));
     }""")
     geometry = page.evaluate("geometry()")
     assert page.evaluate("buildings.every(o=>o.texture.key==='forest')")

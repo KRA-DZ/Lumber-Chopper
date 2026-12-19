@@ -14,9 +14,9 @@ export class CampIndustryView {
     for(const project of INDUSTRY_PROJECTS){
       const {x,y}=project.site,images=[];
       const add=(frame,dx=0,dy=0,scale=2)=>{const image=scene.addImage(frame,x+dx,y+dy,y+dy).setScale(scale).setInteractive({pixelPerfect:true}).setData("industrySite",project.id);images.push(image);return image;};
-      if(project.kind==="workbench"){add("camp.crate",-18);add("world.supplies",20,-10,1.5);}
-      else if(project.kind==="kiln"){add("camp.kiln",0,0,2.3);add("world.log",35,8,1.5);}
-      else if(project.kind==="tower") add("camp.tower.0.ready",0,0,1.5);
+      if(project.kind==="workbench")add("camp.workbench");
+      else if(project.kind==="kiln")add("camp.kiln");
+      else if(project.kind==="tower") add("camp.tower.0.ready",0,0,2);
       else add("survival.startLantern",0,0,2);
       this.objects.set(project.id,{project,images});
     }

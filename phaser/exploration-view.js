@@ -32,7 +32,7 @@ export class ExplorationView {
       t = c.elapsed;
     this.ripples.clear();
     this.line.clear();
-    this.rod.setVisible(!!f);
+    this.rod.setVisible(false);
     this.bobber.setVisible(!!f);
     this.scene.axe.setVisible(!f && this.scene.playerModel.swing > 0 && !this.scene.heroView.bakedTool);
     if (f) {

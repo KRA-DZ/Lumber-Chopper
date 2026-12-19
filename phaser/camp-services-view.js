@@ -8,7 +8,7 @@ import {campRoomLevel} from './camp-assets.js';
 export class CampServicesView {
   constructor(scene) {
     this.scene = scene; this.rocks = new Map();
-    this.store = scene.addImage("interior.warehouse", CAMP_SERVICE.store.x, CAMP_SERVICE.store.y).setScale(1.12).setInteractive().setData("campStore", true);
+    this.store = scene.addImage("interior.warehouse", CAMP_SERVICE.store.x, CAMP_SERVICE.store.y).setScale(2).setInteractive().setData("campStore", true);
     this.storeProps=[];
     this.label = scene.text("", CAMP_SERVICE.store.x, CAMP_SERVICE.store.y + 38, 11, "#edddb2", LAYERS.hints);
     scene.hut.setInteractive({ pixelPerfect: true }).setData("campHouse", true);
@@ -33,7 +33,7 @@ export class CampServicesView {
       if (!s.nearView(rock, s.camera.worldView, 180)) continue;
       wanted.add(rock.id);
       if (!this.rocks.has(rock.id)) this.rocks.set(rock.id, {
-        rock, image: s.addImage("details.rock.0", rock.x, rock.y).setScale(5).setInteractive({pixelPerfect:true}).setData("boulder",rock.id),
+        rock, image: s.addImage("details.rock.0", rock.x, rock.y).setScale(2).setInteractive({pixelPerfect:true}).setData("boulder",rock.id),
         label: s.text("",rock.x,rock.y+38,11,"#dddcc3",LAYERS.hints),
       });
     }
@@ -108,8 +108,9 @@ export class HouseView {
       actors.forEach((actor,j)=>{
         const p=actor.player,r=p.room,visible=!!r&&(r.id||'house')===kind;e.avatars[j].setVisible(visible);e.health[j].setVisible(visible);if(!visible)return;
         const dir=p.direction==='up'?'up':['left','right'].includes(p.direction)?'side':'down';
-        s.assets.setFrame(e.avatars[j],`${j?'coop2.':''}characters.player.${dir}.${r.moving?Math.floor(s.core.elapsed*10)%4:0}`);
-        e.avatars[j].setPosition(r.x,r.y).setFlipX(p.direction==='left');
+        const pose=r.moving?'Walk':'Idle',phase=Math.floor(s.core.elapsed*(r.moving?10:6))%(r.moving?6:4);
+        e.avatars[j].setTexture((j?'coop2.':'')+'crawler.hero',pose+'.'+dir+'.'+phase).setOrigin(.5,.75);
+        e.avatars[j].setPosition(Math.round(r.x),Math.round(r.y)).setFlipX(p.direction==='left');
         const y=r.y-e.avatars[j].displayHeight*e.avatars[j].originY-12;
         e.healthBars.fillStyle(0x172c23).fillRect(r.x-24,y-1,48,6).fillStyle(0x8ac08c).fillRect(r.x-23,y,46*actor.state.health/actor.state.maxHealth,4);
         e.health[j].setText(`${actor.state.health}/${actor.state.maxHealth} HP`).setPosition(r.x,y-3);

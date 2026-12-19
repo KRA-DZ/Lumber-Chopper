@@ -46,7 +46,7 @@ import { CrownOcclusion } from "./tree-occlusion.js";
 import { WorldHints } from "./world-hints.js";
 import { OutpostView } from "./outpost-view.js";
 import { createLocalCoop } from "../game/local-coop.js";
-import { CoopCamera } from "./coop-camera.js";
+import { CoopCamera, WORLD_ZOOM } from "./coop-camera.js";
 import { CoopViews } from "./coop-views.js";
 import { KeyboardInteractions, interactNearby } from "./keyboard-interactions.js";
 import { NIGHT_START } from "../game/cycle.js";
@@ -169,7 +169,7 @@ export class WorldScene extends Phaser.Scene {
         this.core.world.bounds?.width || WORLD.width,
         this.core.world.bounds?.height || WORLD.height,
       )
-      .startFollow(this.playerModel, true, 1, 1, 0, 80);
+      .startFollow(this.playerModel, true, 1, 1, 0, 48);
     this.camera.roundPixels = true;
     this.boundary = this.add.graphics().setDepth(LAYERS.border);
     this.audio = createForestAudio();
@@ -314,7 +314,7 @@ export class WorldScene extends Phaser.Scene {
       g.fillStyle(0x785330).fillRect(b.x - 90, b.y + sy * 31, 180, 4);
   }
   createCamp() {
-    this.stall = this.addImage("stall", CAMP.stall.x, CAMP.stall.y).setScale(1.25)
+    this.stall = this.addImage("stall", CAMP.stall.x, CAMP.stall.y).setScale(2)
       .setInteractive({ pixelPerfect: true })
       .setData("shop", true);
     this.merchantTent = this.addImage(
@@ -820,6 +820,7 @@ export class WorldScene extends Phaser.Scene {
     sprite.setFlipX(body.direction === "left").setDepth(body.y);
   }
   renderModel() {
+    if(!this.coopCamera)this.camera.setZoom(this.core.player.room?1:WORLD_ZOOM);
     this.coopCamera?.update();
     this.camera?.preRender();
     const c = this.core,
@@ -842,18 +843,13 @@ export class WorldScene extends Phaser.Scene {
     this.workerUi?.resume();
     this.explorationUi?.refresh();
     this.survivalUi?.resume();
-    for (const [image, x, y] of [
-      [this.hut, CAMP.hut.x, CAMP.hut.y],
-      [this.tent, CAMP.tent.x, CAMP.tent.y],
-      [this.merchantTent, this.merchantSite.x, this.merchantSite.y],
-    ])
-      image.setAlpha(
-        p.y < y &&
-          p.y > y - image.displayHeight &&
-          Math.abs(p.x - x) < image.displayWidth * 0.4
-          ? 0.48
-          : 1,
-      );
+    for (const image of [this.hut,this.stall,this.tent,this.merchantTent,
+      this.campServicesView.store,this.campHubView.workshop]) {
+      const covered=(c.actors||[c]).some(({player})=>!player.room &&
+        player.y<image.y && player.y>image.y-image.displayHeight &&
+        Math.abs(player.x-image.x)<image.displayWidth*.4);
+      image.setAlpha(covered?.45:1);
+    }
     const buyer = c.activeBuyer();
     this.saleLabel.setText(
       buyer

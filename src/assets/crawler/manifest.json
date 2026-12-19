@@ -1,0 +1,2750 @@
+{
+  "source": "Pixel Crawler Exterior 0.1",
+  "size": [
+    2046,
+    594
+  ],
+  "sha256": "0c520bcedc039256ec709c05d036698dff1debf4a523fb7e6487c13089b833cd",
+  "frames": {
+    "Orc - Warrior.Death.0": {
+      "x": 1,
+      "y": 1,
+      "width": 96,
+      "height": 80,
+      "anchor": [
+        48,
+        78
+      ]
+    },
+    "Orc - Warrior.Death.1": {
+      "x": 99,
+      "y": 1,
+      "width": 96,
+      "height": 80,
+      "anchor": [
+        48,
+        78
+      ]
+    },
+    "Orc - Warrior.Death.2": {
+      "x": 197,
+      "y": 1,
+      "width": 96,
+      "height": 80,
+      "anchor": [
+        48,
+        78
+      ]
+    },
+    "Orc - Warrior.Death.3": {
+      "x": 295,
+      "y": 1,
+      "width": 96,
+      "height": 80,
+      "anchor": [
+        48,
+        78
+      ]
+    },
+    "Orc - Warrior.Death.4": {
+      "x": 393,
+      "y": 1,
+      "width": 96,
+      "height": 80,
+      "anchor": [
+        48,
+        78
+      ]
+    },
+    "Orc - Warrior.Death.5": {
+      "x": 491,
+      "y": 1,
+      "width": 96,
+      "height": 80,
+      "anchor": [
+        48,
+        78
+      ]
+    },
+    "Idle.down.0": {
+      "x": 589,
+      "y": 1,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Idle.down.1": {
+      "x": 655,
+      "y": 1,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Idle.down.2": {
+      "x": 721,
+      "y": 1,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Idle.down.3": {
+      "x": 787,
+      "y": 1,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Idle.up.0": {
+      "x": 853,
+      "y": 1,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Idle.up.1": {
+      "x": 919,
+      "y": 1,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Idle.up.2": {
+      "x": 985,
+      "y": 1,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Idle.up.3": {
+      "x": 1051,
+      "y": 1,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Idle.side.0": {
+      "x": 1117,
+      "y": 1,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Idle.side.1": {
+      "x": 1183,
+      "y": 1,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Idle.side.2": {
+      "x": 1249,
+      "y": 1,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Idle.side.3": {
+      "x": 1315,
+      "y": 1,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Walk.down.0": {
+      "x": 1381,
+      "y": 1,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Walk.down.1": {
+      "x": 1447,
+      "y": 1,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Walk.down.2": {
+      "x": 1513,
+      "y": 1,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Walk.down.3": {
+      "x": 1579,
+      "y": 1,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Walk.down.4": {
+      "x": 1645,
+      "y": 1,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Walk.down.5": {
+      "x": 1711,
+      "y": 1,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Walk.up.0": {
+      "x": 1777,
+      "y": 1,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Walk.up.1": {
+      "x": 1843,
+      "y": 1,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Walk.up.2": {
+      "x": 1909,
+      "y": 1,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Walk.up.3": {
+      "x": 1975,
+      "y": 1,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Walk.up.4": {
+      "x": 1,
+      "y": 83,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Walk.up.5": {
+      "x": 67,
+      "y": 83,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Walk.side.0": {
+      "x": 133,
+      "y": 83,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Walk.side.1": {
+      "x": 199,
+      "y": 83,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Walk.side.2": {
+      "x": 265,
+      "y": 83,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Walk.side.3": {
+      "x": 331,
+      "y": 83,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Walk.side.4": {
+      "x": 397,
+      "y": 83,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Walk.side.5": {
+      "x": 463,
+      "y": 83,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Run.down.0": {
+      "x": 529,
+      "y": 83,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Run.down.1": {
+      "x": 595,
+      "y": 83,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Run.down.2": {
+      "x": 661,
+      "y": 83,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Run.down.3": {
+      "x": 727,
+      "y": 83,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Run.down.4": {
+      "x": 793,
+      "y": 83,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Run.down.5": {
+      "x": 859,
+      "y": 83,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Run.up.0": {
+      "x": 925,
+      "y": 83,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Run.up.1": {
+      "x": 991,
+      "y": 83,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Run.up.2": {
+      "x": 1057,
+      "y": 83,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Run.up.3": {
+      "x": 1123,
+      "y": 83,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Run.up.4": {
+      "x": 1189,
+      "y": 83,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Run.up.5": {
+      "x": 1255,
+      "y": 83,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Run.side.0": {
+      "x": 1321,
+      "y": 83,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Run.side.1": {
+      "x": 1387,
+      "y": 83,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Run.side.2": {
+      "x": 1453,
+      "y": 83,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Run.side.3": {
+      "x": 1519,
+      "y": 83,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Run.side.4": {
+      "x": 1585,
+      "y": 83,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Run.side.5": {
+      "x": 1651,
+      "y": 83,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Slice.down.0": {
+      "x": 1717,
+      "y": 83,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Slice.down.1": {
+      "x": 1783,
+      "y": 83,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Slice.down.2": {
+      "x": 1849,
+      "y": 83,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Slice.down.3": {
+      "x": 1915,
+      "y": 83,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Slice.down.4": {
+      "x": 1981,
+      "y": 83,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Slice.down.5": {
+      "x": 1,
+      "y": 149,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Slice.down.6": {
+      "x": 67,
+      "y": 149,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Slice.down.7": {
+      "x": 133,
+      "y": 149,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Slice.up.0": {
+      "x": 199,
+      "y": 149,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Slice.up.1": {
+      "x": 265,
+      "y": 149,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Slice.up.2": {
+      "x": 331,
+      "y": 149,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Slice.up.3": {
+      "x": 397,
+      "y": 149,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Slice.up.4": {
+      "x": 463,
+      "y": 149,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Slice.up.5": {
+      "x": 529,
+      "y": 149,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Slice.up.6": {
+      "x": 595,
+      "y": 149,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Slice.up.7": {
+      "x": 661,
+      "y": 149,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Slice.side.0": {
+      "x": 727,
+      "y": 149,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Slice.side.1": {
+      "x": 793,
+      "y": 149,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Slice.side.2": {
+      "x": 859,
+      "y": 149,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Slice.side.3": {
+      "x": 925,
+      "y": 149,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Slice.side.4": {
+      "x": 991,
+      "y": 149,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Slice.side.5": {
+      "x": 1057,
+      "y": 149,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Slice.side.6": {
+      "x": 1123,
+      "y": 149,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Slice.side.7": {
+      "x": 1189,
+      "y": 149,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Idle.down.0": {
+      "x": 1255,
+      "y": 149,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Idle.down.1": {
+      "x": 1321,
+      "y": 149,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Idle.down.2": {
+      "x": 1387,
+      "y": 149,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Idle.down.3": {
+      "x": 1453,
+      "y": 149,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Idle.up.0": {
+      "x": 1519,
+      "y": 149,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Idle.up.1": {
+      "x": 1585,
+      "y": 149,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Idle.up.2": {
+      "x": 1651,
+      "y": 149,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Idle.up.3": {
+      "x": 1717,
+      "y": 149,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Idle.side.0": {
+      "x": 1783,
+      "y": 149,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Idle.side.1": {
+      "x": 1849,
+      "y": 149,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Idle.side.2": {
+      "x": 1915,
+      "y": 149,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Idle.side.3": {
+      "x": 1981,
+      "y": 149,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Walk.down.0": {
+      "x": 1,
+      "y": 215,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Walk.down.1": {
+      "x": 67,
+      "y": 215,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Walk.down.2": {
+      "x": 133,
+      "y": 215,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Walk.down.3": {
+      "x": 199,
+      "y": 215,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Walk.down.4": {
+      "x": 265,
+      "y": 215,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Walk.down.5": {
+      "x": 331,
+      "y": 215,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Walk.up.0": {
+      "x": 397,
+      "y": 215,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Walk.up.1": {
+      "x": 463,
+      "y": 215,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Walk.up.2": {
+      "x": 529,
+      "y": 215,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Walk.up.3": {
+      "x": 595,
+      "y": 215,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Walk.up.4": {
+      "x": 661,
+      "y": 215,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Walk.up.5": {
+      "x": 727,
+      "y": 215,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Walk.side.0": {
+      "x": 793,
+      "y": 215,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Walk.side.1": {
+      "x": 859,
+      "y": 215,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Walk.side.2": {
+      "x": 925,
+      "y": 215,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Walk.side.3": {
+      "x": 991,
+      "y": 215,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Walk.side.4": {
+      "x": 1057,
+      "y": 215,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Walk.side.5": {
+      "x": 1123,
+      "y": 215,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Run.down.0": {
+      "x": 1189,
+      "y": 215,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Run.down.1": {
+      "x": 1255,
+      "y": 215,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Run.down.2": {
+      "x": 1321,
+      "y": 215,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Run.down.3": {
+      "x": 1387,
+      "y": 215,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Run.down.4": {
+      "x": 1453,
+      "y": 215,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Run.down.5": {
+      "x": 1519,
+      "y": 215,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Run.up.0": {
+      "x": 1585,
+      "y": 215,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Run.up.1": {
+      "x": 1651,
+      "y": 215,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Run.up.2": {
+      "x": 1717,
+      "y": 215,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Run.up.3": {
+      "x": 1783,
+      "y": 215,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Run.up.4": {
+      "x": 1849,
+      "y": 215,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Run.up.5": {
+      "x": 1915,
+      "y": 215,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Run.side.0": {
+      "x": 1981,
+      "y": 215,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Run.side.1": {
+      "x": 1,
+      "y": 281,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Run.side.2": {
+      "x": 67,
+      "y": 281,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Run.side.3": {
+      "x": 133,
+      "y": 281,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Run.side.4": {
+      "x": 199,
+      "y": 281,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Carry_Run.side.5": {
+      "x": 265,
+      "y": 281,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Fishing.down.0": {
+      "x": 331,
+      "y": 281,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Fishing.down.1": {
+      "x": 397,
+      "y": 281,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Fishing.down.2": {
+      "x": 463,
+      "y": 281,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Fishing.down.3": {
+      "x": 529,
+      "y": 281,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Fishing.down.4": {
+      "x": 595,
+      "y": 281,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Fishing.down.5": {
+      "x": 661,
+      "y": 281,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Fishing.down.6": {
+      "x": 727,
+      "y": 281,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Fishing.down.7": {
+      "x": 793,
+      "y": 281,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Fishing.up.0": {
+      "x": 859,
+      "y": 281,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Fishing.up.1": {
+      "x": 925,
+      "y": 281,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Fishing.up.2": {
+      "x": 991,
+      "y": 281,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Fishing.up.3": {
+      "x": 1057,
+      "y": 281,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Fishing.up.4": {
+      "x": 1123,
+      "y": 281,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Fishing.up.5": {
+      "x": 1189,
+      "y": 281,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Fishing.up.6": {
+      "x": 1255,
+      "y": 281,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Fishing.up.7": {
+      "x": 1321,
+      "y": 281,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Fishing.side.0": {
+      "x": 1387,
+      "y": 281,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Fishing.side.1": {
+      "x": 1453,
+      "y": 281,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Fishing.side.2": {
+      "x": 1519,
+      "y": 281,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Fishing.side.3": {
+      "x": 1585,
+      "y": 281,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Fishing.side.4": {
+      "x": 1651,
+      "y": 281,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Fishing.side.5": {
+      "x": 1717,
+      "y": 281,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Fishing.side.6": {
+      "x": 1783,
+      "y": 281,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Fishing.side.7": {
+      "x": 1849,
+      "y": 281,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Orc.Death.0": {
+      "x": 1915,
+      "y": 281,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Orc.Death.1": {
+      "x": 1981,
+      "y": 281,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Orc.Death.2": {
+      "x": 1,
+      "y": 347,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Orc.Death.3": {
+      "x": 67,
+      "y": 347,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Orc.Death.4": {
+      "x": 133,
+      "y": 347,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Orc.Death.5": {
+      "x": 199,
+      "y": 347,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Orc.Run.0": {
+      "x": 265,
+      "y": 347,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Orc.Run.1": {
+      "x": 331,
+      "y": 347,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Orc.Run.2": {
+      "x": 397,
+      "y": 347,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Orc.Run.3": {
+      "x": 463,
+      "y": 347,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Orc.Run.4": {
+      "x": 529,
+      "y": 347,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Orc.Run.5": {
+      "x": 595,
+      "y": 347,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Orc - Rogue.Death.0": {
+      "x": 661,
+      "y": 347,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Orc - Rogue.Death.1": {
+      "x": 727,
+      "y": 347,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Orc - Rogue.Death.2": {
+      "x": 793,
+      "y": 347,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Orc - Rogue.Death.3": {
+      "x": 859,
+      "y": 347,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Orc - Rogue.Death.4": {
+      "x": 925,
+      "y": 347,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Orc - Rogue.Death.5": {
+      "x": 991,
+      "y": 347,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Orc - Rogue.Run.0": {
+      "x": 1057,
+      "y": 347,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Orc - Rogue.Run.1": {
+      "x": 1123,
+      "y": 347,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Orc - Rogue.Run.2": {
+      "x": 1189,
+      "y": 347,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Orc - Rogue.Run.3": {
+      "x": 1255,
+      "y": 347,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Orc - Rogue.Run.4": {
+      "x": 1321,
+      "y": 347,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Orc - Rogue.Run.5": {
+      "x": 1387,
+      "y": 347,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Orc - Shaman.Death.0": {
+      "x": 1453,
+      "y": 347,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Orc - Shaman.Death.1": {
+      "x": 1519,
+      "y": 347,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Orc - Shaman.Death.2": {
+      "x": 1585,
+      "y": 347,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Orc - Shaman.Death.3": {
+      "x": 1651,
+      "y": 347,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Orc - Shaman.Death.4": {
+      "x": 1717,
+      "y": 347,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Orc - Shaman.Death.5": {
+      "x": 1783,
+      "y": 347,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Orc - Shaman.Death.6": {
+      "x": 1849,
+      "y": 347,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Orc - Shaman.Run.0": {
+      "x": 1915,
+      "y": 347,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Orc - Shaman.Run.1": {
+      "x": 1981,
+      "y": 347,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Orc - Shaman.Run.2": {
+      "x": 1,
+      "y": 413,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Orc - Shaman.Run.3": {
+      "x": 67,
+      "y": 413,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Orc - Shaman.Run.4": {
+      "x": 133,
+      "y": 413,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Orc - Shaman.Run.5": {
+      "x": 199,
+      "y": 413,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Orc - Warrior.Run.0": {
+      "x": 265,
+      "y": 413,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Orc - Warrior.Run.1": {
+      "x": 331,
+      "y": 413,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Orc - Warrior.Run.2": {
+      "x": 397,
+      "y": 413,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Orc - Warrior.Run.3": {
+      "x": 463,
+      "y": 413,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Orc - Warrior.Run.4": {
+      "x": 529,
+      "y": 413,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Orc - Warrior.Run.5": {
+      "x": 595,
+      "y": 413,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Skeleton - Base.Death.0": {
+      "x": 661,
+      "y": 413,
+      "width": 128,
+      "height": 64,
+      "anchor": [
+        64,
+        62
+      ]
+    },
+    "Skeleton - Base.Death.1": {
+      "x": 791,
+      "y": 413,
+      "width": 128,
+      "height": 64,
+      "anchor": [
+        64,
+        62
+      ]
+    },
+    "Skeleton - Base.Death.2": {
+      "x": 921,
+      "y": 413,
+      "width": 128,
+      "height": 64,
+      "anchor": [
+        64,
+        62
+      ]
+    },
+    "Skeleton - Base.Death.3": {
+      "x": 1051,
+      "y": 413,
+      "width": 128,
+      "height": 64,
+      "anchor": [
+        64,
+        62
+      ]
+    },
+    "Skeleton - Base.Death.4": {
+      "x": 1181,
+      "y": 413,
+      "width": 128,
+      "height": 64,
+      "anchor": [
+        64,
+        62
+      ]
+    },
+    "Skeleton - Base.Death.5": {
+      "x": 1311,
+      "y": 413,
+      "width": 128,
+      "height": 64,
+      "anchor": [
+        64,
+        62
+      ]
+    },
+    "Skeleton - Base.Run.0": {
+      "x": 1441,
+      "y": 413,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Skeleton - Base.Run.1": {
+      "x": 1507,
+      "y": 413,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Skeleton - Base.Run.2": {
+      "x": 1573,
+      "y": 413,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Skeleton - Base.Run.3": {
+      "x": 1639,
+      "y": 413,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Skeleton - Base.Run.4": {
+      "x": 1705,
+      "y": 413,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Skeleton - Base.Run.5": {
+      "x": 1771,
+      "y": 413,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Skeleton - Mage.Death.0": {
+      "x": 1837,
+      "y": 413,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Skeleton - Mage.Death.1": {
+      "x": 1903,
+      "y": 413,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Skeleton - Mage.Death.2": {
+      "x": 1969,
+      "y": 413,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Skeleton - Mage.Death.3": {
+      "x": 1,
+      "y": 479,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Skeleton - Mage.Death.4": {
+      "x": 67,
+      "y": 479,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Skeleton - Mage.Death.5": {
+      "x": 133,
+      "y": 479,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Skeleton - Mage.Run.0": {
+      "x": 199,
+      "y": 479,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Skeleton - Mage.Run.1": {
+      "x": 265,
+      "y": 479,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Skeleton - Mage.Run.2": {
+      "x": 331,
+      "y": 479,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Skeleton - Mage.Run.3": {
+      "x": 397,
+      "y": 479,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Skeleton - Mage.Run.4": {
+      "x": 463,
+      "y": 479,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Skeleton - Mage.Run.5": {
+      "x": 529,
+      "y": 479,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Skeleton - Rogue.Death.0": {
+      "x": 595,
+      "y": 479,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Skeleton - Rogue.Death.1": {
+      "x": 661,
+      "y": 479,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Skeleton - Rogue.Death.2": {
+      "x": 727,
+      "y": 479,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Skeleton - Rogue.Death.3": {
+      "x": 793,
+      "y": 479,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Skeleton - Rogue.Death.4": {
+      "x": 859,
+      "y": 479,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Skeleton - Rogue.Death.5": {
+      "x": 925,
+      "y": 479,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Skeleton - Rogue.Run.0": {
+      "x": 991,
+      "y": 479,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Skeleton - Rogue.Run.1": {
+      "x": 1057,
+      "y": 479,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Skeleton - Rogue.Run.2": {
+      "x": 1123,
+      "y": 479,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Skeleton - Rogue.Run.3": {
+      "x": 1189,
+      "y": 479,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Skeleton - Rogue.Run.4": {
+      "x": 1255,
+      "y": 479,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Skeleton - Rogue.Run.5": {
+      "x": 1321,
+      "y": 479,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Skeleton - Warrior.Run.0": {
+      "x": 1387,
+      "y": 479,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Skeleton - Warrior.Run.1": {
+      "x": 1453,
+      "y": 479,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Skeleton - Warrior.Run.2": {
+      "x": 1519,
+      "y": 479,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Skeleton - Warrior.Run.3": {
+      "x": 1585,
+      "y": 479,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Skeleton - Warrior.Run.4": {
+      "x": 1651,
+      "y": 479,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "Skeleton - Warrior.Run.5": {
+      "x": 1717,
+      "y": 479,
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        32,
+        62
+      ]
+    },
+    "axe": {
+      "x": 1783,
+      "y": 479,
+      "width": 16,
+      "height": 51,
+      "anchor": [
+        8,
+        49
+      ]
+    },
+    "Skeleton - Warrior.Death.0": {
+      "x": 1801,
+      "y": 479,
+      "width": 64,
+      "height": 48,
+      "anchor": [
+        32,
+        46
+      ]
+    },
+    "Skeleton - Warrior.Death.1": {
+      "x": 1867,
+      "y": 479,
+      "width": 64,
+      "height": 48,
+      "anchor": [
+        32,
+        46
+      ]
+    },
+    "Skeleton - Warrior.Death.2": {
+      "x": 1933,
+      "y": 479,
+      "width": 64,
+      "height": 48,
+      "anchor": [
+        32,
+        46
+      ]
+    },
+    "Skeleton - Warrior.Death.3": {
+      "x": 1,
+      "y": 545,
+      "width": 64,
+      "height": 48,
+      "anchor": [
+        32,
+        46
+      ]
+    },
+    "Skeleton - Warrior.Death.4": {
+      "x": 67,
+      "y": 545,
+      "width": 64,
+      "height": 48,
+      "anchor": [
+        32,
+        46
+      ]
+    },
+    "Skeleton - Warrior.Death.5": {
+      "x": 133,
+      "y": 545,
+      "width": 64,
+      "height": 48,
+      "anchor": [
+        32,
+        46
+      ]
+    },
+    "Orc.Idle.0": {
+      "x": 199,
+      "y": 545,
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        30
+      ]
+    },
+    "Orc.Idle.1": {
+      "x": 233,
+      "y": 545,
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        30
+      ]
+    },
+    "Orc.Idle.2": {
+      "x": 267,
+      "y": 545,
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        30
+      ]
+    },
+    "Orc.Idle.3": {
+      "x": 301,
+      "y": 545,
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        30
+      ]
+    },
+    "Orc - Rogue.Idle.0": {
+      "x": 335,
+      "y": 545,
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        30
+      ]
+    },
+    "Orc - Rogue.Idle.1": {
+      "x": 369,
+      "y": 545,
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        30
+      ]
+    },
+    "Orc - Rogue.Idle.2": {
+      "x": 403,
+      "y": 545,
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        30
+      ]
+    },
+    "Orc - Rogue.Idle.3": {
+      "x": 437,
+      "y": 545,
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        30
+      ]
+    },
+    "Orc - Shaman.Idle.0": {
+      "x": 471,
+      "y": 545,
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        30
+      ]
+    },
+    "Orc - Shaman.Idle.1": {
+      "x": 505,
+      "y": 545,
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        30
+      ]
+    },
+    "Orc - Shaman.Idle.2": {
+      "x": 539,
+      "y": 545,
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        30
+      ]
+    },
+    "Orc - Shaman.Idle.3": {
+      "x": 573,
+      "y": 545,
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        30
+      ]
+    },
+    "Orc - Warrior.Idle.0": {
+      "x": 607,
+      "y": 545,
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        30
+      ]
+    },
+    "Orc - Warrior.Idle.1": {
+      "x": 641,
+      "y": 545,
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        30
+      ]
+    },
+    "Orc - Warrior.Idle.2": {
+      "x": 675,
+      "y": 545,
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        30
+      ]
+    },
+    "Orc - Warrior.Idle.3": {
+      "x": 709,
+      "y": 545,
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        30
+      ]
+    },
+    "Skeleton - Base.Idle.0": {
+      "x": 743,
+      "y": 545,
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        30
+      ]
+    },
+    "Skeleton - Base.Idle.1": {
+      "x": 777,
+      "y": 545,
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        30
+      ]
+    },
+    "Skeleton - Base.Idle.2": {
+      "x": 811,
+      "y": 545,
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        30
+      ]
+    },
+    "Skeleton - Base.Idle.3": {
+      "x": 845,
+      "y": 545,
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        30
+      ]
+    },
+    "Skeleton - Mage.Idle.0": {
+      "x": 879,
+      "y": 545,
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        30
+      ]
+    },
+    "Skeleton - Mage.Idle.1": {
+      "x": 913,
+      "y": 545,
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        30
+      ]
+    },
+    "Skeleton - Mage.Idle.2": {
+      "x": 947,
+      "y": 545,
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        30
+      ]
+    },
+    "Skeleton - Mage.Idle.3": {
+      "x": 981,
+      "y": 545,
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        30
+      ]
+    },
+    "Skeleton - Rogue.Idle.0": {
+      "x": 1015,
+      "y": 545,
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        30
+      ]
+    },
+    "Skeleton - Rogue.Idle.1": {
+      "x": 1049,
+      "y": 545,
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        30
+      ]
+    },
+    "Skeleton - Rogue.Idle.2": {
+      "x": 1083,
+      "y": 545,
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        30
+      ]
+    },
+    "Skeleton - Rogue.Idle.3": {
+      "x": 1117,
+      "y": 545,
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        30
+      ]
+    },
+    "Skeleton - Warrior.Idle.0": {
+      "x": 1151,
+      "y": 545,
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        30
+      ]
+    },
+    "Skeleton - Warrior.Idle.1": {
+      "x": 1185,
+      "y": 545,
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        30
+      ]
+    },
+    "Skeleton - Warrior.Idle.2": {
+      "x": 1219,
+      "y": 545,
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        30
+      ]
+    },
+    "Skeleton - Warrior.Idle.3": {
+      "x": 1253,
+      "y": 545,
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        30
+      ]
+    }
+  }
+}

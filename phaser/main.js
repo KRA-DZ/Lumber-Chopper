@@ -1,3 +1,4 @@
+import {preloadCrawler,registerCrawler} from './crawler-assets.js';
 import {preloadInteriors,retainInteriors} from './interior-assets.js';
 import {preloadPlants,retainPlants} from "./plants-assets.js";
 import { preloadPeople, retainPeople } from "./people-assets.js";
@@ -22,6 +23,7 @@ class BootScene extends Phaser.Scene {
   }
   preload() {
     preloadBiomeAssets(this);
+    preloadCrawler(this);
     preloadPeople(this);
     preloadTrees(this);
     preloadCamp(this);
@@ -38,6 +40,7 @@ class BootScene extends Phaser.Scene {
   }
   create() {
     retainBiomeAssets(this);
+    registerCrawler(this);
     retainPeople(this);
     retainTrees(this);
     retainCamp(this);

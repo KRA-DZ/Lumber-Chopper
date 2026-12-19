@@ -85,6 +85,17 @@ export function applyPeopleFrames(scene, sources) {
   heroFrames(role,'',choices[0]?.colors);
   if (scene.registry.get("playerCount") === 2)
     heroFrames(choices[1]?.appearance?HERO_APPEARANCES[normalizeAppearance(choices[1].appearance)].role:role === HERO_APPEARANCES.traveler.role ? HERO_APPEARANCES.woodcutter.role : HERO_APPEARANCES.traveler.role, "coop2.",choices[1]?.colors);
+  for(const [role,id] of [["buyerA","buyer1"],["buyerB","buyer2"]]){
+    for(const dir of ["up","side","down"]){
+      for(let i=0;i<4;i++){
+        const frame=get(id+"-walk-"+dir+"-"+[0,2,1,2][i]);
+        sources.set("characters."+role+"."+dir+"."+i,frame);
+        sources.set("people."+role+".happy."+dir+"."+i,frame);
+      }
+    }
+    for(const pose of ["blink","yawn","cheer"])
+      sources.set("idle."+role+"."+pose,get(id+"-walk-down-0"));
+  }
   sources.set("merchant", get("merchant-idle"));
   for (const action of ["idle", "adjust", "read", "look", "peek", "greet"])
     for (let i = 0; i < 2; i++)

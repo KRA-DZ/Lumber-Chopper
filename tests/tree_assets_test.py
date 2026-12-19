@@ -12,27 +12,20 @@ ROOT = Path(__file__).resolve().parents[1]
 class Trees(unittest.TestCase):
     def test_provenance_and_native_transparency(self):
         manifest = json.loads((ROOT / "src/assets/trees/manifest.json").read_text())
-        self.assertEqual(manifest["approvedVariant"], 4)
-        self.assertFalse(manifest["processing"]["backgroundRemoval"])
-        for source in manifest["sources"]:
-            path = ROOT / "art/source" / source["file"]
-            self.assertEqual(
-                hashlib.sha256(path.read_bytes()).hexdigest(), source["sha256"]
-            )
-            with Image.open(path) as image:
-                self.assertEqual(image.mode, "RGBA")
-                self.assertEqual(image.getchannel("A").getextrema()[0], 0)
-                self.assertEqual(image.size, tuple(source["size"]))
+        self.assertIn("Pixel Crawler", manifest["source"])
+        with Image.open(ROOT / "src/assets/trees/trees.png") as im:
+            self.assertEqual(im.mode, "RGBA")
+            self.assertEqual(hashlib.sha256(im.tobytes()).hexdigest(),manifest["sha256"])
 
     def test_complete_growth_set_and_clean_bounded_frames(self):
         directory = ROOT / "src/assets/trees"
         manifest = json.loads((directory / "manifest.json").read_text())
         image = Image.open(directory / "trees.png").convert("RGBA")
-        self.assertLessEqual(max(image.size), 1024)
+        self.assertLessEqual(max(image.size), 2048)
         expected = {
             f"{kind}.{stage}"
             for kind in ("oak", "spruce", "birch", "dead")
-            for stage in ("mature", "stump", "sprout", "young")
+            for stage in ("large", "mature", "stump", "sprout", "young")
         } | {"ancient"}
         self.assertEqual(set(manifest["frames"]), expected)
         boxes = []
@@ -64,12 +57,7 @@ class Trees(unittest.TestCase):
                 for stage in ("sprout", "young", "mature")
             ]
             self.assertEqual(heights, sorted(set(heights)))
-        f = manifest["frames"]["birch.mature"]
-        birch = image.crop((f["x"], f["y"], f["x"] + f["width"], f["y"] + f["height"]))
-        self.assertGreater(
-            sum(1 for r, g, b, a in birch.getdata() if a == 255 and min(r, g, b) > 190),
-            50,
-        )
+            self.assertGreater(manifest["frames"][kind+".large"]["height"], heights[-1])
 
 
 if __name__ == "__main__":

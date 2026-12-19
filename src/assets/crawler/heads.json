@@ -1,0 +1,578 @@
+{
+  "Idle.down.0": [
+    32,
+    19
+  ],
+  "Idle.down.1": [
+    32,
+    20
+  ],
+  "Idle.down.2": [
+    32,
+    21
+  ],
+  "Idle.down.3": [
+    32,
+    20
+  ],
+  "Idle.up.0": [
+    32,
+    19
+  ],
+  "Idle.up.1": [
+    32,
+    20
+  ],
+  "Idle.up.2": [
+    32,
+    21
+  ],
+  "Idle.up.3": [
+    32,
+    20
+  ],
+  "Idle.side.0": [
+    31,
+    19
+  ],
+  "Idle.side.1": [
+    31,
+    20
+  ],
+  "Idle.side.2": [
+    31,
+    21
+  ],
+  "Idle.side.3": [
+    31,
+    20
+  ],
+  "Walk.down.0": [
+    32,
+    19
+  ],
+  "Walk.down.1": [
+    32,
+    20
+  ],
+  "Walk.down.2": [
+    32,
+    19
+  ],
+  "Walk.down.3": [
+    32,
+    19
+  ],
+  "Walk.down.4": [
+    32,
+    20
+  ],
+  "Walk.down.5": [
+    32,
+    19
+  ],
+  "Walk.up.0": [
+    32,
+    19
+  ],
+  "Walk.up.1": [
+    32,
+    20
+  ],
+  "Walk.up.2": [
+    32,
+    19
+  ],
+  "Walk.up.3": [
+    32,
+    19
+  ],
+  "Walk.up.4": [
+    32,
+    20
+  ],
+  "Walk.up.5": [
+    32,
+    19
+  ],
+  "Walk.side.0": [
+    31,
+    19
+  ],
+  "Walk.side.1": [
+    31,
+    20
+  ],
+  "Walk.side.2": [
+    31,
+    19
+  ],
+  "Walk.side.3": [
+    31,
+    19
+  ],
+  "Walk.side.4": [
+    31,
+    20
+  ],
+  "Walk.side.5": [
+    31,
+    19
+  ],
+  "Run.down.0": [
+    32,
+    19
+  ],
+  "Run.down.1": [
+    32,
+    19
+  ],
+  "Run.down.2": [
+    32,
+    20
+  ],
+  "Run.down.3": [
+    32,
+    19
+  ],
+  "Run.down.4": [
+    32,
+    19
+  ],
+  "Run.down.5": [
+    32,
+    20
+  ],
+  "Run.up.0": [
+    32,
+    19
+  ],
+  "Run.up.1": [
+    32,
+    20
+  ],
+  "Run.up.2": [
+    32,
+    20
+  ],
+  "Run.up.3": [
+    32,
+    19
+  ],
+  "Run.up.4": [
+    32,
+    20
+  ],
+  "Run.up.5": [
+    32,
+    20
+  ],
+  "Run.side.0": [
+    32,
+    18
+  ],
+  "Run.side.1": [
+    32,
+    19
+  ],
+  "Run.side.2": [
+    32,
+    19
+  ],
+  "Run.side.3": [
+    32,
+    18
+  ],
+  "Run.side.4": [
+    32,
+    19
+  ],
+  "Run.side.5": [
+    32,
+    19
+  ],
+  "Slice.down.0": [
+    30,
+    20
+  ],
+  "Slice.down.1": [
+    30,
+    19
+  ],
+  "Slice.down.2": [
+    30,
+    18
+  ],
+  "Slice.down.3": [
+    36,
+    25
+  ],
+  "Slice.down.4": [
+    34,
+    24
+  ],
+  "Slice.down.5": [
+    34,
+    23
+  ],
+  "Slice.down.6": [
+    32,
+    22
+  ],
+  "Slice.down.7": [
+    32,
+    21
+  ],
+  "Slice.up.0": [
+    30,
+    21
+  ],
+  "Slice.up.1": [
+    30,
+    21
+  ],
+  "Slice.up.2": [
+    32,
+    21
+  ],
+  "Slice.up.3": [
+    26,
+    24
+  ],
+  "Slice.up.4": [
+    26,
+    23
+  ],
+  "Slice.up.5": [
+    26,
+    22
+  ],
+  "Slice.up.6": [
+    28,
+    21
+  ],
+  "Slice.up.7": [
+    28,
+    21
+  ],
+  "Slice.side.0": [
+    26,
+    18
+  ],
+  "Slice.side.1": [
+    25,
+    18
+  ],
+  "Slice.side.2": [
+    24,
+    18
+  ],
+  "Slice.side.3": [
+    42,
+    23
+  ],
+  "Slice.side.4": [
+    41,
+    23
+  ],
+  "Slice.side.5": [
+    39,
+    23
+  ],
+  "Slice.side.6": [
+    34,
+    21
+  ],
+  "Slice.side.7": [
+    33,
+    21
+  ],
+  "Carry_Idle.down.0": [
+    32,
+    19
+  ],
+  "Carry_Idle.down.1": [
+    32,
+    20
+  ],
+  "Carry_Idle.down.2": [
+    32,
+    21
+  ],
+  "Carry_Idle.down.3": [
+    32,
+    20
+  ],
+  "Carry_Idle.up.0": [
+    32,
+    19
+  ],
+  "Carry_Idle.up.1": [
+    32,
+    20
+  ],
+  "Carry_Idle.up.2": [
+    32,
+    21
+  ],
+  "Carry_Idle.up.3": [
+    32,
+    20
+  ],
+  "Carry_Idle.side.0": [
+    31,
+    19
+  ],
+  "Carry_Idle.side.1": [
+    31,
+    20
+  ],
+  "Carry_Idle.side.2": [
+    31,
+    21
+  ],
+  "Carry_Idle.side.3": [
+    31,
+    20
+  ],
+  "Carry_Walk.down.0": [
+    32,
+    19
+  ],
+  "Carry_Walk.down.1": [
+    32,
+    20
+  ],
+  "Carry_Walk.down.2": [
+    32,
+    19
+  ],
+  "Carry_Walk.down.3": [
+    32,
+    19
+  ],
+  "Carry_Walk.down.4": [
+    32,
+    20
+  ],
+  "Carry_Walk.down.5": [
+    32,
+    19
+  ],
+  "Carry_Walk.up.0": [
+    32,
+    19
+  ],
+  "Carry_Walk.up.1": [
+    32,
+    20
+  ],
+  "Carry_Walk.up.2": [
+    32,
+    19
+  ],
+  "Carry_Walk.up.3": [
+    32,
+    19
+  ],
+  "Carry_Walk.up.4": [
+    32,
+    20
+  ],
+  "Carry_Walk.up.5": [
+    32,
+    19
+  ],
+  "Carry_Walk.side.0": [
+    31,
+    19
+  ],
+  "Carry_Walk.side.1": [
+    31,
+    20
+  ],
+  "Carry_Walk.side.2": [
+    31,
+    19
+  ],
+  "Carry_Walk.side.3": [
+    31,
+    19
+  ],
+  "Carry_Walk.side.4": [
+    31,
+    20
+  ],
+  "Carry_Walk.side.5": [
+    31,
+    19
+  ],
+  "Carry_Run.down.0": [
+    32,
+    19
+  ],
+  "Carry_Run.down.1": [
+    32,
+    19
+  ],
+  "Carry_Run.down.2": [
+    32,
+    20
+  ],
+  "Carry_Run.down.3": [
+    32,
+    19
+  ],
+  "Carry_Run.down.4": [
+    32,
+    19
+  ],
+  "Carry_Run.down.5": [
+    32,
+    20
+  ],
+  "Carry_Run.up.0": [
+    32,
+    19
+  ],
+  "Carry_Run.up.1": [
+    32,
+    20
+  ],
+  "Carry_Run.up.2": [
+    32,
+    20
+  ],
+  "Carry_Run.up.3": [
+    32,
+    19
+  ],
+  "Carry_Run.up.4": [
+    32,
+    20
+  ],
+  "Carry_Run.up.5": [
+    32,
+    20
+  ],
+  "Carry_Run.side.0": [
+    32,
+    18
+  ],
+  "Carry_Run.side.1": [
+    32,
+    19
+  ],
+  "Carry_Run.side.2": [
+    32,
+    19
+  ],
+  "Carry_Run.side.3": [
+    32,
+    18
+  ],
+  "Carry_Run.side.4": [
+    32,
+    19
+  ],
+  "Carry_Run.side.5": [
+    32,
+    19
+  ],
+  "Fishing.down.0": [
+    32,
+    18
+  ],
+  "Fishing.down.1": [
+    32,
+    17
+  ],
+  "Fishing.down.2": [
+    32,
+    17
+  ],
+  "Fishing.down.3": [
+    32,
+    26
+  ],
+  "Fishing.down.4": [
+    32,
+    27
+  ],
+  "Fishing.down.5": [
+    32,
+    24
+  ],
+  "Fishing.down.6": [
+    32,
+    25
+  ],
+  "Fishing.down.7": [
+    32,
+    21
+  ],
+  "Fishing.up.0": [
+    32,
+    19
+  ],
+  "Fishing.up.1": [
+    32,
+    18
+  ],
+  "Fishing.up.2": [
+    32,
+    17
+  ],
+  "Fishing.up.3": [
+    32,
+    23
+  ],
+  "Fishing.up.4": [
+    32,
+    24
+  ],
+  "Fishing.up.5": [
+    32,
+    23
+  ],
+  "Fishing.up.6": [
+    32,
+    22
+  ],
+  "Fishing.up.7": [
+    32,
+    20
+  ],
+  "Fishing.side.0": [
+    28,
+    20
+  ],
+  "Fishing.side.1": [
+    26,
+    19
+  ],
+  "Fishing.side.2": [
+    25,
+    19
+  ],
+  "Fishing.side.3": [
+    38,
+    29
+  ],
+  "Fishing.side.4": [
+    39,
+    30
+  ],
+  "Fishing.side.5": [
+    37,
+    27
+  ],
+  "Fishing.side.6": [
+    34,
+    24
+  ],
+  "Fishing.side.7": [
+    30,
+    19
+  ]
+}

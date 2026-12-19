@@ -1,23 +1,36 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { pathGrassWeight } from "../phaser/art/ground-art.js";
+import {tileLayer} from "../phaser/art/terrain-tiles.js";
 
-function mask(origin,width=24) {
-  const pixels=new Uint8ClampedArray(width*width*4);
-  for(let y=0;y<width;y++)for(let x=0;x<width;x++)
-    if(x+origin>=0) pixels[(y*width+x)*4+3]=255;
+function solid(r,g,b){
+  const pixels=new Uint8ClampedArray(64*64*4);
+  for(let i=0;i<pixels.length;i+=4)pixels.set([r,g,b,255],i);
   return pixels;
 }
-test("path fringe fades toward solid dirt and has no effect away from grass",()=>{
-  const pixels=mask(-8);
-  for(const hash of [0,1,4,2153]) {
-    const edge=pathGrassWeight(pixels,24,8,12,hash),inner=pathGrassWeight(pixels,24,11,12,hash);
-    assert.ok(edge>inner&&inner>0&&edge<1);
-    assert.equal(pathGrassWeight(pixels,24,15,12,hash),0);
+const materials={forest:solid(22,98,33),dirt:solid(145,90,35),water:solid(40,140,200)};
+const edges=solid(111,77,40);
+for(let i=16*16*4;i<32*16*4;i+=4)edges.set([42,123,195,255],i);
+
+function chunk(start,size,water=false){
+  const stride=size+32,mask=new Uint8ClampedArray(stride*stride*4);
+  for(let y=0;y<stride;y++)for(let x=0;x<stride;x++){
+    if(x+start-16>=128)mask.set(water?[0,0,255,255]:[255,0,0,255],(y*stride+x)*4);
   }
+  return tileLayer(mask,stride,16,size,start,0,edges,materials);
+}
+
+test("road and river edges use the corresponding tile rows without noise",()=>{
+  const road=chunk(96,64),river=chunk(96,64,true);
+  assert.deepEqual(road(31,8),[22,98,33]);
+  assert.deepEqual(road(32,8),[111,77,40]);
+  assert.deepEqual(road(48,8),[145,90,35]);
+  assert.deepEqual(river(31,8),[42,123,195]);
+  assert.deepEqual(river(32,8),[40,140,200]);
 });
-test("mask padding makes a boundary pixel independent of the chunk containing it",()=>{
-  for(const hash of [0,4,578]) {
-    assert.equal(pathGrassWeight(mask(-8),24,8,12,hash),pathGrassWeight(mask(-12),24,12,12,hash));
+test("the same tile edge is identical when baked across separate chunks",()=>{
+  for(const water of [true,false]){
+    const both=chunk(96,64,water),left=chunk(96,32,water),right=chunk(128,32,water);
+    for(let y=0;y<32;y++)for(let x=0;x<64;x++)
+      assert.deepEqual(both(x,y),x<32?left(x,y):right(x-32,y));
   }
 });

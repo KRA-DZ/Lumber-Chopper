@@ -53,7 +53,7 @@ try:
             )
             print("READY trees", mode, flush=True)
             assert page.evaluate(
-                "w.assets.art.generatedTrees&&w.registry.get('treePack').manifest.approvedVariant===4"
+                "w.assets.art.generatedTrees&&w.registry.get('treePack').manifest.source.includes('Pixel Crawler')"
             )
             assert page.evaluate(
                 "w.textures.get('forest').getSourceImage().height<=2048&&!w.textures.exists('trees.source')"
@@ -91,9 +91,9 @@ try:
                             stage,
                         )
                 assert page.evaluate("w.terrain.images.size<=24")
-            # Open the ancient-oak region through the real log payment.
+            # The grove opens once both the hearth and fence are built.
             page.evaluate(
-                "const gate=m.regions.frontiers().find(g=>g.region.id==='1:0');m.state.worldTime=120;m.state.maxWood=20;while(m.state.wood)m.forestry.takeCargo();for(let i=0;i<gate.region.cost;i++)m.forestry.addCargo(10);Object.assign(m.player,{x:gate.x,y:gate.y,path:[]});for(let i=0;i<15;i++)m.update(.2);Object.assign(m.player,m.nav.nearestGround(m.world.ancientTree.x,m.world.ancientTree.y+130),{path:[]});g.step(0)"
+                "m.state.campBuildings={fire:true,fence:true};m.state.campLevel=2;m.state.worldTime=120;m.update(.2);Object.assign(m.player,m.nav.nearestGround(m.world.ancientTree.x,m.world.ancientTree.y+130),{path:[]});g.step(0)"
             )
             assert page.evaluate(
                 "w.ancient.visible&&w.ancient.frame.name==='ancient'&&m.regions.unlocked.has('1:0')"
@@ -106,7 +106,15 @@ try:
                     path=str(ROOT / "docs/trees-ancient.png")
                 )
             page.evaluate("m.state.worldTime=450;g.step(.05)")
-            assert page.evaluate("m.survival.residents.every(e=>e.maxHP===40)")
+            assert page.evaluate("""async()=>{
+                const {BIOME_ENEMIES}=await import('./game/biome-enemies.js');
+                const {MINION_ROLES}=await import('./game/minions.js');
+                return m.survival.residents.every(e=>{
+                    const image=w.enemyView.objects.get(e.id)?.image;
+                    const hp=e.tier==='minion'?MINION_ROLES[e.role].hp:BIOME_ENEMIES.hp;
+                    return e.maxHP===hp && image?.texture.key==='crawler' && image.texture.has(image.frame.name);
+                });
+            }""")
             if mode == "desktop":
                 page.locator("#game-frame").screenshot(
                     path=str(ROOT / "docs/trees-night.png")

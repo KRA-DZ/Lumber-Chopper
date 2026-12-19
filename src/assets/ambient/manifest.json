@@ -1,0 +1,209 @@
+{
+  "source": "Lumber-Chopper ambient effects and landmarks",
+  "size": [
+    512,
+    512
+  ],
+  "frames": {
+    "world.arch": {
+      "x": 1,
+      "y": 1,
+      "width": 104,
+      "height": 98,
+      "anchor": [
+        52,
+        91
+      ]
+    },
+    "world.spring": {
+      "x": 107,
+      "y": 1,
+      "width": 100,
+      "height": 65,
+      "anchor": [
+        50,
+        46
+      ]
+    },
+    "world.clothes.0": {
+      "x": 209,
+      "y": 1,
+      "width": 92,
+      "height": 50,
+      "anchor": [
+        46,
+        44
+      ]
+    },
+    "world.clothes.1": {
+      "x": 303,
+      "y": 1,
+      "width": 92,
+      "height": 50,
+      "anchor": [
+        46,
+        44
+      ]
+    },
+    "world.strangeTracks": {
+      "x": 397,
+      "y": 1,
+      "width": 52,
+      "height": 48,
+      "anchor": [
+        26,
+        38
+      ]
+    },
+    "world.fog": {
+      "x": 1,
+      "y": 101,
+      "width": 128,
+      "height": 32,
+      "anchor": [
+        64,
+        16
+      ]
+    },
+    "world.rune": {
+      "x": 131,
+      "y": 101,
+      "width": 22,
+      "height": 32,
+      "anchor": [
+        11,
+        27
+      ]
+    },
+    "world.smoke": {
+      "x": 155,
+      "y": 101,
+      "width": 34,
+      "height": 26,
+      "anchor": [
+        17,
+        13
+      ]
+    },
+    "animals.bird.0": {
+      "x": 191,
+      "y": 101,
+      "width": 24,
+      "height": 24,
+      "anchor": [
+        12,
+        21
+      ]
+    },
+    "animals.bird.1": {
+      "x": 217,
+      "y": 101,
+      "width": 24,
+      "height": 24,
+      "anchor": [
+        12,
+        21
+      ]
+    },
+    "animals.rabbit.0": {
+      "x": 243,
+      "y": 101,
+      "width": 24,
+      "height": 24,
+      "anchor": [
+        12,
+        21
+      ]
+    },
+    "animals.rabbit.1": {
+      "x": 269,
+      "y": 101,
+      "width": 24,
+      "height": 24,
+      "anchor": [
+        12,
+        21
+      ]
+    },
+    "animals.squirrel.0": {
+      "x": 295,
+      "y": 101,
+      "width": 24,
+      "height": 24,
+      "anchor": [
+        12,
+        21
+      ]
+    },
+    "animals.squirrel.1": {
+      "x": 321,
+      "y": 101,
+      "width": 24,
+      "height": 24,
+      "anchor": [
+        12,
+        21
+      ]
+    },
+    "world.note": {
+      "x": 347,
+      "y": 101,
+      "width": 26,
+      "height": 24,
+      "anchor": [
+        13,
+        18
+      ]
+    },
+    "shadow": {
+      "x": 375,
+      "y": 101,
+      "width": 64,
+      "height": 20,
+      "anchor": [
+        32,
+        10
+      ]
+    },
+    "ripples.0": {
+      "x": 441,
+      "y": 101,
+      "width": 18,
+      "height": 10,
+      "anchor": [
+        9,
+        5
+      ]
+    },
+    "ripples.1": {
+      "x": 461,
+      "y": 101,
+      "width": 18,
+      "height": 10,
+      "anchor": [
+        9,
+        5
+      ]
+    },
+    "ripples.2": {
+      "x": 481,
+      "y": 101,
+      "width": 18,
+      "height": 10,
+      "anchor": [
+        9,
+        5
+      ]
+    },
+    "ripples.3": {
+      "x": 1,
+      "y": 135,
+      "width": 18,
+      "height": 10,
+      "anchor": [
+        9,
+        5
+      ]
+    }
+  }
+}

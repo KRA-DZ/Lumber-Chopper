@@ -560,7 +560,8 @@ export class Atmosphere {
   drawNightFor(camera, buffer, dark, t) {
     const v = camera.worldView;
     buffer.shade
-      .setDisplaySize(camera.width, camera.height)
+      .setPosition((camera.width-v.width)/2,(camera.height-v.height)/2)
+      .setDisplaySize(v.width,v.height)
       .setVisible(dark > 0.01);
     if (dark <= 0.01) {
       buffer.maskKey = "";

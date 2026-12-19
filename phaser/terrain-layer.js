@@ -26,6 +26,7 @@ export class TerrainLayer {
     this.source = createForestGround({
       sceneryTrails,
       ...model,
+      edges:scene.registry.get("biomePack")?.edges,
       materials: scene.registry.get("biomePack")?.materials,
       center: { x: 1600, y: 1600 },
       clearings: model.landmarks,

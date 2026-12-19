@@ -1,4 +1,4 @@
-// Run from repo root with the original Exterior 0.1 zip, unzip and ImageMagick 6.
+// Run from the repository root with Exterior 0.1, unzip, ImageMagick 6 and Python with Pillow. Set PYTHON to select a virtualenv.
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -82,110 +82,22 @@ writeFileSync(root+'/biomes/manifest.json',JSON.stringify({
   size:64,materials:Object.keys(surfaces),surfaces,rgbaSha256:hashes
 },null,2)+'\n');
 
-const tree = n=>pack('Props/Static/Trees/Model_0'+n+'/Size_05');
-const broad=tree(1), pine=tree(2), trees=atlas('trees');
-const oak=crop(broad,0,0,112,160), stump=crop(broad,20,324,66,44);
-const birch=crop(broad,112,0,112,160);
-// Light bark on the lower trunk, keeping dark outlines and leaf clusters.
-for(let i=0;i<birch.data.length;i+=4) {
-  const [r,g,b,a]=birch.data.subarray(i,i+4);
-  if(!a) continue;
-  if(i>=4*112*103 && r>g && r>60) birch.data.set([Math.min(250,r+103),Math.min(243,g+129),Math.min(232,b+153)],i);
-  else if(g>b*2 && g>60) birch.data.set([r*.68,g+12,b+18],i);
-}
-for(const [id,body,base,width] of [
-  ['oak',oak,stump,126],['birch',birch,stump,91],
-  ['spruce',crop(pine,0,0,96,160),crop(pine,228,304,21,16),104],
-  ['dead',crop(broad,224,0,112,160),crop(broad,244,324,66,44),106]
-]) {
-  trees.put(id+'.mature',body,width);
-  trees.put(id+'.young',body,Math.round(width*.51));
-  trees.put(id+'.sprout',body,15);
-  trees.put(id+'.stump',base,id==='spruce'?28:34);
-}
-trees.put('ancient',oak,235);
-trees.finish();
-
 const veg=pack('Props/Static/Vegetation');
 const plant=(...args)=>crop(veg,...args);
-const plants=atlas('plants'), decor=atlas('decor');
-const leaves=plant(80,144,32,28), fern=plant(112,164,16,28);
-plants.put('fern',leaves,45,36);
-plants.put('shrub',plant(194,86,40,34),54,45);
-plants.put('reeds',plant(128,164,32,28),46,42);
-for(let i=0;i<3;i++) {
-  const bush=plant(2,99,43,43);
-  plants.put('empty.'+i,bush,54-i*3,45+i*2);
-  const fruit=plant(3,352,11,15);
-  for(const [x,y] of [[7,16],[22,9],[29,24],[14,28]]) paste(bush,fruit,x,y,6,8);
-  plants.put('ripe.'+i,bush,54-i*3,45+i*2);
-  plants.put('flower.'+i,plant(192+i*16,160,16,32),18,38-i*5);
-  const mushroom=plant(16+i*16,336,16,16);
-  plants.put('mushroom.'+i,mushroom,18+i*5,18+i*5);
-  if(i<2) {
-    decor.put('fern.'+i,i?fern:leaves,i?14:24,21);
-    decor.put('flowers.'+i,plant(192+i*16,160,16,32),12,25);
-    decor.put('mushroom.'+i,mushroom,17,17);
-  }
+const decor=atlas('decor');
+for(let i=0;i<2;i++) {
+  decor.put('fern.'+i,i?plant(112,164,16,28):plant(80,144,32,28),i?14:24,21);
+  decor.put('flowers.'+i,plant(192+i*16,160,16,32),12,25);
+  decor.put('mushroom.'+i,plant(16+i*16,336,16,16),17,17);
 }
-plants.finish();
 decor.finish();
 
 // Assemble facades with the entrance centred on the original interaction point.
 const building = name=>pack('Structures/Buildings/'+name);
 const roofs=building('Roofs'), walls=building('Walls'), props=building('Props');
 const bench=pack('Structures/Stations/Workbench/Workbench');
-const windowPane=crop(props,132,99,24,25);
+
 const panel=crop(props,80,132,32,24);
-const chimney=crop(props,4,73,24,55);
-function facade(kind,stage='ready') {
-  const out=blank(128,115);
-  const house=kind==='house', shop=kind==='shop', shopfront=shop || house;
-  const damaged=stage==='damaged';
-  const wall=crop(walls,house?0:shop?288:96,185,96,55);
-  if(stage==='early') {
-    for(const x of [10,55,100]) paste(out,crop(props,4,128,12,48),x,31,16,82);
-    paste(out,wall,10,87,106,28);
-    paste(out,crop(props,83,160,58,32),7,30,114,21);
-    return out;
-  }
-  paste(out,wall,10,51,108,64);
-  if(shopfront) {
-    for(const x of [16,85]) {
-      paste(out,damaged || stage==='late'?panel:windowPane,x,75,27,28);
-      if(stage==='ready') paste(out,crop(veg,2,5,29,27),x-5,94,32,21);
-    }
-    paste(out,crop(props,32,20,32,56),46,61,36,54);
-    if(stage!=='late') paste(out,crop(props,shop?134:102,29,20,35),52,73,24,37);
-  } else if(kind==='workshop') {
-    paste(out,crop(bench,48,70,62,39),18,62,92,53);
-  } else {
-    for(const x of [18,52,86]) paste(out,panel,x,76,28,39);
-    paste(out,crop(props,112,132,32,24),23,87,35,28);
-  }
-  if(house || kind==='workshop') paste(out,chimney,88,5,20,51);
-  const roof=millRoof(shop);
-  if(stage==='late') paste(out,crop(roofs,32,81,80,93),0,0,128,77);
-  else {
-    if(damaged) {
-      // Remove staggered groups of shingles above the damaged shutter.
-      for(let y=31;y<89;y++) for(let x=0;x<Math.floor((y-30)/9)*5;x++)
-        roof.data.writeUInt32LE(0,4*(y*128+x));
-    }
-    paste(out,roof,0,0,128,78);
-  }
-  return out;
-}
-const camp=atlas('camp');
-for(const stage of ['early','late','ready','damaged'])
-  camp.put('hut.'+stage,facade('house',stage),132,126);
-camp.put('stall',facade('shop'),124,106);
-camp.finish();
-for(const [kind,w,h] of [['warehouse',124,86],['workshop',150,108]]) {
-  const frame=blank(w,h);
-  paste(frame,facade(kind),2,2,w-4,h-6);
-  save(root+'/interiors/'+kind+'.png',frame);
-}
 writeFileSync('art/Pixel-Crawler-Terms.txt',read('Terms.txt').toString().replaceAll('\r','').trim()+'\n');
 
 // Machine hall. All stages sit on the same baseline above the operator.
@@ -212,140 +124,13 @@ for (let i=0; i<4; i++) {
 }
 mill.finish();
 
-const stages = blank(160*4,144);
-for (let stage=0; stage<=3; stage++) {
-  const frame = blank(160,144);
-  if (!stage) {
-    paste(frame, stump, 9, 107, 48, 33);
-    paste(frame, roughBench, 63, 85, 65, 55);
-    paste(frame, saw, 73, 71, 41, 32);
-  } else {
-    if (stage>=2) {
-      paste(frame, crop(walls, 96,185,96,55), 14,59,132,79);
-      paste(frame, windowPane, 26,74,26,26);
-    }
-    if (stage===3) {
-      paste(frame, chimney, 108,2,24,61);
-      for (const x of [6,43,80,117]) paste(frame, crop(bench, 0, 199, 32, 27), x,112,37,32);
-    }
-    for (const x of [12,135]) paste(frame, crop(props,4,128,12,48),x,58,13,80);
-    if (stage===1) {
-      paste(frame, crop(roofs,32,162,64,46), 4,38,152,45);
-      paste(frame, stump, 21,115,37,25);
-      paste(frame, toolBoard, 61,84,66,56);
-    } else {
-      paste(frame, millRoof(stage===3), 0,stage===3?4:12,160,79);
-      paste(frame, stage===3 ? metalBench : toolBoard, 24,87,112,stage===3?42:53);
-      if (stage===2) paste(frame, crop(tools,151,23,18,18), 91,86,38,38);
-    }
-  }
-  paste(stages,frame,stage*160,0);
-}
-save(root+'/sawmill/stages.png',stages);
-save(root+'/sawmill/blade.png',blade);
-// The source smoke peaks at 14% opacity and disappears against the plank floor.
-const steam=pack('Structures/Stations/Bonfire/Smoke-Sheet');
-for(let i=3;i<steam.data.length;i+=4) steam.data[i]=Math.min(255,steam.data[i]*5);
-save(root+'/sawmill/smoke.png',steam);
-
-// Upgraded exteriors use the base frames' dimensions and ground anchors.
-// The base atlas remains available to construction previews and level zero.
-const roofPalette = {
+// Interior fabric accents only. Exterior roofs retain their native colours.
+const interiorPalette = {
   house: [[188,96,46], [54,139,145]],
   warehouse: [[148,102,57], [83,112,144]],
   workshop: [[155,85,47], [181,69,39]],
   shop: [[48,148,121], [76,129,179], [137,87,177], [213,143,41], [188,53,61]]
 };
-function glazedRoof(rgb) {
-  const part=millRoof(true);
-  for(let i=0;i<part.data.length;i+=4) {
-    if(!part.data[i+3]) continue;
-    const light=part.data[i+1]/143;
-    for(let k=0;k<3;k++) part.data[i+k]=Math.min(255,Math.round(rgb[k]*light));
-  }
-  return part;
-}
-function upgradedFacade(kind,level,damaged=false) {
-  const house=kind==='house', shop=kind==='shop';
-  const final=level===roofPalette[kind].length;
-  const out=blank(128,115);
-  const stone=crop(bench,0,199,32,27);
-  const door=crop(props,32,20,32,56);
-  const shutter=crop(props,128,64,32,32);
-  const roof=glazedRoof(roofPalette[kind][level-1]);
-  if(damaged) {
-    for(let y=30;y<89;y++) {
-      const gap=Math.floor((y-30)/8)*5;
-      roof.data.fill(0,4*y*128,4*(y*128+gap));
-    }
-  }
-  // Timber frame, then rendered walls on a stone footing.
-  paste(out,crop(walls,final?384:house?288:96,185,96,55),7,47,114,68);
-  if(final) {
-    for(const x of [4,34,64,94]) paste(out,stone,x,97,30,18);
-  }
-  if(house || kind==='workshop' || (shop&&level>=3))
-    paste(out,chimney,91,1,20,53);
-  if((kind==='workshop' || shop) && final) paste(out,chimney,17,7,18,53);
-  if(house || shop) {
-    for(const x of [13,83]) {
-      paste(out,damaged?panel:final||level>=2?shutter:windowPane,x,72,32,30);
-      if(!damaged) {
-        paste(out,plant(2,5,29,27),x-2,94,35,20);
-        if(house||level>=2) paste(out,plant(192,160,32,32),x+6,86,20,20);
-      }
-    }
-    paste(out,door,45,57,38,58);
-    paste(out,crop(props,shop?134:102,29,20,35),52,72,24,38);
-  } else if(kind==='warehouse') {
-    for(const x of [13,48,83]) paste(out,panel,x,66,32,43);
-    for(const x of [2,89]) paste(out,crop(props,112,132,32,24),x,89,37,26);
-    if(final) {
-      paste(out,panel,6,69,28,21);
-      paste(out,crop(bench,112,314,48,30),43,89,42,26);
-    }
-  } else {
-    paste(out,final?metalBench:toolBoard,12,65,104,final?42:50);
-    paste(out,final?blade:saw,78,79,30,30);
-  }
-  paste(out,roof,0,final?0:9,128,final?75:65);
-  if(house || kind==='warehouse') {
-    // Central dormer, with a boarded window when the house is damaged.
-    paste(out,crop(walls,192,185,32,54),47,34,34,31);
-    const gable=crop(roofs,32,80,80,94);
-    for(let y=0;y<16;y++) {
-      gable.data.fill(0,320*y,320*y+80);
-      gable.data.fill(0,320*y+240,320*(y+1));
-    }
-    paste(out,gable,40,12,48,42);
-    paste(out,damaged?panel:windowPane,55,41,18,18);
-  }
-  if(shop) {
-    const awning=crop(roofs,level>=3?160:32,162,64,46);
-    paste(out,awning,37,58,54,18);
-    if(level>=3) {
-      for(const x of [7,98]) paste(out,panel,x,47,23,22);
-      paste(out,saw,8,50,21,17);
-      paste(out,level>=4?blade:crop(tools,0,32,16,16),101,49,17,17);
-    }
-  }
-  return out;
-}
-for(const [kind,w,h,foot] of [
-  ['house',136,148,140], ['warehouse',124,86,82],
-  ['workshop',150,108,104], ['shop',128,116,108]
-]) {
-  const count=roofPalette[kind].length;
-  const sheet=blank(w*count,h*(kind==='house'?2:1));
-  for(let i=0;i<count;i++) {
-    for(let row=0;row<sheet.h/h;row++) {
-      const height=foot-2-(count-i-1)*3;
-      paste(sheet,upgradedFacade(kind,i+1,row===1),i*w+2,row*h+foot-height,w-4,height);
-    }
-  }
-  save(root+'/camp/'+kind+'-levels.png',sheet);
-}
-
 // Camp defenses. Fixed anchors keep the ground contact identical at every tier.
 const defenses=blank(512,576);
 const defenseFrames={};
@@ -527,7 +312,7 @@ save(roomPath+'manager.png',desk);
 
 function roomShell(kind,level) {
   const home=kind==='house', last=home?2:5;
-  const accent=level ? roofPalette[kind][level-1] : home?[100,86,61]:[64,131,102];
+  const accent=level ? interiorPalette[kind][level-1] : home?[100,86,61]:[64,131,102];
   const room=blank(320,224);
   const surface=home?[0,240,160][level]:[0,240,80,160,240,160][level];
   const floor=crop(insideWalls,surface+16,592,48,48);
@@ -613,10 +398,13 @@ const counters=blank(500,50);
 for(let level=1;level<=5;level++) {
   const counter=blank(100,50);
   paste(counter,level>=3?glass:table,2,16,96,30);
-  paste(counter,dye(prop(231,1,34,32),roofPalette.shop[level-1]),33,14,34,32);
+  paste(counter,dye(prop(231,1,34,32),interiorPalette.shop[level-1]),33,14,34,32);
   paste(counter,level>=2?blade:saw,7,10,19,19);
   if(level>=3) paste(counter,prop(98,262,29,10),66,15,28,11);
   if(level>=4) paste(counter,prop(130,130,13,14),76,4,13,14);
   paste(counters,counter,(level-1)*100,0);
 }
 save(roomPath+'counter-levels.png',counters);
+
+// Rebuild the native-size character, station, foliage and building atlases last.
+execFileSync(process.env.PYTHON || 'python3', ['scripts/pixel_crawler.py',zip],{stdio:'inherit'});

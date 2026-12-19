@@ -1,3 +1,4 @@
+import {applyStationFrames} from './crawler-assets.js';
 import {applyInteriorFrames} from './interior-assets.js';
 import {applyPlantFrames} from "./plants-assets.js";
 import { applyPeopleFrames } from "./people-assets.js";
@@ -15,11 +16,11 @@ import { createExplorationArt } from "./art/exploration-art.js";
 import { createSurvivalArt } from "./art/survival-art.js";
 import { applyImportedArt, IMPORTED_ASSETS } from "./imported-art.js";
 import { createCampArt } from "./art/camp-art.js";
-import { HERO_WALK_FRAMES, STRIKE_MS } from "./art/hero-motion.js";
-import { createForestArt } from "./art/forest-art.js";
+import { HERO_WALK_FRAMES } from "./art/hero-motion.js";
+
 import { createEnvironment } from "../environment.js";
 import { sprite } from "../pixel-art.js";
-import { createWorldArt } from "../world-art.js";
+
 import { crownCut } from "./tree-occlusion.js";
 
 // Это загрузчик исходных спрайтов, а не отрисовка игры в одну Canvas-текстуру.
@@ -28,9 +29,9 @@ export function createAtlas(scene) {
   if (scene.textures.exists("forest")) scene.textures.remove("forest");
   const art = applyCampArt(
       scene,
-      applyTreeArt(scene, applyImportedArt(scene, createForestArt())),
+      applyTreeArt(scene, applyImportedArt(scene, {sprites:{trees:{},details:{}}})),
     ),
-    worldArt = createWorldArt(),
+    worldArt = {},
     sources = new Map(),
     meta = new Map();
   const items = applyItemArt(scene, art, worldArt);
@@ -61,17 +62,6 @@ export function createAtlas(scene) {
           ),
         );
       }
-  for (const action of ["idle", "adjust", "read", "look", "peek", "greet"])
-    for (let i = 0; i < 2; i++)
-      sources.set(`merchant.${action}.${i}`, art.merchantPose(action, i));
-  for (const role of ["player", "buyerA", "buyerB"])
-    for (const mood of ["blink", "yawn"])
-      sources.set(`idle.${role}.${mood}`, art.person(role, "down", 0, mood));
-  for (const role of ["player", "buyerA", "buyerB"])
-    sources.set(
-      `idle.${role}.cheer`,
-      art.person(role, "down", 0, "happy", "cheer"),
-    );
   for (const type of ["fern", "flowers", "mushroom"])
     for (let variant = 0; variant < 2; variant++)
       for (const side of [-1, 1])
@@ -89,46 +79,6 @@ export function createAtlas(scene) {
   collect(createExplorationArt(), "exploration");
   collect(createStoryArt(), "story");
   collect(createWorkerArt(), "workers");
-  for (const role of ["player", "buyerA", "buyerB"])
-    for (const mood of role === "player"
-      ? ["happy", "tired", "focused"]
-      : ["happy"])
-      for (const dir of ["down", "up", "side"])
-        for (let f = 0; f < (role === "player" ? HERO_WALK_FRAMES : 4); f++)
-          sources.set(
-            `people.${role}.${mood}.${dir}.${f}`,
-            art.person(role, dir, f, mood),
-          );
-  for (const dir of ["up", "down", "side"]) {
-    for (const mode of ["carry", "heavy"])
-      for (let f = 0; f < HERO_WALK_FRAMES; f++)
-        sources.set(
-          `hero.${mode}.${dir}.${f}`,
-          art.person(
-            "player",
-            dir,
-            f,
-            mode === "heavy" ? "tired" : "neutral",
-            "carry",
-          ),
-        );
-    for (let f = 0; f < 6; f++)
-      sources.set(
-        `hero.strike.${dir}.${f}`,
-        art.person("player", dir, f, "focused", "chop"),
-      );
-    for (let f = 0; f < 2; f++)
-      sources.set(
-        `hero.cheer.${dir}.${f}`,
-        art.person("player", dir, f, "happy", "cheer"),
-      );
-    for (let tier = 0; tier < art.sprites.axes.length; tier++)
-      for (let f = 0; f < 6; f++)
-        sources.set(
-          `tools.swing.${tier}.${dir}.${f}`,
-          art.swingTool(tier, dir, f),
-        );
-  }
   sources.set(
     "chip",
     sprite(4, 2, 2, 1, (p) => p.rect(0, 0, 4, 2, "#d9ae72")),
@@ -143,6 +93,7 @@ export function createAtlas(scene) {
   const fortress = applyFortressFrames(scene, sources);
   const sawmill = applySawmillFrames(scene, sources);
   const lootItems = applyLootItemFrames(scene, sources);
+  applyStationFrames(scene,sources);
   let x = 2,
     y = 2,
     row = 0;
@@ -242,16 +193,6 @@ export function createAtlas(scene) {
         })),
         frameRate: people ? 8 : 12,
         repeat: -1,
-      });
-  for (let tier = 0; tier < art.sprites.axes.length; tier++)
-    for (const dir of ["side", "up", "down"])
-      scene.anims.create({
-        key: `chop.${tier}${dir === "side" ? "" : `.${dir}`}`,
-        frames: Array.from({ length: 6 }, (_, i) => ({
-          key: "forest",
-          frame: `tools.swing.${tier}.${dir}.${i}`,
-        })),
-        duration: STRIKE_MS,
       });
   if (scene.registry.get("playerCount") === 2)
     for (const animation of Object.values(scene.anims.anims.entries))

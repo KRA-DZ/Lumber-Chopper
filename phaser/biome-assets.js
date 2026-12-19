@@ -27,6 +27,7 @@ export const WATCHER_POSES = [
   "repelled",
 ];
 export function preloadBiomeAssets(scene) {
+  scene.load.image("ground.edges","./src/assets/stations/edges.png");
   for (const name of WATCHER_POSES)
     scene.load.image(`watcherpng.${name}`, `./src/assets/watcher/${name}.png`);
   for (const name of MATERIALS.slice(0, 6))
@@ -76,7 +77,11 @@ export function retainBiomeAssets(scene) {
       .drawImage(scene.textures.get(key).getSourceImage(), 0, 0);
     materials[name] = canvas.getContext("2d").getImageData(0, 0, 64, 64).data;
   }
-  scene.registry.set("biomePack", { enemies, materials });
+  const edges=document.createElement("canvas");
+  edges.width=16; edges.height=32;
+  const ctx=edges.getContext("2d");
+  ctx.drawImage(scene.textures.get("ground.edges").getSourceImage(),0,0);
+  scene.registry.set("biomePack", { enemies, materials, edges:ctx.getImageData(0,0,16,32).data });
   for (const key of [
     ...enemies.keys(),
     ...MATERIALS.map((n) => `material.${n}`),

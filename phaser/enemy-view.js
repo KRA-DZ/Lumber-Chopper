@@ -53,6 +53,14 @@ export class EnemyView {
               if (this.fade === ghost) this.fade = null;
             },
           });
+        } else if(o.actor?.hp<=0 && o.image.visible && o.mob){
+          const prefix=o.mob+'.Death.';
+          const frames=s.textures.get('crawler').getFrameNames().filter(key=>key.startsWith(prefix));
+          const body=o.image.disableInteractive().setFrame(prefix+'0');
+          body.setOrigin(.5,body.height===48?1:.75);
+          s.tweens.addCounter({from:0,to:frames.length,duration:frames.length*85,
+            onUpdate:t=>body.setFrame(prefix+Math.min(frames.length-1,Math.floor(t.getValue()))),
+            onComplete:()=>body.destroy()});
         } else o.image.destroy();
         this.objects.delete(id);
       }
@@ -86,29 +94,24 @@ export class EnemyView {
       const role = RAIDER_ROLES[e.role] || RAIDER_ROLES.attacker;
       const small = e.tier === "minion";
       const spriteRole=role.spriteRole||e.role;
-      let key =
-        e.kind === "raider" && spriteRole && spriteRole !== "attacker"
-          ? `survival.raider.${spriteRole}${frame}`
-          : `survival.${e.kind}${frame}`;
-      if (e.kind === "raider" && e.windup > 0) key = "survival.raider.attack";
-      if (e.invulnerable) {
-        if (["notice", "windup", "strike", "repelled"].includes(e.phase))
-          key = `survival.watcher.${e.phase}`;
-        else if (e.phase === "search" && Math.floor(c.elapsed) % 2)
-          key = "survival.watcher.search";
+      const key=["notice","windup","strike","repelled"].includes(e.phase)
+        ? "survival.watcher."+e.phase
+        : e.phase==="search"&&Math.floor(c.elapsed)%2 ? "survival.watcher.search"
+        : "survival.watcher"+frame;
+      if(e.invulnerable){
+        s.assets.setFrame(o.image,key).setScale(4);
+      }else{
+        const type=e.kind==="raider"
+          ? ({breaker:"Orc - Warrior",thief:"Orc - Rogue",thrower:"Orc - Shaman"}[spriteRole]||"Orc")
+          : ({doll:"Skeleton - Base",cosmic:"Skeleton - Mage",wood:"Orc",drowned:"Skeleton - Warrior",
+              spider:"Skeleton - Rogue",masked:"Orc - Rogue"}[e.family]||"Skeleton - Base");
+        o.actor=e; o.mob=type;
+        const running=e.moving||e.windup>0;
+        const pose=running?"Run":"Idle",index=Math.floor(c.elapsed*(running?10:6))%(running?6:4);
+        o.image.setTexture("crawler",type+"."+pose+"."+index)
+          .setOrigin(.5,running?.75:1).setScale(e.tier==="boss"?4:small?2:3)
+          .setFlipX(e.x>c.player.x);
       }
-      if (e.kind === "resident")
-        key = `enemy.${e.family}.${e.windup > 0 ? "attack" : frame ? "walk" : "idle"}`;
-      s.assets.setFrame(o.image, key);
-      o.image.setScale(
-        e.invulnerable ? 4 : small
-          ? e.role === "heavy" ? 3.65 : 3.3
-          : e.tier === "boss"
-            ? 3.375
-            : e.role === "breaker"
-              ? 2.25
-              : 2,
-      );
       const visible = s.nearView(
         e,
         s.camera.worldView,

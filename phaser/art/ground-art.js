@@ -1,22 +1,13 @@
+import {tileLayer} from './terrain-tiles.js';
 import {prepareGroundMaterials,sampleNaturalGround} from '../../game/ground-surfaces.js';
 import { sampleMaterial } from "../../game/biome-terrain.js";
 import { pixelHash, CAMP } from "../../pixel-art.js";
 const SIZE = 128,
-  PAD = 8,
+  PAD = 16,
   MASK_SIZE = SIZE + PAD * 2,
   WORLD_CHUNK = SIZE * 2,
   MAX_CHUNKS = 28;
 
-// Six baked pixels = twelve world units. Padding keeps the same fringe at chunk seams.
-export function pathGrassWeight(source, stride, x, y, hash) {
-  const alpha=(y*stride+x)*4+3;
-  for (let distance=1; distance<=6; distance++) {
-    const dx=distance*4, dy=dx*stride;
-    if (source[alpha-dx]<60 || source[alpha+dx]<60 || source[alpha-dy]<60 || source[alpha+dy]<60)
-      return Math.min(.9, (7-distance)/7 * (.9+(hash%5)*.05));
-  }
-  return 0;
-}
 export function createForestGround({
   center,
   pondOutline,
@@ -28,6 +19,7 @@ export function createForestGround({
   merchant = CAMP.merchant,
   biomeAt = () => "forest",
   materials = null,
+  edges = null,
   fortressFloor = null,
   worksSurfaces = () => [],
   streamCrossings = [],
@@ -97,6 +89,7 @@ export function createForestGround({
       data = image.data;
     const ox = cx * SIZE,
       oy = cy * SIZE;
+    const tiles=edges && tileLayer(source,MASK_SIZE,PAD,SIZE,ox,oy,edges,materials);
     for (let y = 0; y < SIZE; y++)
       for (let x = 0; x < SIZE; x++) {
         const i = (y * SIZE + x) * 4,
@@ -112,25 +105,9 @@ export function createForestGround({
         const bank = marked && !water && source[j + 1] > source[j];
         const ford=water&&source[j+1]>80;
         if (materials) {
-          if (marked)
-            [r, gr, b] = sampleMaterial(
-              materials,
-              water ? "water" : bank ? "shore" : "dirt",
-              wx,
-              wy,
-            );
-          else [r, gr, b] = sampleNaturalGround(materials, wx, wy);
-          if(ford){const shore=sampleMaterial(materials,"shore",wx,wy);r=r*.55+shore[0]*.45;gr=gr*.55+shore[1]*.45;b=b*.55+shore[2]*.45;}
-          // Bake a low-contrast, irregular fringe using the same blended biome as the grass.
-          if (marked && !water && !bank) {
-            const weight = pathGrassWeight(source, MASK_SIZE, x+PAD, y+PAD, n);
-            if (weight) {
-              const grass = sampleNaturalGround(materials, wx, wy);
-              r=r*(1-weight)+grass[0]*weight;
-              gr=gr*(1-weight)+grass[1]*weight;
-              b=b*(1-weight)+grass[2]*weight;
-            }
-          }
+          if(tiles) [r,gr,b]=tiles(x,y);
+          else if(marked) [r,gr,b]=sampleMaterial(materials,water?"water":bank?"shore":"dirt",wx,wy);
+          else [r,gr,b]=sampleNaturalGround(materials,wx,wy);
           const floor = fortressFloor?.(wx * 2, wy * 2, n);
           if (floor) [r, gr, b] = floor;
           data[i] = r;

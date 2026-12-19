@@ -69,14 +69,14 @@ export function createNavigation(
         half: Math.max(0, (w - h) / 2),
       });
     for(const p of model.taskObstacles||[])if(!model.regions||model.regions.isOpen(p))circle(p.x,p.y,p.r);
-    for (const t of trees) if (t.hp > 0) circle(t.x, t.y - 3, 8);
+    for (const t of trees) if (t.hp > 0) circle(t.x, t.y - 3, t.size===2 ? 13 : 8);
     for(const p of INDUSTRY_PROJECTS)if(p.kind!=="lamp"&&hasCampBuilding(gameState,p.id))circle(p.site.x,p.site.y,p.kind==="kiln"?24:20);
     for (const rock of model.boulders || []) if ((gameState.boulderHP[rock.id] ?? rock.maxHP) > 0) circle(rock.x, rock.y - 6, rock.radius);
     if (!model.regions || model.regions.isOpen(ancientTree))
       circle(ancientTree.x, ancientTree.y - 12, 50);
     // Пни, камни, сундуки, траву и стопки дров можно пересекать свободно.
     capsule(CAMP.stall.x - 80, CAMP.stall.y - 30, 160, 32);
-    capsule(CAMP_HUB.store.x-60,CAMP_HUB.store.y-40,120,18);
+    capsule(CAMP_HUB.store.x-62,CAMP_HUB.store.y-42,124,24);
     capsule(CAMP_HUB.counter.x-60,CAMP_HUB.counter.y-36,120,18);
     if (!model.regions || model.regions.isOpen(merchant))
       capsule(merchant.x - 82, merchant.y - 24, 164, 28);
