@@ -47,11 +47,31 @@ def check(page, coop):
             const spec=w.cache.json.get(name+".manifest");
             if(!Object.keys(spec.frames).every(key=>texture.has(key)))return false;
         }
+        // Compare visible pixels, ignoring transparent padding and different cell sizes.
+        const ctx=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
+        function height(atlas,key){
+            const f=atlas.get(key),width=f.cutWidth,height=f.cutHeight;
+            ctx.clearRect(0,0,width,height);
+            ctx.drawImage(atlas.getSourceImage(),f.cutX,f.cutY,width,height,0,0,width,height);
+            const pixels=ctx.getImageData(0,0,width,height).data;
+            let top=height,bottom=-1;
+            for(let i=3;i<pixels.length;i+=4)if(pixels[i]>=128){
+                const y=Math.floor(i/(4*width));
+                top=Math.min(y,top);bottom=Math.max(y,bottom);
+            }
+            return bottom-top+1;
+        }
+        const worker=height(w.textures.get("forest"),"person.worker3-walk-down-0");
+        if(worker<38)return false;
         const heads=Object.keys(w.cache.json.get("crawler.heads"));
         for(const name of ["forest","crawler","stations","crawler.hero",...(g.core.coop?["coop2.crawler.hero"]:[])]){
             const atlas=w.textures.get(name),image=atlas.getSourceImage();
             if(Math.max(image.width,image.height)>2048)return false;
-            if(name.endsWith(".hero")&&!heads.every(key=>atlas.has(key)))return false;
+            if(name.endsWith(".hero")){
+                if(!heads.every(key=>atlas.has(key)))return false;
+                for(const dir of ["down","up","side"])
+                    if(Math.abs(height(atlas,"Idle."+dir+".0")-worker)>5)return false;
+            }
         }
         return w.camera.zoom*2===3 && w.camera.roundPixels &&
             [...w.assets.meta.keys()].every(key=>w.textures.get("forest").has(key));

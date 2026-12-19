@@ -32,7 +32,7 @@ export class ExplorationView {
       t = c.elapsed;
     this.ripples.clear();
     this.line.clear();
-    this.rod.setVisible(false);
+    this.rod.setVisible(!!f);
     this.bobber.setVisible(!!f);
     this.scene.axe.setVisible(!f && this.scene.playerModel.swing > 0 && !this.scene.heroView.bakedTool);
     if (f) {
@@ -41,7 +41,7 @@ export class ExplorationView {
         x = site.x - 130 + (bite ? Math.round(Math.sin(t * 26) * 2) : 0),
         y = site.y - 88 + (bite ? 9 + Math.sin(t * 18) * 4 : Math.sin(t * 6));
       this.rod
-        .setPosition(p.x - 16, p.y - 24)
+        .setPosition(p.x - 16, p.y - 36)
         .setDepth(p.y + 0.1)
         .setRotation(0);
       this.bobber.setPosition(x, y + 4).setDepth(p.y + 0.3);

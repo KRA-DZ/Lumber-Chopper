@@ -36,8 +36,11 @@ export class HeroView {
       Math.floor(t*(p.moving?10:6))%(action==='Fishing'?8:p.moving?6:4);
     this.pose=strike?'strike':carry?'carry':p.moving?'walk':'idle';
     this.bakedTool=true;
-    this.player.setTexture(this.skin,action+'.'+dir+'.'+phase)
-      .setOrigin(.5,.75).setScale(2).setPosition(snap(p.x),snap(p.y))
+    const tier=Math.min(5,s.axeLevel||0);
+    if(action==='Slice'&&tier){
+      this.player.setTexture('forest',this.prefix+'hero.strike.'+tier+'.'+dir+'.'+Math.floor(phase*6/8)).setOrigin(.5,60/64);
+    }else this.player.setTexture(this.skin,action+'.'+dir+'.'+phase).setOrigin(.5,.75);
+    this.player.setScale(2).setPosition(snap(p.x),snap(p.y))
       .setFlipX(strike?!!this.strikeFlip:p.direction==='left').setDepth(p.y);
     this.axe.setVisible(false);
   }

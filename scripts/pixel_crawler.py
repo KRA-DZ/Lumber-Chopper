@@ -110,7 +110,7 @@ for key,frame in actors.items():
             heads[key]=[round(sum(skin)/len(skin)),y]
             break
     assert key in heads,key
-actors['axe']=trim(cut(load('Weapons/Wood/Wood'),16,0,16,48))
+actors['axe']=trim(cut(load('Weapons/Wood/Wood'),48,16,16,32))
 pack('crawler',actors)
 (root/'crawler/heads.json').write_text(json.dumps(heads,indent=2)+'\n')
 
@@ -212,7 +212,12 @@ for kind,w,h,foot,count in [('house',136,148,140,2),('shop',128,116,108,5),
 base.save(camp/'camp.png')
 
 # Edge rows point north. Rotate them when baking the 4-neighbour tile mask.
-edges=empty(16,32)
+edges=empty(16,128)
 edges.paste(cut(env('Tilesets/Floors_Tiles'),192,3,16,16).transpose(Image.Transpose.FLIP_TOP_BOTTOM))
 edges.paste(cut(env('Tilesets/Water_tiles'),32,1,16,16),(0,16))
+# Three native dirt variants, loose gravel, stepping stones and a grass tuft.
+for i in range(3):
+    edges.paste(cut(env('Tilesets/Floors_Tiles'),176+16*i,160,16,16),(0,32+16*i))
+for i,(x,y) in enumerate([(224,400),(240,416),(16,144)]):
+    edges.paste(cut(veg,x,y,16,16),(0,80+16*i))
 edges.save(root/'stations/edges.png')

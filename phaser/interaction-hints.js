@@ -46,8 +46,14 @@ export class InteractionHints{
       }
       const anchor={x:view.x+(player.x-camera.worldView.x)*(camera.zoom||1),y:view.y+(player.y-camera.worldView.y)*(camera.zoom||1)};
       const obstacles=blocked.slice();
+      const zoom=camera.zoom||1;
+      // Protect both silhouettes and their health bars in a shared viewport.
+      for(const {player:p} of c.actors||[c]){
+        if(p.room)continue;
+        obstacles.push({x:view.x+(p.x-camera.worldView.x-40)*zoom,
+          y:view.y+(p.y-camera.worldView.y-120)*zoom,width:80*zoom,height:124*zoom});
+      }
       if(w.fire?.visible){
-        const zoom=camera.zoom||1;
         obstacles.push({x:view.x+(w.fire.x-camera.worldView.x-64)*zoom,
           y:view.y+(w.fire.y-camera.worldView.y-148)*zoom,width:128*zoom,height:160*zoom});
       }

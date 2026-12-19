@@ -44,42 +44,33 @@ export function applyStationFrames(scene,sources){
   }
 }
 
-// The 64px body sheets include a 16px pad below the feet. Preserve action offsets.
-// Reuse each player's chosen portrait and clothing rather than exposing the bare rig.
+// Keep the clothed figure at native resolution. Body_A supplies pose timing,
+// not extra anatomy. 80px cells leave room for the full 64px axe swing.
 export function dressHero(scene,prefix){
   const name=prefix+'crawler.hero';
   if(scene.textures.exists(name))scene.textures.remove(name);
   const base=scene.textures.get('crawler'), wardrobe=scene.textures.get('forest');
   const texture=scene.textures.createCanvas(name,1024,1024), ctx=texture.getContext();
   ctx.imageSmoothingEnabled=false;
+  const poses=scene.cache.json.get('crawler.heads'), axe=base.get('axe');
   let index=0;
-  for(const key of base.getFrameNames()){
+  for(const [key,[,headY]] of Object.entries(poses)){
     const [action,dir,phase]=key.split('.');
-    if(!['side','up','down'].includes(dir))continue;
-    const source=base.get(key),x=index%15*66+1,y=Math.floor(index/15)*66+1;
-    const outfit=wardrobe.get(prefix+'characters.player.'+dir+'.'+(action==='Idle'?0:Number(phase)%4));
-    ctx.drawImage(base.getSourceImage(),source.cutX,source.cutY,64,64,x,y,64,64);
-    const [hx,hy]=scene.cache.json.get('crawler.heads')[key];
-    // Preserve the actual legs, hands, axe arc and fishing line from Body_A.
-    const pixels=ctx.getImageData(x,y,64,64);
-    for(let py=hy+11;py<48;py++)for(let px=10;px<54;px++){
-      const i=4*(py*64+px),red=pixels.data[i];
-      if(red===217||red===162||red===118){
-        const shade=red===217?1:.64;
-        const cloth=py>=38?[91,59,39]:[67,88,84];
-        for(let c=0;c<3;c++)pixels.data[i+c]=cloth[c]*shade;
-      }
-    }
-    ctx.putImageData(pixels,x,y);
-    ctx.clearRect(x+hx-7,y+hy-2,14,14);
-    ctx.drawImage(wardrobe.getSourceImage(),outfit.cutX,outfit.cutY,40,30,
-      x+hx-14,y+hy-3,28,21);
-    if(action==='Idle'||action==='Walk'||action==='Run'){
-      const axe=base.get('axe');
+    const x=index%12*82+1,y=Math.floor(index/12)*82+1;
+    const idle=action.endsWith('Idle'), fishing=action==='Fishing';
+    const step=idle||fishing?0:Math.floor(Number(phase)*4/6);
+    const frame=action==='Slice'?'hero.strike.0.'+dir+'.'+Math.floor(phase*6/8):
+      (action.startsWith('Carry_')?'hero.carry.':'characters.player.')+dir+'.'+step;
+    const outfit=wardrobe.get(prefix+frame), meta=scene.assets.meta.get(prefix+frame);
+    const {cutWidth:w,cutHeight:h}=outfit;
+    const bob=idle||fishing?Math.sign(headY-poses[action+'.'+dir+'.0'][1]):0;
+    ctx.drawImage(wardrobe.getSourceImage(),outfit.cutX,outfit.cutY,w,h,
+      x+40-Math.round(w*meta.originX),y+60-Math.round(h*meta.originY)+bob,w,h);
+    if(['Idle','Walk','Run'].includes(action)){
       ctx.drawImage(base.getSourceImage(),axe.cutX,axe.cutY,axe.width,axe.height,
-        x+hx+5,y+hy+7,8,24);
+        x+(dir==='side'?46:43),y+27+bob,axe.width,axe.height);
     }
-    texture.add(key,0,x,y,64,64);
+    texture.add(key,0,x,y,80,80);
     index++;
   }
   texture.refresh();

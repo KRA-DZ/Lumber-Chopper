@@ -69,7 +69,7 @@ export class WorkerView {
       a.sprite.setVisible(nearby);
       a.axe.setVisible(nearby && w.phase === "cutting" && !scene.assets.people);
       a.label.setVisible(nearby);
-      a.stones.forEach((stone,i)=>stone.setVisible(nearby&&i<Math.ceil(w.stoneCargo/4)).setPosition(snap(w.x+(i%2)*16-8),snap(w.y-50-Math.floor(i/2)*14)).setDepth(w.y+.05+i*.001));
+      a.stones.forEach((stone,i)=>stone.setVisible(nearby&&i<Math.ceil(w.stoneCargo/4)).setPosition(snap(w.x+(i%2)*16-8),snap(w.y-85-Math.floor(i/2)*14)).setDepth(w.y+.05+i*.001));
       a.logs.forEach((log, i) => {
         log.setVisible(nearby && i < w.cargo.length);
         if (nearby && i < w.cargo.length) {

@@ -4,7 +4,7 @@
     2046,
     594
   ],
-  "sha256": "0c520bcedc039256ec709c05d036698dff1debf4a523fb7e6487c13089b833cd",
+  "sha256": "0756ddc38df25900cb62956a34ec8932850ba19d37ee62f807a15118cf6f1c7b",
   "frames": {
     "Orc - Warrior.Death.0": {
       "x": 1,
@@ -2356,18 +2356,8 @@
         62
       ]
     },
-    "axe": {
-      "x": 1783,
-      "y": 479,
-      "width": 16,
-      "height": 51,
-      "anchor": [
-        8,
-        49
-      ]
-    },
     "Skeleton - Warrior.Death.0": {
-      "x": 1801,
+      "x": 1783,
       "y": 479,
       "width": 64,
       "height": 48,
@@ -2377,7 +2367,7 @@
       ]
     },
     "Skeleton - Warrior.Death.1": {
-      "x": 1867,
+      "x": 1849,
       "y": 479,
       "width": 64,
       "height": 48,
@@ -2387,7 +2377,7 @@
       ]
     },
     "Skeleton - Warrior.Death.2": {
-      "x": 1933,
+      "x": 1915,
       "y": 479,
       "width": 64,
       "height": 48,
@@ -2397,6 +2387,16 @@
       ]
     },
     "Skeleton - Warrior.Death.3": {
+      "x": 1981,
+      "y": 479,
+      "width": 64,
+      "height": 48,
+      "anchor": [
+        32,
+        46
+      ]
+    },
+    "Skeleton - Warrior.Death.4": {
       "x": 1,
       "y": 545,
       "width": 64,
@@ -2406,7 +2406,7 @@
         46
       ]
     },
-    "Skeleton - Warrior.Death.4": {
+    "Skeleton - Warrior.Death.5": {
       "x": 67,
       "y": 545,
       "width": 64,
@@ -2416,18 +2416,8 @@
         46
       ]
     },
-    "Skeleton - Warrior.Death.5": {
-      "x": 133,
-      "y": 545,
-      "width": 64,
-      "height": 48,
-      "anchor": [
-        32,
-        46
-      ]
-    },
     "Orc.Idle.0": {
-      "x": 199,
+      "x": 133,
       "y": 545,
       "width": 32,
       "height": 32,
@@ -2437,7 +2427,7 @@
       ]
     },
     "Orc.Idle.1": {
-      "x": 233,
+      "x": 167,
       "y": 545,
       "width": 32,
       "height": 32,
@@ -2447,7 +2437,7 @@
       ]
     },
     "Orc.Idle.2": {
-      "x": 267,
+      "x": 201,
       "y": 545,
       "width": 32,
       "height": 32,
@@ -2457,7 +2447,7 @@
       ]
     },
     "Orc.Idle.3": {
-      "x": 301,
+      "x": 235,
       "y": 545,
       "width": 32,
       "height": 32,
@@ -2467,7 +2457,7 @@
       ]
     },
     "Orc - Rogue.Idle.0": {
-      "x": 335,
+      "x": 269,
       "y": 545,
       "width": 32,
       "height": 32,
@@ -2477,7 +2467,7 @@
       ]
     },
     "Orc - Rogue.Idle.1": {
-      "x": 369,
+      "x": 303,
       "y": 545,
       "width": 32,
       "height": 32,
@@ -2487,7 +2477,7 @@
       ]
     },
     "Orc - Rogue.Idle.2": {
-      "x": 403,
+      "x": 337,
       "y": 545,
       "width": 32,
       "height": 32,
@@ -2497,7 +2487,7 @@
       ]
     },
     "Orc - Rogue.Idle.3": {
-      "x": 437,
+      "x": 371,
       "y": 545,
       "width": 32,
       "height": 32,
@@ -2507,7 +2497,7 @@
       ]
     },
     "Orc - Shaman.Idle.0": {
-      "x": 471,
+      "x": 405,
       "y": 545,
       "width": 32,
       "height": 32,
@@ -2517,7 +2507,7 @@
       ]
     },
     "Orc - Shaman.Idle.1": {
-      "x": 505,
+      "x": 439,
       "y": 545,
       "width": 32,
       "height": 32,
@@ -2527,7 +2517,7 @@
       ]
     },
     "Orc - Shaman.Idle.2": {
-      "x": 539,
+      "x": 473,
       "y": 545,
       "width": 32,
       "height": 32,
@@ -2537,7 +2527,7 @@
       ]
     },
     "Orc - Shaman.Idle.3": {
-      "x": 573,
+      "x": 507,
       "y": 545,
       "width": 32,
       "height": 32,
@@ -2547,7 +2537,7 @@
       ]
     },
     "Orc - Warrior.Idle.0": {
-      "x": 607,
+      "x": 541,
       "y": 545,
       "width": 32,
       "height": 32,
@@ -2557,7 +2547,7 @@
       ]
     },
     "Orc - Warrior.Idle.1": {
-      "x": 641,
+      "x": 575,
       "y": 545,
       "width": 32,
       "height": 32,
@@ -2567,7 +2557,7 @@
       ]
     },
     "Orc - Warrior.Idle.2": {
-      "x": 675,
+      "x": 609,
       "y": 545,
       "width": 32,
       "height": 32,
@@ -2577,7 +2567,7 @@
       ]
     },
     "Orc - Warrior.Idle.3": {
-      "x": 709,
+      "x": 643,
       "y": 545,
       "width": 32,
       "height": 32,
@@ -2587,7 +2577,7 @@
       ]
     },
     "Skeleton - Base.Idle.0": {
-      "x": 743,
+      "x": 677,
       "y": 545,
       "width": 32,
       "height": 32,
@@ -2597,7 +2587,7 @@
       ]
     },
     "Skeleton - Base.Idle.1": {
-      "x": 777,
+      "x": 711,
       "y": 545,
       "width": 32,
       "height": 32,
@@ -2607,7 +2597,7 @@
       ]
     },
     "Skeleton - Base.Idle.2": {
-      "x": 811,
+      "x": 745,
       "y": 545,
       "width": 32,
       "height": 32,
@@ -2617,7 +2607,7 @@
       ]
     },
     "Skeleton - Base.Idle.3": {
-      "x": 845,
+      "x": 779,
       "y": 545,
       "width": 32,
       "height": 32,
@@ -2627,7 +2617,7 @@
       ]
     },
     "Skeleton - Mage.Idle.0": {
-      "x": 879,
+      "x": 813,
       "y": 545,
       "width": 32,
       "height": 32,
@@ -2637,7 +2627,7 @@
       ]
     },
     "Skeleton - Mage.Idle.1": {
-      "x": 913,
+      "x": 847,
       "y": 545,
       "width": 32,
       "height": 32,
@@ -2647,7 +2637,7 @@
       ]
     },
     "Skeleton - Mage.Idle.2": {
-      "x": 947,
+      "x": 881,
       "y": 545,
       "width": 32,
       "height": 32,
@@ -2657,7 +2647,7 @@
       ]
     },
     "Skeleton - Mage.Idle.3": {
-      "x": 981,
+      "x": 915,
       "y": 545,
       "width": 32,
       "height": 32,
@@ -2667,7 +2657,7 @@
       ]
     },
     "Skeleton - Rogue.Idle.0": {
-      "x": 1015,
+      "x": 949,
       "y": 545,
       "width": 32,
       "height": 32,
@@ -2677,7 +2667,7 @@
       ]
     },
     "Skeleton - Rogue.Idle.1": {
-      "x": 1049,
+      "x": 983,
       "y": 545,
       "width": 32,
       "height": 32,
@@ -2687,7 +2677,7 @@
       ]
     },
     "Skeleton - Rogue.Idle.2": {
-      "x": 1083,
+      "x": 1017,
       "y": 545,
       "width": 32,
       "height": 32,
@@ -2697,7 +2687,7 @@
       ]
     },
     "Skeleton - Rogue.Idle.3": {
-      "x": 1117,
+      "x": 1051,
       "y": 545,
       "width": 32,
       "height": 32,
@@ -2707,7 +2697,7 @@
       ]
     },
     "Skeleton - Warrior.Idle.0": {
-      "x": 1151,
+      "x": 1085,
       "y": 545,
       "width": 32,
       "height": 32,
@@ -2717,7 +2707,7 @@
       ]
     },
     "Skeleton - Warrior.Idle.1": {
-      "x": 1185,
+      "x": 1119,
       "y": 545,
       "width": 32,
       "height": 32,
@@ -2727,7 +2717,7 @@
       ]
     },
     "Skeleton - Warrior.Idle.2": {
-      "x": 1219,
+      "x": 1153,
       "y": 545,
       "width": 32,
       "height": 32,
@@ -2737,12 +2727,22 @@
       ]
     },
     "Skeleton - Warrior.Idle.3": {
-      "x": 1253,
+      "x": 1187,
       "y": 545,
       "width": 32,
       "height": 32,
       "anchor": [
         16,
+        30
+      ]
+    },
+    "axe": {
+      "x": 1221,
+      "y": 545,
+      "width": 16,
+      "height": 32,
+      "anchor": [
+        8,
         30
       ]
     }

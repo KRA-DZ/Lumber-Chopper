@@ -78,10 +78,10 @@ export function retainBiomeAssets(scene) {
     materials[name] = canvas.getContext("2d").getImageData(0, 0, 64, 64).data;
   }
   const edges=document.createElement("canvas");
-  edges.width=16; edges.height=32;
+  edges.width=16; edges.height=scene.textures.get("ground.edges").getSourceImage().height;
   const ctx=edges.getContext("2d");
   ctx.drawImage(scene.textures.get("ground.edges").getSourceImage(),0,0);
-  scene.registry.set("biomePack", { enemies, materials, edges:ctx.getImageData(0,0,16,32).data });
+  scene.registry.set("biomePack", { enemies, materials, edges:ctx.getImageData(0,0,16,edges.height).data });
   for (const key of [
     ...enemies.keys(),
     ...MATERIALS.map((n) => `material.${n}`),
