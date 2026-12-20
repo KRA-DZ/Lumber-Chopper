@@ -8,6 +8,7 @@ export function scenicBranches(world,region){
   const trunks=world.trees.filter(t=>t.regionId===region.id),rocks=world.boulders.filter(t=>t.regionId===region.id),locations=world.locations.filter(l=>l.regionId===region.id);
   const pond=world.pond;
   const safe=p=>p.x>region.x+35&&p.x<region.x+region.width-35&&p.y>region.y+35&&p.y<region.y+region.height-35&&
+    !world.plateaus.some(a=>Math.abs(p.x-a.x)<215&&p.y>a.y-328&&p.y<a.y+24)&&
     !streamCollision(p.x,p.y,28)&&!worksCollision(highWater,p.x,p.y,28)&&
     ((p.x-pond.x)/(pond.rx+26))**2+((p.y-pond.y)/(pond.ry+26))**2>=1&&
     trunks.every(t=>Math.hypot(t.x-p.x,t.y-p.y)>34)&&rocks.every(t=>Math.hypot(t.x-p.x,t.y-p.y)>t.radius+28)&&

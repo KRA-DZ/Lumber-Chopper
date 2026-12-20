@@ -22,9 +22,47 @@ export const WORKS_SITES=Object.freeze([
   {id:"chest:-1:0:2",kind:"chest",name:"Сундук гидростанции",regionId:"-1:0",x:-808,y:1072,requiredWorks:"sluice-gate",requiresLow:true,description:"Старая печать сохранилась под водой. Нужен один ключ из лавки; содержимое выдаётся один раз."},
 ].map(p=>WORKS_PROJECTS.includes(p)?p:move(p,p.regionId)));
 export const WORKS_BASIN=Object.freeze(move({x:-1000,y:800,width:568,height:400},"-1:0"));
-const river=move({x:-432,y:656,width:224,height:784},"-1:0"),bog=move({x:1056,y:300,width:1088,height:192},"0:-1");
-const lowChannels=[{x:-352,y:656,width:64,height:576},{x:-352,y:1328,width:64,height:112}].map(r=>move(r,"-1:0"));
-export const WORKS_TERRAIN_BOUNDS=Object.freeze([river,WORKS_BASIN,bog,...WORKS_PROJECTS.filter(p=>p.deck).map(p=>p.deck)]);
+// Keep the resource generator's historic reservation independent of the banks.
+const riverReserve=move({x:-432,y:656,width:224,height:784},"-1:0");
+const river={...riverReserve,y:624,height:864},bog=move({x:1056,y:300,width:1088,height:192},"0:-1");
+const lowChannels=[{x:-352,y:624,width:64,height:608},{x:-352,y:1328,width:64,height:160}].map(r=>move(r,"-1:0"));
+// Precompute both banks at 8-unit intervals. Collision uses the same
+// linear interpolation as the terrain mask, including the drained ford.
+function bend(rect,low=false){
+  const rows=[];
+  for(let y=rect.y;y<=rect.y+rect.height;y+=8){
+    const t=(y-river.y)/river.height;
+    const offset=Math.sin(t*4*Math.PI)*42+Math.sin(t*7*Math.PI)*13;
+    // Leave dry land under both bridge approaches at any water level.
+    const inset=Math.min(1,Math.abs(y-760)/144);
+    const center=river.x+river.width/2+offset*(low ? .55 : .25+.75*inset);
+    const cap=Math.min(1,Math.sqrt((y-river.y)/48));
+    const radius=cap*(low?32:Math.min(112-Math.abs(center-river.x-112),
+      86+20*Math.cos(t*5*Math.PI)));
+    let left=center-radius;
+    // Join the flooded basin to the river as one bank. When the dam is
+    // lowered its footprint becomes dry shore, exposing the sluice gate.
+    if(!low && y>=WORKS_BASIN.y && y<=WORKS_BASIN.y+WORKS_BASIN.height){
+      const edge=Math.min(y-WORKS_BASIN.y,WORKS_BASIN.y+WORKS_BASIN.height-y);
+      const t=Math.min(1,edge/48);
+      const bank=WORKS_BASIN.x+10+9*Math.sin(y/39);
+      left+=(bank-left)*Math.sqrt(1-(1-t)**2);
+    }
+    rows.push({y,left:Math.round(left),right:Math.round(center+radius)});
+  }
+  const outline=[...rows.map(p=>({x:p.left,y:p.y})),...rows.slice().reverse().map(p=>({x:p.right,y:p.y}))];
+  const x=low?rect.x:WORKS_BASIN.x;
+  return {...rect,x,width:rect.x+rect.width-x,rows,outline};
+}
+export const channel=bend(river);
+const drained=lowChannels.map(r=>bend(r,true));
+function wet(c,x,y,pad){
+  if(y<c.y-pad||y>c.y+c.height+pad||x<c.x-pad-32||x>c.x+c.width+pad+32)return false;
+  const t=Math.max(0,Math.min(c.rows.length-1,(y-c.y)/8)),i=Math.min(Math.floor(t),c.rows.length-2);
+  const a=c.rows[i],b=c.rows[i+1];
+  return x>=a.left+(b.left-a.left)*(t-i)-pad&&x<=a.right+(b.right-a.right)*(t-i)+pad;
+}
+export const WORKS_TERRAIN_BOUNDS=Object.freeze([channel,bog,...WORKS_PROJECTS.filter(p=>p.deck).map(p=>p.deck)]);
 export const worksChunkAffected=(cx,cy)=>WORKS_TERRAIN_BOUNDS.some(r=>cx*256<r.x+r.width+16&&(cx+1)*256>r.x-16&&cy*256<r.y+r.height+16&&(cy+1)*256>r.y-16);
 const wall=(id,x0,y0,x1,y1,project=null)=>({id,regionId:"-1:0",a:move({x:x0,y:y0},"-1:0"),b:move({x:x1,y:y1},"-1:0"),r:12,project});
 export const WORKS_WALLS=Object.freeze([
@@ -37,21 +75,21 @@ export const inRect=(r,x,y,pad=0)=>x>=r.x-pad&&x<=r.x+r.width+pad&&y>=r.y-pad&&y
 export function worksSurfaces(state){
   const d=state.worldWorks,low=d.level==="low";
   return [
-    {...river,kind:"shore"},{...WORKS_BASIN,kind:"shore"},{...bog,kind:"water"},
-    ...(low?lowChannels.map(r=>({...r,kind:"water"})):[{...river,kind:"water"},{...WORKS_BASIN,kind:"water"}]),
+    {...bog,kind:"water"},
+    ...(low?[{...channel,kind:"shore"},...drained.map(r=>({...r,kind:"water"}))]:[{...channel,kind:"water"}]),
     ...WORKS_PROJECTS.filter(p=>p.deck&&d.built[p.id]).map(p=>({...p.deck,kind:"deck"})),
   ];
 }
 export function worksWater(state,x,y,r=0){
   const low=state.worldWorks.level==="low";
-  return inRect(bog,x,y,r)||(!low&&(inRect(river,x,y,r)||inRect(WORKS_BASIN,x,y,r)))||
-    (low&&lowChannels.some(c=>inRect(c,x,y,r)));
+  return inRect(bog,x,y,r)||(!low&&wet(channel,x,y,r))||
+    (low&&drained.some(c=>wet(c,x,y,r)));
 }
 export function worksCollision(state,x,y,r=10){
   if(!worksWater(state,x,y,r))return false;
   return !WORKS_PROJECTS.some(p=>p.deck&&state.worldWorks.built[p.id]&&inRect(p.deck,x,y,-r));
 }
 export function worksReserved(x,y,pad=0){
-  return [river,WORKS_BASIN,bog,...WORKS_PROJECTS.map(p=>({x:p.x-90,y:p.y-90,width:180,height:180})),
+  return [riverReserve,WORKS_BASIN,bog,...WORKS_PROJECTS.map(p=>({x:p.x-90,y:p.y-90,width:180,height:180})),
     move({x:-520,y:1216,width:400,height:144},"-1:0"),move({x:1496,y:200,width:208,height:384},"0:-1")].some(r=>inRect(r,x,y,pad));
 }

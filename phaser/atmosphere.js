@@ -492,7 +492,7 @@ export class Atmosphere {
       for (const e of s ? [s.monster, ...s.residents, ...s.raiders] : []) {
         if (
           !e ||
-          e.warning > 0 ||
+          e.crossing || e.warning > 0 ||
           !near(e.x, e.y, 200) ||
           inCampLight(e.x, e.y, lights)
         )

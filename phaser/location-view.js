@@ -103,6 +103,7 @@ export class LocationView {
       wanted.add(p.id);
       if (!this.objects.has(p.id)) {
         const image = s.addImage(p.key, p.x, p.y, p.depth ?? p.y);
+        if (p.key.startsWith("sawmill.") && !p.passage && !p.roofCover) image.setScale(1);
         if (p.timber)
           image.setOrigin(0.5).setDisplaySize(64, 26).setRotation(p.angle);
         if (p.wall && !p.timber && !s.assets.fortress) image.setScale(1);

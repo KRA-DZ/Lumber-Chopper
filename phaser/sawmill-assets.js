@@ -35,7 +35,16 @@ export function retainSawmill(scene) {
 export function applySawmillFrames(scene, sources) {
   const pack = scene.registry.get("sawmillPack");
   if (!pack) return null;
-  for (const [key, f] of Object.entries(pack.manifest.frames))
+  for (const [key, f] of Object.entries(pack.manifest.frames)) {
+    // Pair native modules across the original 64-unit wall span.
+    if(key.startsWith("wall.")){
+      const vertical=key.startsWith("wall.v."), dx=vertical?0:32,dy=vertical?32:0;
+      sources.set("sawmill."+key,sprite(f.width+dx,f.height+dy,
+        f.anchor[0]+dx/2,f.anchor[1]+dy/2,p=>{
+          for(const i of [0,1])p.g.drawImage(pack.image,f.x,f.y,f.width,f.height,dx*i,dy*i,f.width,f.height);
+        }));
+      continue;
+    }
     sources.set(
       `sawmill.${key}`,
       sprite(f.width, f.height, ...f.anchor, (p) =>
@@ -52,6 +61,7 @@ export function applySawmillFrames(scene, sources) {
         ),
       ),
     );
+  }
   return {
     variant: 1,
     manifest: pack.manifest,

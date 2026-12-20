@@ -31,7 +31,7 @@ export class EnemyView {
     const actors = [
         ...d.raiders,
         ...(d.residents || []),
-        ...(d.monster ? [d.monster] : []),
+        ...(d.monster && !d.monster.crossing ? [d.monster] : []),
       ],
       ids = new Set(actors.map((e) => e.id));
     for (const [id, o] of this.objects)

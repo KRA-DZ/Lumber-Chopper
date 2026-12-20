@@ -1,5 +1,7 @@
+import {regionAt} from "./regions.js";
 import { CENTER } from "./config.js";
 export const WATCHER = Object.freeze({
+  crossingSeconds: 1.5,
   sight: 330,
   hearing: 190,
   chopHearing: 420,
@@ -20,6 +22,7 @@ const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 // The state machine chooses goals only; Survival owns the shared path-search budget.
 export function createWatcher({
   player,
+  regional = false,
   nav,
   accessible,
   isSafe,
@@ -77,12 +80,48 @@ export function createWatcher({
     m.lastSense = clock;
     setGoal(m, m.lastKnown, speed);
   }
+  function crossing(dt,m) {
+    const room=regionAt(player.x,player.y), prev=m.trackedRoom;
+    m.trackedRoom=room?.id;
+    const same=m.trackedPlayer===player.id;
+    m.trackedPlayer=player.id;
+    if(!same || player.room || !room || m.phase!=="chase"){
+      m.crossing=null;
+      return false;
+    }
+    const from=regionAt(m.x,m.y);
+    if(prev && prev!==room.id && from){
+      const dx=room.gx-from.gx,dy=room.gy-from.gy;
+      // A quick return through the door cancels the delayed arrival.
+      m.crossing=Math.abs(dx)+Math.abs(dy)===1 ? {
+        seconds:WATCHER.crossingSeconds,
+        x:dx ? room.cx-dx*(room.width/2-32) : player.x,
+        y:dy ? room.cy-dy*(room.height/2-32) : player.y,
+      } : null;
+      m.path=[];
+      m.repath=0;
+    }
+    if(!m.crossing)return false;
+    m.crossing.seconds-=dt;
+    if(m.crossing.seconds>1e-8)return true;
+    const entry=nav.nearestGround(m.crossing.x,m.crossing.y);
+    m.crossing=null;
+    if(accessible(entry)&&regionAt(entry.x,entry.y)===room){
+      m.x=entry.x;
+      m.y=entry.y;
+      m.lastKnown={x:player.x,y:player.y};
+      m.lastSense=clock;
+      m.senseTimer=0;
+    }
+    return false;
+  }
   function tick(dt, m, speed) {
     clock += dt;
     m.phaseTime = (m.phaseTime || 0) + dt;
     m.goal = null;
     m.moving = false;
     m.senseTimer = (m.senseTimer || 0) - dt;
+    if(regional && crossing(dt,m))return;
     if (m.warning > 0) {
       phase(m, "waking");
       return;
@@ -230,7 +269,7 @@ export const WATCHER_LABELS = Object.freeze({
 });
 export function watcherThreat(core) {
   const m = core.survival?.monster;
-  if (!m || core.state.gameOver) return null;
+  if (!m || m.crossing || core.state.gameOver) return null;
   if (m.phase === "waking" && m.warning > 0)
     return {
       phase: "waking",

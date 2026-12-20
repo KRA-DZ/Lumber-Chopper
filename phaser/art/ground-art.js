@@ -1,4 +1,4 @@
-import {campPaths,dressGround} from './woodland.js';
+import {campPaths,dressGround,roomTerrain} from './woodland.js';
 import {tileLayer} from './terrain-tiles.js';
 import {prepareGroundMaterials,sampleNaturalGround} from '../../game/ground-surfaces.js';
 import { sampleMaterial } from "../../game/biome-terrain.js";
@@ -21,7 +21,7 @@ export function createForestGround({
   biomeAt = () => "forest",
   materials = null,
   edges = null,
-  scenery = null,
+  scenery = null, roomWalls = [], plateaus = [],
   fortressFloor = null,
   worksSurfaces = () => [],
   streamCrossings = [],
@@ -67,12 +67,27 @@ export function createForestGround({
       g.stroke();
     }
     if(Math.abs(cx*WORLD_CHUNK-center.x)<700 && Math.abs(cy*WORLD_CHUNK-center.y)<700)campPaths(g,center);
-    for(const area of worksSurfaces()){
+    const areas=worksSurfaces().filter(a=>a.x+a.width>=cx*WORLD_CHUNK-48 &&
+      a.x<=(cx+1)*WORLD_CHUNK+48 && a.y+a.height>=cy*WORLD_CHUNK-48 && a.y<=(cy+1)*WORLD_CHUNK+48);
+    const outlines=[pondOutline,streamOutline].filter(o=>o?.length);
+    for(const area of areas){
+      if(area.kind==="deck")continue;
+      if(area.outline&&area.kind==="water"){
+        outlines.push(area.outline);
+        continue;
+      }
+      if(area.outline){
+        g.beginPath();
+        area.outline.forEach(({x,y},i)=>i?g.lineTo(x,y):g.moveTo(x,y));
+        g.closePath();
+        g.strokeStyle="#00ff00";g.lineWidth=18;g.stroke();
+        g.fillStyle="#00ff00";g.fill();
+        continue;
+      }
       if(area.kind==="water"){g.strokeStyle="#00ff00";g.lineWidth=16;g.strokeRect(area.x,area.y,area.width,area.height);}
       g.fillStyle=area.kind==="water"?"#0000ff":area.kind==="shore"?"#00ff00":"#ff0000";
       g.fillRect(area.x,area.y,area.width,area.height);
     }
-    const outlines=[pondOutline,streamOutline].filter(o=>o?.length);
     for (const outline of outlines) {
       g.beginPath();
       outline.forEach((p, i) => (i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y)));
@@ -85,6 +100,8 @@ export function createForestGround({
     for(const outline of outlines){g.beginPath();outline.forEach((p,i)=>i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y));g.closePath();g.fillStyle="#0000ff";g.fill();}
     g.save();g.beginPath();for(const outline of outlines){outline.forEach((p,i)=>i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y));g.closePath();}g.clip();
     g.fillStyle="#0080ff";for(const f of streamCrossings)g.fillRect(f.x-f.width/2,f.y-f.height/2,f.width,f.height);g.restore();
+    g.fillStyle="#ff0000";
+    for(const d of areas)if(d.kind==="deck")g.fillRect(d.x,d.y,d.width,d.height);
     const source = g.getImageData(0, 0, MASK_SIZE, MASK_SIZE).data,
       out = bitmap.getContext("2d"),
       image = out.createImageData(SIZE, SIZE),
@@ -221,6 +238,7 @@ export function createForestGround({
       }
     out.putImageData(image, 0, 0);
     if(scenery) dressGround(out,scenery,ox,oy,data,SIZE);
+    if(scenery)roomTerrain(out,scenery,ox,oy,SIZE,roomWalls,plateaus);
     return bitmap;
   }
   function getChunk(x, y) {

@@ -77,6 +77,33 @@ export const regionAt = (x, y) =>
     `${Math.floor((x - ORIGIN) / REGION_SIZE)}:${Math.floor((y - ORIGIN) / REGION_SIZE)}`,
   );
 
+// Shared door cutouts at the ends of the four regional trails.
+export const DOOR_HALF = 128;
+
+// Taps on a trail at the viewport edge should reach the far side of the door.
+export function exitDestination(room,p,regions){
+  if(!room)return p;
+  const dx=p.x-room.cx,dy=p.y-room.cy;
+  const horizontal=Math.abs(dx)>Math.abs(dy);
+  if(Math.max(Math.abs(dx),Math.abs(dy))<REGION_SIZE/2-144 ||
+     Math.max(Math.abs(dx),Math.abs(dy))>REGION_SIZE/2 ||
+     Math.min(Math.abs(dx),Math.abs(dy))>=DOOR_HALF)return p;
+  const step=REGION_SIZE/2+96;
+  const dest={x:room.cx+(horizontal?Math.sign(dx)*step:0),
+    y:room.cy+(horizontal?0:Math.sign(dy)*step)};
+  return regions.isOpen(dest)?dest:p;
+}
+
+export function roomEdges(r) {
+  const edges=[];
+  for(const sign of [-1,1])for(const side of [-1,1]){
+    const span=r.width/2-DOOR_HALF,offset=side*(DOOR_HALF+span/2);
+    edges.push({x:r.cx+offset,y:r.cy+sign*r.height/2,half:span/2,boxHeight:8,r:0},
+      {x:r.cx+sign*r.width/2,y:r.cy+offset,half:8,boxHeight:span/2,r:0});
+  }
+  return edges;
+}
+
 export function createRegions(state) {
   state.unlockedRegions ??= ["0:0"]; // A fresh run opens one tile; a resumed run keeps its borders.
   state.regionWood ??= {}; // Logs paid into each border project; never coins, no refunds/duplicate charges.

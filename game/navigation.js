@@ -1,3 +1,4 @@
+import {roomEdges} from "./regions.js";
 import { CAMP,CAMP_HUB } from "./camp-layout.js";
 import { hasCampBuilding, constructionStage } from "./camp-projects.js";
 import { INDUSTRY_PROJECTS } from "./camp-industry-config.js";
@@ -142,6 +143,16 @@ export function createNavigation(
       }
     }
     for(const wall of model.worksWalls?.()||[])obstacles.push({x:(wall.a.x+wall.b.x)/2,y:(wall.a.y+wall.b.y)/2,half:0,r:wall.r,a:wall.a,b:wall.b});
+    for(const room of model.regions?.all||[])
+      if(model.regions.unlocked.has(room.id))obstacles.push(...roomEdges(room));
+    for(const {x,y,regionId} of model.plateaus||[]){
+      if(!model.regions.unlocked.has(regionId))continue;
+      obstacles.push({x,y:y-288,half:192,boxHeight:16,r:0});
+      for(const side of [-1,1]){
+        obstacles.push({x:x+side*176,y:y-152,half:16,boxHeight:152,r:0},
+          {x:x+side*120,y:y-40,half:72,boxHeight:40,r:0});
+      }
+    }
     for(const cliff of model.cliffs||[]){
       if(!model.regions.unlocked.has(cliff.regionId))continue;
       // The collision strip is shared by direct movement, enemy AI and A*.

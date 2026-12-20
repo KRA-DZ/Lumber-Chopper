@@ -94,6 +94,7 @@ export function createSurvival({
     return null;
   }
   const watcher = createWatcher({
+    regional: !!regions,
     player,
     nav,
     accessible,

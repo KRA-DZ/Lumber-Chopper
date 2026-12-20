@@ -9,6 +9,7 @@ const facades = {
 };
 
 export function preloadCamp(scene) {
+  scene.load.image("camp.alchemy","./src/assets/camp/alchemy.png");
   for (const [kind,[frameWidth,frameHeight]] of Object.entries(facades))
     scene.load.spritesheet(`camp.${kind}`, `./src/assets/camp/${kind}-levels.png`, {frameWidth,frameHeight});
   scene.load.json("camp.manifest", "./src/assets/camp/manifest.json");
@@ -45,6 +46,15 @@ export function syncCampFacades(scene) {
 }
 export function retainCamp(scene) {
   const manifest = scene.cache.json.get("camp.manifest");
+  const {width,height,count,fps}=manifest.alchemy;
+  const table=scene.textures.get("camp.alchemy"), sheet=table.getSourceImage(), cols=sheet.width/width;
+  // Three unused cells at the end of the last row are transparent.
+  if(!Number.isInteger(cols)||sheet.height!==Math.ceil(count/cols)*height)throw Error("Invalid alchemy sheet");
+  table.setFilter(Phaser.Textures.FilterMode.NEAREST);
+  if(!scene.anims.exists("alchemy.pour")){
+    for(let i=0;i<count;i++)table.add(i,0,i%cols*width,Math.floor(i/cols)*height,width,height);
+    scene.anims.create({key:"alchemy.pour",frames:scene.anims.generateFrameNumbers("camp.alchemy",{start:0,end:count-1}),frameRate:fps,repeat:-1});
+  }
   const defenses = scene.cache.json.get("camp.defenses");
   if (!defenses || !scene.textures.exists("camp.defenseSource"))
     throw Error("Camp defense assets failed to load");

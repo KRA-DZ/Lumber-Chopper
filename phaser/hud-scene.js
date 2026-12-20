@@ -1,4 +1,4 @@
-import { BIOMES } from "../game/biomes.js";
+import {drawCompass} from "./room-compass.js";
 import { WatcherHud } from "./watcher-hud.js";
 import { DayHud } from "./day-hud.js";
 import { RepairControl } from "./repair-control.js";
@@ -154,8 +154,6 @@ export class HudScene extends Phaser.Scene {
       size = this.scale.width < 600 ? 100 : 144,
       left = this.scale.width - size - 16,
       top = 16,
-      b = c.regions.bounds,
-      scale = size / b.width,
       g = this.panel;
     this.size = size;
     this.mapZone.setPosition(left, top).setSize(size, size);
@@ -176,48 +174,12 @@ export class HudScene extends Phaser.Scene {
     this.clock.setFontSize(this.scale.width<600?17:14).setLineSpacing(2).setText(
       `День ${c.dayNumber+1} · ${c.state.nightsSurvived} ночей · ${hour}:${minute}\n${hasCampBuilding(c.state,"fire")?`Огонь ${Math.ceil(c.state.campFuel)} с`:"Нет костра"} · База ${c.state.campHealth}/${c.state.maxCampHealth}\n${location.length>31?location.slice(0,30)+"…":location}`,
     );
-    const adjacent = new Set(c.regions.frontiers().map((g) => g.region.id));
-    for (const r of c.regions.all) {
-      const open = c.regions.unlocked.has(r.id),
-        x = left + (r.x - b.x) * scale,
-        y = top + (r.y - b.y) * scale,
-        w = r.width * scale;
-      g.fillStyle(
-        open ? BIOMES[r.biome].color : adjacent.has(r.id) ? 0x425d4c : 0x263f35,
-      ).fillRect(x, y, w - 1, w - 1);
-      if (open) g.lineStyle(1, 0xe1d099, 0.8).strokeRect(x, y, w - 1, w - 1);
-      else if (adjacent.has(r.id))
-        g.fillStyle(0xc6bd89).fillRect(x + w / 2 - 1, y + w / 2 - 1, 3, 3);
-    }
+    drawCompass(g,c,left,top,size);
     if (this.world.coopCamera?.split) {
       const camera = this.world.coopCamera.second;
       g.lineStyle(2, 0xe2c17e, .8).lineBetween(camera.x, camera.y,
         camera.x || this.scale.width, camera.y || this.scale.height);
     }
-    for (const v of this.world.coopCamera?.views() || [this.world.camera.worldView]) {
-    g.lineStyle(1, 0xf0ecc0, 0.6).strokeRect(
-      left + (v.x - b.x) * scale,
-      top + (v.y - b.y) * scale,
-      v.width * scale,
-      v.height * scale,
-    );
-    }
-    g.fillStyle(0xf3c866).fillRect(
-      left + (1600 - b.x) * scale - 2,
-      top + (1600 - b.y) * scale - 2,
-      4,
-      4,
-    );
-    g.fillStyle(0xffffff).fillRect(
-      left + (c.player.x - b.x) * scale - 1,
-      top + (c.player.y - b.y) * scale - 1,
-      3,
-      3,
-    );
-    if (c.coop) for (const [i, actor] of c.actors.entries())
-      g.fillStyle(i ? 0x9bdae4 : 0xf4ce83).fillRect(
-        left + (actor.player.x - b.x) * scale - 1,
-        top + (actor.player.y - b.y) * scale - 1, 3, 3);
     this.dayHud.refresh();
     const fishing = c.exploration?.fishing;
     this.contextGuide=!fishing?c.contextHints?.current:null;

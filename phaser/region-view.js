@@ -1,3 +1,4 @@
+import {channel} from '../game/world-works-layout.js';
 import {scenery,woodlandEdges} from './art/woodland.js';
 import { LAYERS } from "./layers.js";
 import { REGION_SIZE } from "../game/regions.js";
@@ -30,7 +31,20 @@ export class RegionView {
       image(prop.natural?(prop.kind==="fern"?"plants.fern":prop.kind==="mushroom"?`plants.mushroom.${Math.abs(Math.round(prop.x+prop.y))%3}`:`details.${prop.kind}.${prop.variant}`):`habitat.${prop.kind}`, prop.x, prop.y, prop.ground ? LAYERS.ground + 12 : prop.y)
         .setScale(2).setData("biomeDetail", prop.kind);
     for(const p of (w.riverPlants||[]).filter(p=>p.regionId===region.id))image("plants.reeds",p.x,p.y).setScale(2);
+    if(region.id==="-1:0"){
+      for(let i=4;i<channel.rows.length;i+=7){
+        const {left,right,y}=channel.rows[i];
+        if(y<842||Math.abs(y-1360)<70)continue;
+        const x=i%2||y<1220?right+10:left-10;
+        image("plants.reeds",x,y).setScale(2);
+        result.push(scenery(this.scene,"gravel",x+18,y+12));
+      }
+    }
     for(const ford of (w.streamCrossings||[]).filter(f=>f.regionId===region.id)){
+      if(ford.regionId==="-1:0"){
+        result.push(scenery(this.scene,"pier",ford.x,ford.y,-3900).setOrigin(.5).setData("streamFord",ford.id));
+        continue;
+      }
       for(const dy of [-22,0,22])
         result.push(scenery(this.scene,'ford',ford.x,ford.y+dy,-3900).setData("streamFord",ford.id));
     }
@@ -264,7 +278,17 @@ export class RegionView {
           [0, 1],
           [0, -1],
         ])
-          if (!regions.unlocked.has(`${r.gx + dx}:${r.gy + dy}`)) {
+          if (regions.unlocked.has(`${r.gx + dx}:${r.gy + dy}`)) {
+            // A pair of small, high-contrast chevrons marks a tappable exit.
+            for(const inset of [82,102]){
+              const x=r.cx+dx*(REGION_SIZE/2-inset),y=r.cy+dy*(REGION_SIZE/2-inset);
+              for(const shadow of [2,0]){
+                b.fillStyle(shadow?0x58391e:0xffe6a3,.9);
+                for(let i=-3;i<=3;i++)
+                  b.fillRect(x-dx*Math.abs(i)*4+dy*i*4-3,y-dy*Math.abs(i)*4+dx*i*4-3+shadow,6,6);
+              }
+            }
+          } else {
             const x = r.cx + (dx * REGION_SIZE) / 2,
               y = r.cy + (dy * REGION_SIZE) / 2;
             if (dx)

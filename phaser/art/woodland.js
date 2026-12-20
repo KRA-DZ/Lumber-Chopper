@@ -91,3 +91,42 @@ export function woodlandEdges(scene,region,objects){
     place('sprig',x-18,y+4);
   }
 }
+
+// Bake the border hedges and retaining walls into clipped terrain chunks.
+// Units inside this function are native pixels (two world units each).
+export function roomTerrain(ctx,texture,ox,oy,size,edges,plateaus){
+  const source=texture.getSourceImage();
+  function stamp(name,x,y,angle=0,sx=0,sy=0,w,h){
+    const f=texture.get(name);
+    ctx.save();
+    ctx.translate(x-ox,y-oy);
+    ctx.rotate(angle);
+    ctx.drawImage(source,f.cutX+sx,f.cutY+sy,w||f.width,h||f.height,0,0,w||f.width,h||f.height);
+    ctx.restore();
+  }
+  for(const e of edges){
+    const x=(e.x-e.half)/2,y=(e.y-e.boxHeight)/2;
+    if(x>ox+size+24||y>oy+size+24||x+e.half<ox-24||y+e.boxHeight<oy-24)continue;
+    const horizontal=e.half>e.boxHeight;
+    for(let i=12;i<Math.max(e.half,e.boxHeight);i+=24){
+      const u=x+(horizontal?i:4),v=y+(horizontal?4:i);
+      const seed=pixelHash(u,v);
+      stamp('shrub',u-14,v-15+(seed%5));
+      stamp(seed%3?'gravel':'gold',u-6,v);
+    }
+  }
+  for(const p of plateaus){
+    const x=p.x/2,y=p.y/2;
+    if(x+96<ox||x-96>ox+size||y+12<oy||y-152>oy+size)continue;
+    // The thin rear and side caps meet the taller south face at its corners.
+    stamp('ledge1',x-96,y-152,0,0,34,192,16);
+    stamp('ledge1',x-96,y-16,-Math.PI/2,24,34,136,16);
+    stamp('ledge1',x+96,y-152,Math.PI/2,24,34,136,16);
+    stamp('ledge1',x-96,y-72,0,0,0,72,74);
+    stamp('ledge1',x+24,y-72,0,120,0,72,74);
+    stamp('steps',x-15,y-91);
+    stamp('pier',x-24,y-54,0,8,7,48,62);
+    stamp('violet',x-66,y-111);
+    stamp('shrub',x+39,y-128);
+  }
+}

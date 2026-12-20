@@ -1,3 +1,4 @@
+import {exitDestination,regionAt} from "../game/regions.js";
 import {createGroundShadows,drawGroundShadows} from './ground-shadows.js';
 import {campScenery,scenery} from './art/woodland.js';
 import {CampServiceView} from './camp-service-view.js';
@@ -48,7 +49,7 @@ import { CrownOcclusion } from "./tree-occlusion.js";
 import { WorldHints } from "./world-hints.js";
 import { OutpostView } from "./outpost-view.js";
 import { createLocalCoop } from "../game/local-coop.js";
-import { CoopCamera, WORLD_ZOOM } from "./coop-camera.js";
+import { CoopCamera, WORLD_ZOOM, frameRoom } from "./coop-camera.js";
 import { CoopViews } from "./coop-views.js";
 import { KeyboardInteractions, interactNearby } from "./keyboard-interactions.js";
 import { NIGHT_START } from "../game/cycle.js";
@@ -629,7 +630,9 @@ export class WorldScene extends Phaser.Scene {
         this.core.tryChop(tree.id);
         return;
       }
-      this.core.setDestination(tree ? tree.x : p.x, tree ? tree.y + 42 : p.y);
+      const player=this.core.player;
+      const dest=tree?{x:tree.x,y:tree.y+42}:exitDestination(regionAt(player.x,player.y),p,this.core.regions);
+      this.core.setDestination(dest.x,dest.y);
     });
   }
   bindDialogs() {
@@ -825,6 +828,7 @@ export class WorldScene extends Phaser.Scene {
     sprite.setFlipX(body.direction === "left").setDepth(body.y);
   }
   renderModel() {
+    if(!this.coopCamera)frameRoom(this.camera,this.core.player,this.core.world);
     if(!this.coopCamera)this.camera.setZoom(this.core.player.room?1:WORLD_ZOOM);
     this.coopCamera?.update();
     this.camera?.preRender();

@@ -23,7 +23,10 @@ export function createLocalParty(emit) {
       }
       const unsafe = candidates.filter(a => !actors[0].survival?.isSafe(a.player));
       if (unsafe.length) candidates = unsafe;
-      const locked = (enemy.attack || enemy.phase === "windup" || enemy.phase === "strike") &&
+      const pursuing = enemy.phase==="chase" && candidates.find(a =>
+        a.player.id===enemy.targetPlayerId && (enemy.crossing ||
+          (enemy.trackedRoom && regionAt(a.player.x,a.player.y)?.id!==enemy.trackedRoom)));
+      const locked = pursuing || (enemy.attack || enemy.phase === "windup" || enemy.phase === "strike") &&
         candidates.find(a => a.player.id === enemy.targetPlayerId);
       target = locked || candidates.reduce((a, b) =>
         Math.hypot(a.player.x - enemy.x, a.player.y - enemy.y) <

@@ -160,7 +160,7 @@ export function createForestAudio() {
       timer -= dt;
       fireTimer -= dt;
       const m = core.survival?.monster;
-      const range = m
+      const range = m && !m.crossing
         ? Math.hypot(m.x - core.player.x, m.y - core.player.y)
         : Infinity;
       const danger =

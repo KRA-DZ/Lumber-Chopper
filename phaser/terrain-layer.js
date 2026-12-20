@@ -1,3 +1,4 @@
+import {roomEdges} from "../game/regions.js";
 import {scenicBranches} from '../game/scenery-trails.js';
 import { createForestGround } from "./art/ground-art.js";
 import { createFortressFloorSampler } from "./fortress-floor.js";
@@ -25,6 +26,9 @@ export class TerrainLayer {
     };
     this.source = createForestGround({
       sceneryTrails,
+      // Adjacent rooms share a hedge. Stamp the north/west edges only once.
+      roomWalls:model.regions.all.flatMap(r=>roomEdges(r).filter(e=>
+        e.half>e.boxHeight ? e.y<r.cy||r.gy===2 : e.x<r.cx||r.gx===2)),
       ...model,
       scenery:scene.textures.get("scenery"),
       edges:scene.registry.get("biomePack")?.edges,

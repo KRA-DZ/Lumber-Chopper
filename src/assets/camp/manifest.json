@@ -2,6 +2,7 @@
   "version": 1,
   "approvedVariant": 4,
   "atlas": "camp.png",
+  "alchemy": { "width": 32, "height": 64, "count": 63, "fps": 10, "anchor": [16, 62] },
   "size": [
     1024,
     512
