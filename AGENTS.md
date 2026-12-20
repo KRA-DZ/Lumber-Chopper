@@ -63,3 +63,8 @@
 - Бой с монстрами теперь только автоматический: не возвращать F/Space/Slash/Num0 или отдельный таймер кликового урона. Клик выбирает врага. Рюкзак фиксирует владельца до закрытия. Баланс и миграция старых HP — [docs/COMBAT-MENUS.md](docs/COMBAT-MENUS.md).
 
 - Актуальная схема — мастерская с единым приёмом материалов, лавка с продавцом внутри, дом с управляющим/сундуком/отдыхом, видимый наружный склад. Вход и выход переносят обоих игроков вместе; вне меню наружное время продолжается. Контракт — [docs/CAMP-HUB.md](docs/CAMP-HUB.md). Прежняя схема отдельных площадок заменена. Улучшения получают материалы из личного груза частями, склад позволяет выбирать количество. Помощники по умолчанию снабжают общий склад; интерфейс — карточки с занятиями, включая отдых, и общее обучение. Прежние технические переключатели скрыты. Актуальный контракт вместо старых вкладок/кнопок — [docs/CAMP-STATIONS.md](docs/CAMP-STATIONS.md).
+
+## Token-Saving Asset Rules (STRICT)
+- `src/assets/` atlases and `manifest.json` files are ALREADY built. Do NOT scan the raw `Pixel Crawler` archive folder (`489` files) and do NOT re-run full Python atlas rebuild scripts unless explicitly asked to rebuild atlases.
+- Fix visual layout, scaling, collision, and animation frame counts directly in `phaser/*.js` and existing `manifest.json` files.
+- Reply ONLY in Russian with a concise bulleted list (max 6 short lines) without pasting code.
