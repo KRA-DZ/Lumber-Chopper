@@ -1,3 +1,4 @@
+import {HERO_SCALE} from './people-assets.js';
 import { heroDirection } from "./art/hero-motion.js";
 import {dressHero} from './crawler-assets.js';
 import {carriedAmount} from '../game/material-cargo.js';
@@ -12,11 +13,11 @@ export class HeroView {
     this.player = scene.add
       .sprite(1600, 1720, "forest", this.prefix + "characters.player.down.0")
       .setOrigin(0.5, 44 / 46)
-      .setScale(2);
+      .setScale(HERO_SCALE);
     this.axe = scene.add
       .sprite(1620, 1704, "forest", "axes.0.0")
       .setOrigin(0.5, 19 / 24)
-      .setScale(2);
+      .setScale(HERO_SCALE);
     this.bob = 0;
     this.pose = "idle";
   }
@@ -40,7 +41,7 @@ export class HeroView {
     if(action==='Slice'&&tier){
       this.player.setTexture('forest',this.prefix+'hero.strike.'+tier+'.'+dir+'.'+Math.floor(phase*6/8)).setOrigin(.5,60/64);
     }else this.player.setTexture(this.skin,action+'.'+dir+'.'+phase).setOrigin(.5,.75);
-    this.player.setScale(2).setPosition(snap(p.x),snap(p.y))
+    this.player.setScale(HERO_SCALE).setPosition(snap(p.x),snap(p.y))
       .setFlipX(strike?!!this.strikeFlip:p.direction==='left').setDepth(p.y);
     this.axe.setVisible(false);
   }

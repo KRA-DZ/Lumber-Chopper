@@ -24,9 +24,9 @@ export class StackView {
       const kind=goods[i]||'logs';
       this.scene.assets.setFrame(log,MATERIAL_FRAMES[kind]);
       log.clearTint();
-      if(kind==='boards')log.setDisplaySize(48,14);
-      else if(kind==='logs')log.setScale(2);
-      else {log.setDisplaySize(30,24);if(kind==='coal')log.setTint(0x555568);if(kind==='blocks')log.setTint(0xb7ad95);}
+      if(kind==='boards')log.setDisplaySize(34,10);
+      else if(kind==='logs')log.setScale(1.25);
+      else {log.setDisplaySize(22,16);if(kind==='coal')log.setTint(0x555568);if(kind==='blocks')log.setTint(0xb7ad95);}
       const slot = stackOffset(i, count),
         height = (i % 28) / 27,
         load = Math.min(count / 20, 1.5);
@@ -37,7 +37,7 @@ export class StackView {
             p.x +
               slot.x +
               (p.moving
-                ? Math.sin(t * 9 - height * 1.8) * (2 + height * 11) * load
+                ? Math.sin(t * 9 - height * 1.8) * (1 + height * 3) * load
                 : 0),
           ),
           snap(
@@ -47,7 +47,7 @@ export class StackView {
               (p.moving ? Math.sin(t * 12) * (1 + load) : 0),
           ),
         )
-        .setDepth(p.y + 0.04 + i * 0.0001);
+        .setDepth(p.y - 0.04 + i * 0.0001);
     });
   }
 }

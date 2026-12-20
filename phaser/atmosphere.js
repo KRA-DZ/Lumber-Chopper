@@ -1,3 +1,4 @@
+import {villagerFrame} from './people-assets.js';
 import {playerLights} from "../game/light-shapes.js";
 import {createLanternStamps} from "./lantern-stamps.js";
 import { hasCampBuilding } from "../game/camp-projects.js";
@@ -387,8 +388,7 @@ export class Atmosphere {
     }
     const life = this.wildlife.merchantLife;
     this.assets.setFrame(
-      scene.merchant,
-      `merchant.${life.action}.${Math.floor(t * 3) % 2}`,
+      scene.merchant, villagerFrame('Peasant_A',t),
     );
     scene.merchant
       .setPosition(

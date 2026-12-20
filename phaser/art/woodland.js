@@ -74,10 +74,8 @@ export function campScenery(scene){
 export function woodlandEdges(scene,region,objects){
   const world=scene.core.world;
   const place=(...args)=>objects.push(scenery(scene,...args));
-  // Shallow banks stay on the ground layer so they never mask a passing hero.
-  for(const offset of [332,830,1720,2180]){
-    const x=region.x+offset,y=region.y+88;
-    if(world.waterCollision(x,y,68))continue;
+  for(const {x,y,regionId} of world.cliffs){
+    if(regionId!==region.id)continue;
     place('ledge'+(region.biome==='ruins'?1:0),x,y,-4200);
     place('shrub',x-72,y+12);
     place('violet',x+56,y+14);
@@ -87,7 +85,8 @@ export function woodlandEdges(scene,region,objects){
     if(seed%4)continue;
     const x=Math.round(p.x/2)*2+34,y=Math.round(p.y/2)*2+12;
     if(Math.abs(x-1600)<420&&Math.abs(y-1600)<420 || world.waterCollision(x,y,68))continue;
-    place(['shrub','fallen','violet','violet'][(seed>>>8)%4],x,y);
+    if((seed>>>8)%4===1)objects.push(scene.addImage('growth.oak.stump',x,y));
+    else place((seed>>>8)%4===0?'shrub':'violet',x,y);
     place('gold',x+16,y+6);
     place('sprig',x-18,y+4);
   }

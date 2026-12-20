@@ -1,3 +1,4 @@
+import {villagerFrame,HERO_SCALE} from './people-assets.js';
 import {dockInset} from './viewport.js';
 import { CAMP_SERVICE, ROOM } from "../game/camp-services.js";
 import { LAYERS } from "./layers.js";
@@ -67,17 +68,18 @@ export class HouseView {
       const bg=scene.add.graphics(),room=scene.add.container(0,0),root=scene.add.container(0,0,[bg,room]).setScrollFactor(0).setDepth(LAYERS.eyes+1).setVisible(false);
       const shell=scene.addImage('interior.house',0,0).setOrigin(0);room.add(shell);
       const house=[],shop=[],add=(frame,x,y,group,scale=2)=>{const image=scene.addImage(frame,x,y).setScale(scale);room.add(image);group?.push(image);return image;};
-      add('person.worker3-walk-down-0',ROOM.manager.x,ROOM.manager.y,house);
+      const shadows=scene.add.graphics();room.add(shadows);
+      const manager=add(villagerFrame('Peasant_A',0),ROOM.manager.x,ROOM.manager.y,house);
       const desk=scene.add.image(ROOM.manager.x,ROOM.manager.y+42,'room.manager').setScale(2).setOrigin(.5,46/50);
       room.add(desk);house.push(desk);
-      add('person.buyer1-walk-down-0',ROOM.seller.x,ROOM.seller.y,shop);
+      const seller=add(villagerFrame('Tavern_A',0),ROOM.seller.x,ROOM.seller.y,shop);
       const counter=add('interior.counter',ROOM.seller.x,ROOM.seller.y+45,shop);
-      const avatars=actors.map((_,j)=>add(`${j?'coop2.':''}characters.player.down.0`,320,320));
+      const avatars=actors.map((_,j)=>add(`${j?'coop2.':''}characters.player.down.0`,320,320,null,HERO_SCALE));
       const healthBars=scene.add.graphics(),health=actors.map(()=>scene.add.text(0,0,'',{fontFamily:'Arial',fontSize:'12px',color:'#f5e5bb'}).setOrigin(.5,1));room.add([healthBars,...health]);
       const title=scene.add.text(ROOM.width/2,20,'',{fontFamily:'Arial',fontSize:'20px',color:'#f0d39c',backgroundColor:'#241b16',padding:{x:10,y:4}}).setOrigin(.5,0),
         hint=scene.add.text(ROOM.width/2,ROOM.height-17,'',{fontFamily:'Arial',fontSize:'13px',color:'#f0d39c',backgroundColor:'#162b23',padding:{x:8,y:4}}).setOrigin(.5,1);room.add([title,hint]);
       if(scene.coopCamera)(i?scene.camera:scene.coopCamera.second).ignore(root);
-      this.entries.push({root,bg,room,shell,counter,house,shop,avatars,healthBars,health,title,hint});
+      this.entries.push({root,bg,room,shell,counter,shadows,manager,seller,house,shop,avatars,healthBars,health,title,hint});
     });
   }
   layout(camera){
@@ -104,9 +106,14 @@ export class HouseView {
           e.counter.setOrigin(.5,46/50);
         }
       }
+      const npc=kind==='house'?e.manager:e.seller;
+      e.shadows.clear().fillStyle(0x10170d,.3).fillEllipse(npc.x,npc.y-2,36,11);
+      s.assets.setFrame(e.manager,villagerFrame('Peasant_A',s.core.elapsed));
+      s.assets.setFrame(e.seller,villagerFrame('Tavern_A',s.core.elapsed));
       e.title.setText(kind==='shop'?'Лавка лагеря':'Дом лагеря');e.healthBars.clear();
       actors.forEach((actor,j)=>{
         const p=actor.player,r=p.room,visible=!!r&&(r.id||'house')===kind;e.avatars[j].setVisible(visible);e.health[j].setVisible(visible);if(!visible)return;
+        e.shadows.fillEllipse(r.x,r.y-2,36,11);
         const dir=p.direction==='up'?'up':['left','right'].includes(p.direction)?'side':'down';
         const pose=r.moving?'Walk':'Idle',phase=Math.floor(s.core.elapsed*(r.moving?10:6))%(r.moving?6:4);
         e.avatars[j].setTexture((j?'coop2.':'')+'crawler.hero',pose+'.'+dir+'.'+phase).setOrigin(.5,.75);

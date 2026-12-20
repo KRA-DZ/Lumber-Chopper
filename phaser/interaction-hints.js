@@ -3,14 +3,15 @@ import {dockInset} from './viewport.js';
 // Tune bubble contrast here. This HUD scene renders above the world; depth -1 keeps it below HUD controls.
 export const HINT_STYLE=Object.freeze({fill:0x152422,alpha:.95,border:0xb29a70,borderAlpha:.9,padding:10,radius:8,depth:-1});
 const intersects=(a,b)=>a.x<b.x+b.width+6&&a.x+a.width>b.x-6&&a.y<b.y+b.height+6&&a.y+a.height>b.y-6;
-export function placeHintBox(anchor,width,height,view,blocked=[]){
+export function placeHintBox(anchor,width,height,view,blocked=[],panels=[]){
   const clamp=(v,min,max)=>Math.max(min,Math.min(Math.max(min,max),v));
   const options=[{x:anchor.x-width/2,y:anchor.y-height-110},{x:anchor.x+42,y:anchor.y-height-38},
     {x:anchor.x-width-42,y:anchor.y-height-38},{x:anchor.x-width/2,y:anchor.y+24},
     {x:view.x+12,y:view.y+164},{x:view.x+view.width-width-12,y:view.y+164}];
   for(const b of blocked)options.push({x:anchor.x-width/2,y:b.y+b.height+10},{x:anchor.x-width/2,y:b.y-height-10});
   const boxes=options.map(p=>({x:clamp(p.x,view.x+10,view.x+view.width-width-10),y:clamp(p.y,view.y+10,view.y+view.height-height-10),width,height}));
-  return boxes.find(b=>!blocked.some(a=>intersects(a,b)))||boxes.sort((a,b)=>blocked.filter(p=>intersects(a,p)).length-blocked.filter(p=>intersects(b,p)).length)[0];
+  const free=boxes.filter(b=>!panels.some(a=>intersects(a,b)));
+  return free.find(b=>!blocked.some(a=>intersects(a,b)))||free.sort((a,b)=>blocked.filter(p=>intersects(a,p)).length-blocked.filter(p=>intersects(b,p)).length)[0];
 }
 export class InteractionHints{
   constructor(hud){
@@ -23,7 +24,7 @@ export class InteractionHints{
     hud.events.once('shutdown',()=>this.destroy());
   }
   render(){
-    const h=this.hud,w=h.world,c=w.core,blocked=[],seen=new Set();
+    const h=this.hud,w=h.world,c=w.core,blocked=[],panels=[],seen=new Set();
     const inset=dockInset(h),bottom=h.scale.height-inset-12;
     // Keep captions away from the existing time HUD, minimap and the current quest action.
     blocked.push({x:14,y:12,width:h.scale.width<600?265:330,height:150});
@@ -57,7 +58,9 @@ export class InteractionHints{
         obstacles.push({x:view.x+(w.fire.x-camera.worldView.x-64)*zoom,
           y:view.y+(w.fire.y-camera.worldView.y-148)*zoom,width:128*zoom,height:160*zoom});
       }
-      const bounds=placeHintBox(anchor,panel.text.width+20,panel.text.height+18,view,obstacles);
+      const bounds=placeHintBox(anchor,panel.text.width+20,panel.text.height+18,view,obstacles,panels);
+      if(!bounds)continue;
+      panels.push(bounds);
       panel.bounds=bounds;panel.root.setPosition(Math.round(bounds.x),Math.round(bounds.y)).setVisible(true);blocked.push(bounds);
     }
   }

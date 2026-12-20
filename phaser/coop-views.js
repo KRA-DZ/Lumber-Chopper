@@ -44,7 +44,7 @@ export class CoopViews {
       entry.heroView.render(); entry.stackView.render(); entry.explorationView.render(); entry.feedback.render();
       entry.player.setAngle(down ? 75 : 0).setAlpha(down ? .55 : a.player.hitCooldown > 0 && Math.floor(s.core.elapsed * 12) % 2 ? .45 : 1);
       if (down) entry.axe.setVisible(false);
-      this.labels[i].setPosition(a.player.x, a.player.y - 137).setText(down ? `${i + 1} · нужна помощь` : `${i + 1}`);
+      this.labels[i].setPosition(a.player.x, a.player.y - 124).setText(down ? `${i + 1} · нужна помощь` : `${i + 1}`);
       const p = s.core.helpProgress(i);
       const text = `${a.state.wood}/${a.state.maxWood} бр. · ${a.state.coins} мон.${p ? ` · помощь ${Math.round(p * 100)}%` : ""}`;
       if (this.cards[i].stats.textContent !== text) this.cards[i].stats.textContent = text;

@@ -102,59 +102,30 @@ export function applyPeopleFrames(scene, sources) {
       sources.set(`merchant.${action}.${i}`, get(`merchant-${action}`));
   return { role, manifest: pack.manifest };
 }
-export function renderGeneratedPerson(
-  scene,
-  sprite,
-  role,
-  body,
-  mood = "neutral",
-) {
-  const pack = scene.assets.people;
-  if (!pack?.manifest.walkFrames[role]) return false;
-  const dir =
-      body.direction === "up"
-        ? "up"
-        : ["left", "right"].includes(body.direction)
-          ? "side"
-          : "down",
-    t = scene.core.elapsed;
-  let id,
-    front = false;
-  if (role.startsWith("worker") && body.swing > 0)
-    id = `${role}-strike-${dir}-${Math.min(2, Math.floor((0.3 - body.swing) / 0.1))}`;
-  else if (role.startsWith("worker") && body.phase === "cutting")
-    id = `${role}-strike-${dir}-2`;
-  else if (!body.moving && (body.thanks > 0 || mood === "happy")) {
-    id = `${role}-gesture-cheer`;
-    front = true;
-  } else if (!body.moving && body.action === "greet" && body.actionTimer > 0) {
-    id = `${role}-gesture-greet`;
-    front = true;
-  } else if (
-    !body.moving &&
-    (body.phase === "resting" ||
-      (scene.core.cycle.isNight && Math.floor(t + body.id) % 17 < 2))
-  ) {
-    id = `${role}-gesture-rest`;
-    front = true;
-  } else {
-    const action = body.cargo?.length || body.stoneCargo ? "carry" : "walk",
-      count =
-        dir === "side"
-          ? (action === "carry"
-              ? pack.manifest.sideCarryFrames?.[role]
-              : pack.manifest.sideFrames?.[role]) ||
-            pack.manifest.walkFrames[role]
-          : action === "carry"
-            ? pack.manifest.carryFrames[role]
-            : pack.manifest.walkFrames[role],
-      sequence = count === 3 ? [0, 2, 1, 2] : [0, 1, 2, 3],
-      frame = body.moving ? sequence[Math.floor(t * 8) % 4] : count - 1;
-    id = `${role}-${action}-${dir}-${frame}`;
-  }
+// The native villagers are 30–31 pixels tall. A clothed hero is 40–42.
+export const HERO_SCALE=1.5;
+export function villagerFrame(model,time,moving=false,holding=false){
+  const action=(moving?'Walk':'Idle')+(holding?'_Hold':'');
+  const phase=Math.floor(time*(moving?9:5))%(moving?6:4);
+  return 'person.villager.'+model+'.'+action+'.'+phase;
+}
+
+// The Hold sheets put the tray behind the shoulder, opposite the facing direction.
+export function trayPosition(sprite){
+  const phase=Number(sprite.frame.name.split('.').at(-1));
+  const row=sprite.frame.name.includes('Walk_Hold')?[25,26,25,25,26,25]:[26,27,28,27];
+  return {x:sprite.x+(sprite.flipX?18:-18),y:sprite.y+(row[phase]-48)*2-2};
+}
+
+export function renderGeneratedPerson(scene,sprite,role,body){
+  if(!scene.assets.people?.manifest.walkFrames[role])return false;
+  const worker=role.startsWith('worker');
+  const model=worker?(role==='worker3'?'Tavern_A':'Tavern_B'):
+    body.kind==='cart'?'Peasant_A':(['buyer1','buyer3'].includes(role)?'Tavern_A':'Tavern_B');
+  const holding=worker?!!(body.cargo?.length||body.stoneCargo):body.kind!=='cart'&&body.load>0;
+  const key=villagerFrame(model,scene.core.elapsed+(Number(body.id)||0)*.13,body.moving,holding);
   sprite.stop();
-  const key = `person.${id}`;
-  if (sprite.frame.name !== key) scene.assets.setFrame(sprite, key);
-  sprite.setFlipX(!front && body.direction === "left").setDepth(body.y);
+  if(sprite.frame.name!==key)scene.assets.setFrame(sprite,key);
+  sprite.setFlipX(body.direction==='left').setDepth(body.y);
   return true;
 }

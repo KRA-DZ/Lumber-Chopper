@@ -12,7 +12,7 @@ export class ResourceReceipts{
   }
   show(actor,i,id,count,shared){
     const s=this.scene,cam=s.coopCamera?.split&&i===1?s.coopCamera.second:s.camera,rect=s.game.canvas.getBoundingClientRect(),ratio=rect.width/s.scale.width;
-    const x=rect.left+(cam.x+(actor.player.x-cam.worldView.x)*cam.zoom)*ratio,y=rect.top+(cam.y+(actor.player.y-cam.worldView.y)*cam.zoom-70)*ratio;
+    const x=rect.left+(cam.x+(actor.player.x-cam.worldView.x)*cam.zoom)*ratio,y=rect.top+(cam.y+(actor.player.y-cam.worldView.y)*cam.zoom-144)*ratio;
     const node=document.createElement('div');node.className='resource-receipt';node.dataset.resource=id;node.dataset.actor=i;
     node.style.left=`${Math.max(40,Math.min(innerWidth-100,x))}px`;node.style.top=`${Math.max(50,Math.min(innerHeight-100,y))}px`;
     const src=lootItemIcon(id)||(id==='logs'?'./src/assets/items/icons/wood-bundle.png':null);

@@ -1,3 +1,4 @@
+import {trayPosition} from './people-assets.js';
 const snap = (v) => Math.round(v / 2) * 2;
 export class BuyerView {
   constructor(scene) {
@@ -43,6 +44,7 @@ export class BuyerView {
         b,
         b.thanks > 0 ? "happy" : "neutral",
       );
+      const tray=trayPosition(a.sprite);
       a.cart?.setPosition(snap(b.x + 44), snap(b.y + 10)).setDepth(b.y - 0.01);
       while (a.logs.length < b.load) a.logs.push(scene.addImage("log", 0, 0));
       for (let i = 0; i < a.logs.length; i++) {
@@ -50,15 +52,16 @@ export class BuyerView {
           (f) => f.target?.follow === b && f.target.slot === i,
         );
         a.logs[i]
+          .setScale(b.kind==="cart"?1.25:.8)
           .setVisible(i < b.load && !hidden)
           .setPosition(
-            snap(b.x + (b.kind === "cart" ? 30 + (i % 2) * 24 : 0)),
+            snap(b.x + (b.kind === "cart" ? 30 + (i % 2) * 24 : tray.x-b.x)),
             snap(
               b.y +
-                (b.kind === "cart" ? -28 - Math.floor(i / 2) * 9 : -4 - i * 9),
+                (b.kind === "cart" ? -28 - Math.floor(i / 2) * 9 : tray.y-b.y-i*4),
             ),
           )
-          .setDepth(b.y + 0.05 + i * 0.0001);
+          .setDepth(b.y + (b.kind==="cart" ? .05 : -.05) + i * 0.0001);
       }
       const nearby =
         Math.hypot(b.x - scene.playerModel.x, b.y - scene.playerModel.y) <

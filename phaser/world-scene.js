@@ -1,3 +1,4 @@
+import {createGroundShadows,drawGroundShadows} from './ground-shadows.js';
 import {campScenery,scenery} from './art/woodland.js';
 import {CampServiceView} from './camp-service-view.js';
 import {ResourceReceipts} from './resource-receipts.js';
@@ -99,6 +100,7 @@ export class WorldScene extends Phaser.Scene {
     }
     this.playerModel = this.core.player;
     this.merchantSite = this.core.world.merchant || CAMP.merchant;
+    this.groundShadows=createGroundShadows(this);
     this.terrain = new TerrainLayer(this, this.core.world);
     this.staticObjects = [];
     this.treeObjects = new Map();
@@ -274,10 +276,10 @@ export class WorldScene extends Phaser.Scene {
       let key = {
         arch: "world.arch",
         spring: "world.spring",
-        log: "world.log",
+        log: "growth.oak.stump",
         camp: "oldTent",
         wagon: "cart",
-        logging: "world.log",
+        logging: "growth.oak.stump",
       }[p.type];
       if (key)
         this.staticObjects.push({ image: this.addImage(key, p.x, p.y), p });
@@ -905,6 +907,7 @@ export class WorldScene extends Phaser.Scene {
     const suppliesVisible = c.exploration.available(supplies);
     this.fordSupplies.setVisible(suppliesVisible);
     if (suppliesVisible) this.worldHints.offer(this.fordSuppliesLabel,supplies,{range:175,priority:80});
+    drawGroundShadows(this);
     this.worldHints.flush();
     const hudKey = [
       s.wood,

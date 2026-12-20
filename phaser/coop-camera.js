@@ -1,5 +1,5 @@
-// Two world units per source pixel give exactly three backing pixels outdoors.
-export const WORLD_ZOOM=1.5;
+// Two screen pixels per terrain pixel outdoors.
+export const WORLD_ZOOM=1;
 export class CoopCamera {
   constructor(scene) {
     this.scene = scene;

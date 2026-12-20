@@ -22,6 +22,7 @@ export function createRegionWorld(regions, state = {worldWorks:initialWorldWorks
     landmarks = [],
     trails = [],
     trailBins = new Map(),
+    cliffs = [],
     forestLayouts = new Map();
   const ancientTree = {
     x: CENTER.x + REGION_SIZE,
@@ -297,6 +298,20 @@ export function createRegionWorld(regions, state = {worldWorks:initialWorldWorks
       rocks.every(p=>Math.hypot(p.x-x,p.y-y)>150)&&details.every(p=>Math.hypot(p.x-x,p.y-y)>80)&&
       focus.every(p=>Math.hypot(p.x-x,p.y-y)>100&&!(Math.abs(p.x-x)<145&&y>p.y-30&&y<p.y+340));
     forestLayouts.set(region.id,composeForest(region,list,canPlant));
+    // The lower 40 pixels of a 192px ledge form its face. Choose a free
+    // position after generation so existing resource IDs and saves stay stable.
+    const occupied=[...list,...rocks,...bushes,...targets];
+    for(const offset of [332,830,1720,2180]){
+      const x=region.x+offset;
+      for(const inset of [88,168,248,328]){
+        const y=region.y+inset;
+        if(occupied.some(p=>Math.abs(p.x-x)<228&&Math.abs(p.y-y+40)<80))continue;
+        if([-180,-90,0,90,180].some(dx=>waterCollision(x+dx,y-40,72)||
+          nearTrail({x:x+dx,y:y-40},70)||worksReserved(x+dx,y-40,70)))continue;
+        cliffs.push({regionId:region.id,x,y,width:384,height:80});
+        break;
+      }
+    }
     // Keep small passable decor off the new paths and open clearings.
     const layout=forestLayouts.get(region.id);
     for(let i=decor.length-1;i>=0;i--){const p=decor[i];if(nearTrail(p,60)||layout.clearings.some(c=>Math.hypot(c.x-p.x,c.y-p.y)<c.radius)||list.some(t=>Math.hypot(t.x-p.x,t.y-p.y)<45))decor.splice(i,1);}
@@ -324,6 +339,7 @@ export function createRegionWorld(regions, state = {worldWorks:initialWorldWorks
     trees,
     boulders,
     berryBushes,
+    cliffs,
     riverPlants:[{x:1050,y:2010},{x:650,y:2048},{x:480,y:1910},{x:80,y:1968},{x:-260,y:1920},{x:-600,y:1810}].map(p=>({...p,regionId:regionAt(p.x,p.y)?.id})),
     landmarks,
     locations,

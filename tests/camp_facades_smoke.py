@@ -61,8 +61,8 @@ def check(page, coop):
             }
             return bottom-top+1;
         }
-        const worker=height(w.textures.get("forest"),"person.worker3-walk-down-0");
-        if(worker<38)return false;
+        const worker=2*height(w.textures.get("forest"),"person.villager.Tavern_A.Idle.0");
+        if(worker<56)return false;
         const heads=Object.keys(w.cache.json.get("crawler.heads"));
         for(const name of ["forest","crawler","stations","crawler.hero",...(g.core.coop?["coop2.crawler.hero"]:[])]){
             const atlas=w.textures.get(name),image=atlas.getSourceImage();
@@ -70,10 +70,10 @@ def check(page, coop):
             if(name.endsWith(".hero")){
                 if(!heads.every(key=>atlas.has(key)))return false;
                 for(const dir of ["down","up","side"])
-                    if(Math.abs(height(atlas,"Idle."+dir+".0")-worker)>5)return false;
+                    if(Math.abs(1.5*height(atlas,"Idle."+dir+".0")-worker)>6)return false;
             }
         }
-        return w.camera.zoom*2===3 && w.camera.roundPixels &&
+        return w.camera.zoom===1 && w.player.scaleX===1.5 && w.camera.roundPixels &&
             [...w.assets.meta.keys()].every(key=>w.textures.get("forest").has(key));
     }""")
     geometry = page.evaluate("geometry()")

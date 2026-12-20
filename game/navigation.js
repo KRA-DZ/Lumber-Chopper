@@ -142,11 +142,17 @@ export function createNavigation(
       }
     }
     for(const wall of model.worksWalls?.()||[])obstacles.push({x:(wall.a.x+wall.b.x)/2,y:(wall.a.y+wall.b.y)/2,half:0,r:wall.r,a:wall.a,b:wall.b});
+    for(const cliff of model.cliffs||[]){
+      if(!model.regions.unlocked.has(cliff.regionId))continue;
+      // The collision strip is shared by direct movement, enemy AI and A*.
+      const {x,y,width,height}=cliff;
+      obstacles.push({x,y:y-height/2,half:width/2,boxHeight:height/2,r:0});
+    }
     for (const o of obstacles) {
       const x0 = (o.a ? Math.min(o.a.x, o.b.x) : o.x - o.half) - o.r,
-        y0 = (o.a ? Math.min(o.a.y, o.b.y) : o.y) - o.r,
+        y0 = (o.a ? Math.min(o.a.y, o.b.y) : o.y-(o.boxHeight||0)) - o.r,
         x1 = (o.a ? Math.max(o.a.x, o.b.x) : o.x + o.half) + o.r,
-        y1 = (o.a ? Math.max(o.a.y, o.b.y) : o.y) + o.r;
+        y1 = (o.a ? Math.max(o.a.y, o.b.y) : o.y+(o.boxHeight||0)) + o.r;
       for (let y = Math.floor(y0 / BUCKET); y <= Math.floor(y1 / BUCKET); y++)
         for (
           let x = Math.floor(x0 / BUCKET);
@@ -175,6 +181,17 @@ export function createNavigation(
           if (friendlyGates && o.gate) continue;
           let cx = clamp(x, o.x - o.half, o.x + o.half),
             cy = o.y;
+          if(o.boxHeight){
+            cy=clamp(y,o.y-o.boxHeight,o.y+o.boxHeight);
+            if(x===cx&&y===cy){
+              const horizontal=o.half-Math.abs(x-o.x),vertical=o.boxHeight-Math.abs(y-o.y);
+              const depth=r+Math.min(horizontal,vertical);
+              if(!deepest||depth>deepest.depth)deepest=horizontal<vertical
+                ? {depth,nx:x<o.x?-1:1,ny:0}
+                : {depth,nx:0,ny:y<o.y?-1:1};
+              continue;
+            }
+          }
           if (o.a) {
             const vx = o.b.x - o.a.x,
               vy = o.b.y - o.a.y,

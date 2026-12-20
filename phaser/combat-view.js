@@ -32,7 +32,7 @@ export class CombatView{
     }
     for(const entry of entries){
       const {key,body,image,hero,hp,max}=entry;seen.add(key);
-      if(hero){image.setScale(2).setAngle(hp<=0?75:0).clearTint();}
+      if(hero){image.setAngle(hp<=0?75:0).clearTint();}
       if(!image.visible||body.room)continue;
       const reaction=this.reactions.get(key),age=reaction?c.elapsed-reaction.time:Infinity,t=Math.min(1,age/.24);
       if(reaction&&t<1){
@@ -45,7 +45,7 @@ export class CombatView{
         for(const sign of [-1,1]){fx.lineBetween(image.x+sign*14,y-8,image.x+sign*(24+t*10),y-14);fx.lineBetween(image.x+sign*14,y+8,image.x+sign*(24+t*10),y+14);}
       }else if(!hero)image.setAngle(0);
       let label=this.labels.get(key);if(!label){label=s.text('',0,0,11,'#f3e4bd',LAYERS.healthText);this.labels.set(key,label);}
-      const width=hero?62:body.tier==='boss'?76:58,x=image.x,y=image.y-(hero?106:image.displayHeight*image.originY+13),ratio=Math.max(0,Math.min(1,hp/max));
+      const width=hero?62:body.tier==='boss'?76:58,x=image.x,y=image.y-(hero?94:image.displayHeight*image.originY+13),ratio=Math.max(0,Math.min(1,hp/max));
       g.fillStyle(0x1a2422,.95).fillRect(x-width/2-1,y-1,width+2,8);
       if(reaction&&age<.4)g.fillStyle(0xe5ac7d).fillRect(x-width/2,y,width*Math.min(1,(hp+reaction.damage*(1-age/.4))/max),6);
       g.fillStyle(hero?0x7fb582:body.tier==='boss'?0xd3a366:0xc56f5e).fillRect(x-width/2,y,width*ratio,6);

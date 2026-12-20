@@ -1,7 +1,7 @@
 import { hasCampBuilding } from "../game/camp-projects.js";
 import {CAMP} from "../game/camp-layout.js";
 import { WORKERS } from "../game/workers.js";
-import { stackOffset } from "../game/stack-layout.js";
+import {trayPosition} from "./people-assets.js";
 import { WORKER_ROLES, workerRole } from "../game/worker-jobs.js";
 const snap = (v) => Math.round(v / 2) * 2;
 // At most four people, 32 log sprites and bounded stone stacks; reuse the existing atlas.
@@ -59,47 +59,27 @@ export class WorkerView {
             .setOrigin(0.5, 44 / 46)
             .setScale(2),
           axe: scene.addImage("axes.0.0", w.x, w.y),
-          logs: Array.from({ length: 8 }, () => scene.addImage("log", 0, 0)),
-          stones:Array.from({length:4},()=>scene.addImage("details.rock.0",0,0).setScale(1.5)),
+          logs: Array.from({ length: 8 }, () => scene.addImage("log", 0, 0).setScale(.8)),
+          stones:Array.from({length:4},()=>scene.addImage("details.rock.0",0,0).setScale(.5)),
           label: scene.text(w.name, w.x, w.y + 20, 11),
         };
         this.objects.set(w.id, a);
       }
       const nearby = !w.sleeping&&scene.nearView(w, scene.camera.worldView, 180);
       a.sprite.setVisible(nearby);
-      a.axe.setVisible(nearby && w.phase === "cutting" && !scene.assets.people);
+      a.axe.setVisible(nearby && w.phase === "cutting");
       a.label.setVisible(nearby);
-      a.stones.forEach((stone,i)=>stone.setVisible(nearby&&i<Math.ceil(w.stoneCargo/4)).setPosition(snap(w.x+(i%2)*16-8),snap(w.y-85-Math.floor(i/2)*14)).setDepth(w.y+.05+i*.001));
-      a.logs.forEach((log, i) => {
-        log.setVisible(nearby && i < w.cargo.length);
-        if (nearby && i < w.cargo.length) {
-          const slot = stackOffset(i, w.cargo.length);
-          log
-            .setPosition(
-              snap(
-                w.x +
-                  slot.x +
-                  (w.moving
-                    ? Math.sin(scene.core.elapsed * 10 - i * 0.3) * 3
-                    : 0),
-              ),
-              snap(w.y + slot.y),
-            )
-            .setDepth(w.y + 0.04 + i * 0.001);
-        }
-      });
-      if (!nearby) continue;
-      const bob =
-        !scene.assets.people &&
-        w.moving &&
-        Math.floor(scene.core.elapsed * 12) % 4 < 2
-          ? -2
-          : 0;
-      a.sprite.setPosition(snap(w.x), snap(w.y + bob));
-      scene.animatePerson(a.sprite, w.appearance, w, "neutral");
+      a.sprite.setPosition(snap(w.x),snap(w.y));
+      scene.animatePerson(a.sprite,w.appearance,w);
+      const tray=trayPosition(a.sprite);
+      a.stones.forEach((stone,i)=>stone.setVisible(nearby&&i<Math.ceil(w.stoneCargo/4))
+        .setPosition(tray.x+(i%2)*10-5,tray.y-Math.floor(i/2)*10).setDepth(w.y-.1+i*.001));
+      a.logs.forEach((log,i)=>log.setVisible(nearby&&i<w.cargo.length)
+        .setPosition(tray.x,tray.y-i*4).setDepth(w.y-.04+i*.001));
+      if(!nearby)continue;
       a.axe
-        .setPosition(snap(w.x + 18), snap(w.y - 34))
-        .setRotation(w.swing > 0 ? -1 : 0.3)
+        .setPosition(snap(w.x + (w.direction==="left"?-17:17)), snap(w.y - 24))
+        .setRotation((w.direction==="left"?-1:1)*(w.swing > 0 ? 1 : -0.3))
         .setDepth(w.y + 0.02);
       a.label.setText(`${w.name} · ${WORKER_ROLES[workerRole(w)].name}`).setPosition(snap(w.x), snap(w.y + 22)).setDepth(w.y + 0.2);
       scene.worldHints.offer(a.label, w, { eligible: nearby, range: 140, priority: 20 });

@@ -68,7 +68,7 @@ export class RegionView {
         const g = this.scene.add.graphics().setDepth(p.y);
         result.push(g);
         for (let col = 0; col < 7; col++)
-          for (let row = 0; row < (col === 3 ? 1 : col % 2 ? 4 : 3); row++)
+          for (let row = 0; row < (col === 3 ? 0 : col % 2 ? 4 : 3); row++)
             g.fillStyle(0x4d5e50)
               .fillRect(
                 p.x - 88 + col * 27 + (row % 2) * 3,
@@ -84,6 +84,7 @@ export class RegionView {
                 13,
               );
         for (let n = 0; n < 7; n++) {
+          if(n===3)continue;
           const x = p.x - 86 + n * 27;
           g.fillStyle(0x607b4c).fillRect(x, p.y - 3, 15, 3);
           g.lineStyle(2, 0xb4b79a).lineBetween(
@@ -104,7 +105,7 @@ export class RegionView {
               ? "cart"
               : p.type === "camp"
                 ? "oldTent"
-                : "world.log",
+                : "growth.oak.stump",
           p.x,
           p.y,
         );

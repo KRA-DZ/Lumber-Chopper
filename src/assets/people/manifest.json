@@ -3418,6 +3418,506 @@
         20,
         44
       ]
+    },
+    "villager.Peasant_A.Idle.0": {
+      "x": 1,
+      "y": 932,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Peasant_A.Idle.1": {
+      "x": 35,
+      "y": 932,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Peasant_A.Idle.2": {
+      "x": 69,
+      "y": 932,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Peasant_A.Idle.3": {
+      "x": 103,
+      "y": 932,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Peasant_A.Walk.0": {
+      "x": 137,
+      "y": 932,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Peasant_A.Walk.1": {
+      "x": 171,
+      "y": 932,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Peasant_A.Walk.2": {
+      "x": 205,
+      "y": 932,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Peasant_A.Walk.3": {
+      "x": 239,
+      "y": 932,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Peasant_A.Walk.4": {
+      "x": 273,
+      "y": 932,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Peasant_A.Walk.5": {
+      "x": 307,
+      "y": 932,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Tavern_A.Idle.0": {
+      "x": 341,
+      "y": 932,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Tavern_A.Idle.1": {
+      "x": 375,
+      "y": 932,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Tavern_A.Idle.2": {
+      "x": 409,
+      "y": 932,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Tavern_A.Idle.3": {
+      "x": 443,
+      "y": 932,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Tavern_A.Walk.0": {
+      "x": 477,
+      "y": 932,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Tavern_A.Walk.1": {
+      "x": 511,
+      "y": 932,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Tavern_A.Walk.2": {
+      "x": 545,
+      "y": 932,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Tavern_A.Walk.3": {
+      "x": 579,
+      "y": 932,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Tavern_A.Walk.4": {
+      "x": 613,
+      "y": 932,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Tavern_A.Walk.5": {
+      "x": 647,
+      "y": 932,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Tavern_A.Idle_Hold.0": {
+      "x": 681,
+      "y": 932,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Tavern_A.Idle_Hold.1": {
+      "x": 715,
+      "y": 932,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Tavern_A.Idle_Hold.2": {
+      "x": 749,
+      "y": 932,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Tavern_A.Idle_Hold.3": {
+      "x": 783,
+      "y": 932,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Tavern_A.Walk_Hold.0": {
+      "x": 817,
+      "y": 932,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Tavern_A.Walk_Hold.1": {
+      "x": 851,
+      "y": 932,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Tavern_A.Walk_Hold.2": {
+      "x": 885,
+      "y": 932,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Tavern_A.Walk_Hold.3": {
+      "x": 919,
+      "y": 932,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Tavern_A.Walk_Hold.4": {
+      "x": 953,
+      "y": 932,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Tavern_A.Walk_Hold.5": {
+      "x": 987,
+      "y": 932,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Tavern_B.Idle.0": {
+      "x": 1,
+      "y": 968,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Tavern_B.Idle.1": {
+      "x": 35,
+      "y": 968,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Tavern_B.Idle.2": {
+      "x": 69,
+      "y": 968,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Tavern_B.Idle.3": {
+      "x": 103,
+      "y": 968,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Tavern_B.Walk.0": {
+      "x": 137,
+      "y": 968,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Tavern_B.Walk.1": {
+      "x": 171,
+      "y": 968,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Tavern_B.Walk.2": {
+      "x": 205,
+      "y": 968,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Tavern_B.Walk.3": {
+      "x": 239,
+      "y": 968,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Tavern_B.Walk.4": {
+      "x": 273,
+      "y": 968,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Tavern_B.Walk.5": {
+      "x": 307,
+      "y": 968,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Tavern_B.Idle_Hold.0": {
+      "x": 341,
+      "y": 968,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Tavern_B.Idle_Hold.1": {
+      "x": 375,
+      "y": 968,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Tavern_B.Idle_Hold.2": {
+      "x": 409,
+      "y": 968,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Tavern_B.Idle_Hold.3": {
+      "x": 443,
+      "y": 968,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Tavern_B.Walk_Hold.0": {
+      "x": 477,
+      "y": 968,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Tavern_B.Walk_Hold.1": {
+      "x": 511,
+      "y": 968,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Tavern_B.Walk_Hold.2": {
+      "x": 545,
+      "y": 968,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Tavern_B.Walk_Hold.3": {
+      "x": 579,
+      "y": 968,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Tavern_B.Walk_Hold.4": {
+      "x": 613,
+      "y": 968,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
+    },
+    "villager.Tavern_B.Walk_Hold.5": {
+      "x": 647,
+      "y": 968,
+      "width": 32,
+      "height": 34,
+      "anchor": [
+        16,
+        32
+      ]
     }
   },
   "walkFrames": {
